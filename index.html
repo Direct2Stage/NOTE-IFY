@@ -560,6 +560,38 @@
       text-decoration: underline;
     }
 
+    .changelog {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      max-width: 640px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .changelog strong.version-title {
+      color: var(--gold);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .changelog ul {
+      margin: 0;
+      padding-left: 18px;
+      line-height: 1.5;
+    }
+
+    .changelog code {
+      color: #e2e8f0;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
     /* Modal */
     .modal-backdrop {
       position: fixed;
@@ -859,7 +891,7 @@
       </section>
     </main>
 
-    <!-- FOOTER, CONTACT & BAND LINKS -->
+    <!-- FOOTER, CONTACT, BAND LINKS & CHANGELOG -->
     <footer>
       <div class="band-links">
         <a class="band-link" href="https://www.skippabeat.nl" target="_blank" rel="noopener">SKIPPABEAT</a>
@@ -870,6 +902,14 @@
         Contact: <a href="mailto:direct2stage@gmail.com">direct2stage@gmail.com</a><br />
         Voluntarily made to simplify things<br />
         Not satisfied? Try <a href="https://www.songscription.ai/nl" target="_blank" rel="noopener">https://www.songscription.ai/nl</a>
+      </div>
+      <div class="changelog">
+        <strong class="version-title">Version 26.6 — Last updated: December 3, 2026 at 16:05</strong>
+        <ul>
+          <li><strong>Full English Translation:</strong> Converted all interface labels, buttons, menus, status messages, and PDF exports into English.</li>
+          <li><strong>10 Keyboard Instrument Sounds:</strong> Expanded keyboard synthesis with Grand Piano, Electric Piano (Rhodes), Strings, Jazz/Rock Organ, Electric/Acoustic Bass, Brass Section, Warm Synth Pad, Acoustic Guitar, Electric Guitar (Overdrive), and Saxophone/Flute.</li>
+          <li><strong>Rebranding &amp; Footer Update:</strong> Renamed the app to <em>NOTE-IFY STUDIO</em>, added contact info (<code>direct2stage@gmail.com</code>), and updated the footer note and reference link.</li>
+        </ul>
       </div>
     </footer>
   </div>
@@ -2224,7 +2264,7 @@
         `BT /F1 16 Tf ${margin} ${pageH - 48} Td (NOTE-IFY STUDIO - Sheet Music Score) Tj ET\n` +
         `BT /F1 9 Tf ${margin} ${pageH - 64} Td (Tempo: ${state.bpm} BPM | Time Signature: ${state.beatsPerBar}/4) Tj ET\n` +
         `q ${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${margin} ${drawY.toFixed(2)} cm /Im1 Do Q\n` +
-        `BT /F1 8 Tf ${margin} 24 Td (NOTE-IFY STUDIO | direct2stage@gmail.com) Tj ET\n`;
+        `BT /F1 8 Tf ${margin} 24 Td (NOTE-IFY STUDIO v26.6 | direct2stage@gmail.com) Tj ET\n`;
 
       offsets.push(offset);
       pushStr(`6 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
