@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="TROMPOSE Studio" />
-  <title>Benzie's TROMPOSE Studio — Start Muziek Maken</title>
+  <meta name="apple-mobile-web-app-title" content="NOTE-IFY STUDIO" />
+  <title>NOTE-IFY STUDIO — Start Muziek Maken</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -380,6 +380,7 @@
       border-radius: 8px;
       padding: 6px 8px;
       font-size: 0.82rem;
+      max-width: 100%;
     }
 
     input[type="range"] {
@@ -520,7 +521,7 @@
 
     /* Footer */
     footer {
-      margin-top: 18px;
+      margin-top: 22px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -545,6 +546,18 @@
       font-size: 0.82rem;
       font-weight: 800;
       letter-spacing: 0.5px;
+    }
+
+    .footer-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      max-width: 600px;
+      line-height: 1.5;
+    }
+
+    .footer-note a {
+      color: var(--gold);
+      text-decoration: underline;
     }
 
     /* Modal */
@@ -579,7 +592,7 @@
     <!-- HEADER -->
     <header>
       <div class="brand">
-        <h1>🎺 Benzie's TROMPOSE Studio</h1>
+        <h1>🎺 NOTE-IFY STUDIO</h1>
         <p>Piano (C) • Bes-Trompet (B♭) • Es-Instrument (E♭) — Offline &amp; Live</p>
       </div>
       <div class="header-actions">
@@ -623,7 +636,7 @@
           <div>
             <div class="choice-icon">🎹</div>
             <h3>Inspelen op de Toetsen</h3>
-            <p>Speel zelf op het interactieve pianoklavier met trompet-, sax- of pianoklank, bekijk de ventielgrepen en neem op maat op.</p>
+            <p>Speel zelf op het interactieve pianoklavier met 10 verschillende instrumentgeluiden, bekijk de ventielgrepen en neem op maat op.</p>
           </div>
           <div class="choice-cta btn-blue">Ga naar Toetsen Inspelen →</div>
         </div>
@@ -790,11 +803,18 @@
           <span>🎹 Inspelen op de Toetsen</span>
           <div class="controls-row">
             <div class="control-group">
-              <label for="soundSelect">Klank:</label>
+              <label for="soundSelect">Geluid:</label>
               <select id="soundSelect">
-                <option value="piano">Piano</option>
-                <option value="trumpet" selected>Bes-Trompet</option>
-                <option value="sax">Altsaxofoon</option>
+                <option value="grand_piano">Grand Piano</option>
+                <option value="epiano">Electric Piano (E-Piano / Rhodes)</option>
+                <option value="strings">Strings (String Ensemble)</option>
+                <option value="organ">Organ (Jazz / Rock Organ)</option>
+                <option value="bass">Electric / Acoustic Bass</option>
+                <option value="brass" selected>Brass Section</option>
+                <option value="synth_pad">Synth Pad (Warm Pad)</option>
+                <option value="acoustic_guitar">Acoustic Guitar (Nylon / Steel)</option>
+                <option value="electric_guitar">Electric Guitar (Clean / Overdrive)</option>
+                <option value="sax_flute">Saxophone / Flute</option>
               </select>
             </div>
             <div class="control-group" id="rangeGroup">
@@ -839,15 +859,17 @@
       </section>
     </main>
 
-    <!-- VOETTEKST & BANDLINKS -->
+    <!-- VOETTEKST, CONTACT & BANDLINKS -->
     <footer>
       <div class="band-links">
         <a class="band-link" href="https://www.skippabeat.nl" target="_blank" rel="noopener">SKIPPABEAT</a>
         <a class="band-link" href="https://www.skankinrebels.nl" target="_blank" rel="noopener">SKANKIN'REBELS</a>
         <a class="band-link" href="https://www.ratatta.nl" target="_blank" rel="noopener">RATATTA!</a>
       </div>
-      <div style="font-size:0.75rem;color:var(--muted);">
-        Gemaakt met Benzie's TROMPOSE Studio • 100% Zelfstandig &amp; Offline-ready
+      <div class="footer-note">
+        Contact: <a href="mailto:direct2stage@gmail.com">direct2stage@gmail.com</a><br />
+        Vrijwillig gemaakt om dingen te versimpelen<br />
+        Bevalt het niet? Probeer dan <a href="https://www.songscription.ai/nl" target="_blank" rel="noopener">https://www.songscription.ai/nl</a>
       </div>
     </footer>
   </div>
@@ -855,7 +877,7 @@
   <!-- INSTALLATIE MODAL -->
   <div id="installModal" class="modal-backdrop">
     <div class="modal">
-      <h2>📲 Benzie's TROMPOSE Studio als App</h2>
+      <h2>📲 NOTE-IFY STUDIO als App</h2>
       <p>Gebruik de studio schermvullend en 100% offline op je telefoon of tablet:</p>
       <ul>
         <li><strong>iPhone / iPad (Safari):</strong> Tik onderaan op het <strong>Deel-icoon</strong> (vierkantje met pijl omhoog) en kies <strong>Zet op beginscherm</strong>.</li>
@@ -932,8 +954,8 @@
        2. APPLICATIE STATUS & PAGINA NAVIGATIE
     ========================================================================== */
     const state = {
-      currentMode: 'start', // 'start' | 'sing' | 'upload' | 'keys'
-      sound: 'trumpet',
+      currentMode: 'start',
+      sound: 'brass',
       useFlats: false,
       keyRange: window.innerWidth < 700 ? 'low' : 'all',
       esOctaveLower: true,
@@ -983,7 +1005,7 @@
     };
 
     /* ==========================================================================
-       3. WEB AUDIO SYNTHESIZER & METRONOOM
+       3. MULTI-INSTRUMENT WEB AUDIO SYNTHESIZER & METRONOOM (10 GELUIDEN)
     ========================================================================== */
     let audioCtx = null;
     const activeVoices = new Map();
@@ -997,6 +1019,17 @@
       return audioCtx;
     }
 
+    function createOverdriveCurve(amount = 28) {
+      const n = 44100;
+      const curve = new Float32Array(n);
+      const deg = Math.PI / 180;
+      for (let i = 0; i < n; ++i) {
+        const x = (i * 2) / n - 1;
+        curve[i] = ((3 + amount) * x * 20 * deg) / (Math.PI + amount * Math.abs(x));
+      }
+      return curve;
+    }
+
     function startNote(midi) {
       const ctx = ensureAudioCtx();
       stopNote(midi);
@@ -1005,56 +1038,265 @@
       const now = ctx.currentTime;
       const masterGain = ctx.createGain();
       const filter = ctx.createBiquadFilter();
+      const nodesToStop = [];
+      let releaseTime = 0.08;
 
-      const osc1 = ctx.createOscillator();
-      const osc2 = ctx.createOscillator();
-
-      if (state.sound === 'piano') {
-        osc1.type = 'triangle';
-        osc2.type = 'sine';
-        osc2.frequency.value = freq * 2;
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(2400, now);
-        filter.frequency.exponentialRampToValueAtTime(750, now + 1.1);
-        masterGain.gain.setValueAtTime(0.001, now);
-        masterGain.gain.linearRampToValueAtTime(0.32, now + 0.015);
-        masterGain.gain.exponentialRampToValueAtTime(0.08, now + 1.2);
-      } else if (state.sound === 'trumpet') {
-        osc1.type = 'sawtooth';
-        osc2.type = 'square';
-        osc2.detune.value = 4;
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(420, now);
-        filter.frequency.exponentialRampToValueAtTime(2300, now + 0.09);
-        masterGain.gain.setValueAtTime(0.001, now);
-        masterGain.gain.linearRampToValueAtTime(0.22, now + 0.05);
-      } else {
-        osc1.type = 'sawtooth';
-        osc2.type = 'triangle';
-        osc2.frequency.value = freq * 0.5;
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(1150, now);
-        filter.Q.value = 1.4;
-        masterGain.gain.setValueAtTime(0.001, now);
-        masterGain.gain.linearRampToValueAtTime(0.28, now + 0.06);
+      function makeOsc(type, f, detune = 0) {
+        const osc = ctx.createOscillator();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f, now);
+        if (detune) osc.detune.setValueAtTime(detune, now);
+        osc.start(now);
+        nodesToStop.push(osc);
+        return osc;
       }
 
-      osc1.frequency.setValueAtTime(freq, now);
-      if (state.sound === 'trumpet') osc2.frequency.setValueAtTime(freq, now);
+      switch (state.sound) {
+        case 'grand_piano': {
+          const o1 = makeOsc('triangle', freq);
+          const o2 = makeOsc('sine', freq * 2, 2);
+          const o3 = makeOsc('sine', freq * 3);
+          const g2 = ctx.createGain(); g2.gain.value = 0.25;
+          const g3 = ctx.createGain(); g3.gain.value = 0.08;
 
-      const subGain = ctx.createGain();
-      subGain.gain.value = 0.35;
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(2800, now);
+          filter.frequency.exponentialRampToValueAtTime(650, now + 1.4);
 
-      osc1.connect(filter);
-      osc2.connect(subGain);
-      subGain.connect(filter);
-      filter.connect(masterGain);
+          masterGain.gain.setValueAtTime(0.001, now);
+          masterGain.gain.linearRampToValueAtTime(0.36, now + 0.012);
+          masterGain.gain.exponentialRampToValueAtTime(0.06, now + 1.6);
+
+          o1.connect(filter);
+          o2.connect(g2); g2.connect(filter);
+          o3.connect(g3); g3.connect(filter);
+          filter.connect(masterGain);
+          releaseTime = 0.14;
+          break;
+        }
+
+        case 'epiano': {
+          // Rhodes E-Piano: warme sinus + bel-boventoon + tremolo
+          const o1 = makeOsc('sine', freq);
+          const o2 = makeOsc('triangle', freq * 2);
+          const bellGain = ctx.createGain();
+          bellGain.gain.setValueAtTime(0.28, now);
+          bellGain.gain.exponentialRampToValueAtTime(0.015, now + 0.35);
+
+          const tremoloOsc = makeOsc('sine', 4.8);
+          const tremoloDepth = ctx.createGain();
+          tremoloDepth.gain.value = 0.06;
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1900, now);
+
+          masterGain.gain.setValueAtTime(0.001, now);
+          masterGain.gain.linearRampToValueAtTime(0.34, now + 0.015);
+          masterGain.gain.exponentialRampToValueAtTime(0.14, now + 1.5);
+
+          tremoloOsc.connect(tremoloDepth);
+          tremoloDepth.connect(masterGain.gain);
+
+          o1.connect(filter);
+          o2.connect(bellGain); bellGain.connect(filter);
+          filter.connect(masterGain);
+          releaseTime = 0.16;
+          break;
+        }
+
+        case 'strings': {
+          // String Ensemble: 3 ontstemde strijkers + zachte attack
+          const o1 = makeOsc('sawtooth', freq, -9);
+          const o2 = makeOsc('sawtooth', freq, 0);
+          const o3 = makeOsc('sawtooth', freq, 9);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1600, now);
+          filter.Q.value = 0.8;
+
+          masterGain.gain.setValueAtTime(0.001, now);
+          masterGain.gain.linearRampToValueAtTime(0.18, now + 0.22);
+
+          o1.connect(filter);
+          o2.connect(filter);
+          o3.connect(filter);
+          filter.connect(masterGain);
+          releaseTime = 0.28;
+          break;
+        }
+
+        case 'organ': {
+          // Jazz / Rock Hammond Organ: drawbar harmonischen + key click
+          const oSub = makeOsc('sine', freq * 0.5);
+          const oFund = makeOsc('sine', freq);
+          const o2nd = makeOsc('sine', freq * 2);
+          const o3rd = makeOsc('sine', freq * 3);
+
+          const gSub = ctx.createGain(); gSub.gain.value = 0.35;
+          const g2nd = ctx.createGain(); g2nd.gain.value = 0.30;
+          const g3rd = ctx.createGain(); g3rd.gain.setValueAtTime(0.28, now);
+          g3rd.gain.exponentialRampToValueAtTime(0.04, now + 0.09); // Percussieve klik
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(3200, now);
+
+          masterGain.gain.setValueAtTime(0.001, now);
+          masterGain.gain.linearRampToValueAtTime(0.24, now + 0.01);
+
+          oSub.connect(gSub); gSub.connect(filter);
+          oFund.connect(filter);
+          o2nd.connect(g2nd); g2nd.connect(filter);
+          o3rd.connect(g3rd); g3rd.connect(filter);
+          filter.connect(masterGain);
+          releaseTime = 0.06;
+          break;
+        }
+
+        case 'bass': {
+          // Electric / Acoustic Bass (klinkt 1 octaaf lager voor echte basfundering)
+          const bassFreq = freq * 0.5;
+          const o1 = makeOsc('triangle', bassFreq);
+          const o2 = makeOsc('sawtooth', bassFreq);
+          const g2 = ctx.createGain(); g2.gain.value = 0.22;
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1100, now);
+          filter.frequency.exponentialRampToValueAtTime(280, now + 0.45);
+          filter.Q.value = 2.0;
+
+          masterGain.gain.setValueAtTime(0.001, now);
+          masterGain.gain.linearRampToValueAtTime(0.42, now + 0.015);
+          masterGain.gain.exponentialRampToValueAtTime(0.16, now + 0.9);
+
+          o1.connect(filter);
+          o2.connect(g2); g2.connect(filter);
+          filter.connect(masterGain);
+          releaseTime = 0.1;
+          break;
+        }
+
+        case 'brass': {
+          // Brass Section: dubbele koperblazers + koperglans filter-sweep
+          const o1 = makeOsc('sawtooth', freq, -5);
+          const o2 = makeOsc('sawtooth', freq, 6);
+          const o3 = makeOsc('square', freq * 0.5);
+          const g3 = ctx.createGain(); g3.gain.value = 0.16;
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(420, now);
+          filter.frequency.exponentialRampToValueAtTime(2600, now + 0.085);
+          filter.Q.value = 1.6;
+
+          masterGain.gain.setValueAtTime(0.001, now);
+          masterGain.gain.linearRampToValueAtTime(0.22, now + 0.045);
+
+          o1.connect(filter);
+          o2.connect(filter);
+          o3.connect(g3); g3.connect(filter);
+          filter.connect(masterGain);
+          releaseTime = 0.09;
+          break;
+        }
+
+        case 'synth_pad': {
+          // Warm Synth Pad: brede zwevende golfvormen + trage sweep
+          const o1 = makeOsc('sawtooth', freq, -12);
+          const o2 = makeOsc('triangle', freq, 12);
+          const o3 = makeOsc('sine', freq * 0.5);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(650, now);
+          filter.frequency.linearRampToValueAtTime(1500, now + 0.7);
+          filter.Q.value = 1.8;
+
+          masterGain.gain.setValueAtTime(0.001, now);
+          masterGain.gain.linearRampToValueAtTime(0.22, now + 0.32);
+
+          o1.connect(filter);
+          o2.connect(filter);
+          o3.connect(filter);
+          filter.connect(masterGain);
+          releaseTime = 0.35;
+          break;
+        }
+
+        case 'acoustic_guitar': {
+          // Acoustic Guitar (Nylon / Steel): snelle tokkel + warme body-decay
+          const o1 = makeOsc('triangle', freq);
+          const o2 = makeOsc('sawtooth', freq * 2);
+          const g2 = ctx.createGain();
+          g2.gain.setValueAtTime(0.26, now);
+          g2.gain.exponentialRampToValueAtTime(0.005, now + 0.22);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(2500, now);
+          filter.frequency.exponentialRampToValueAtTime(520, now + 0.8);
+
+          masterGain.gain.setValueAtTime(0.001, now);
+          masterGain.gain.linearRampToValueAtTime(0.36, now + 0.008);
+          masterGain.gain.exponentialRampToValueAtTime(0.02, now + 1.1);
+
+          o1.connect(filter);
+          o2.connect(g2); g2.connect(filter);
+          filter.connect(masterGain);
+          releaseTime = 0.12;
+          break;
+        }
+
+        case 'electric_guitar': {
+          // Electric Guitar (Clean / Overdrive): waveshaper overdrive + amp-filter
+          const o1 = makeOsc('sawtooth', freq);
+          const o2 = makeOsc('triangle', freq, 3);
+          const shaper = ctx.createWaveShaper();
+          shaper.curve = createOverdriveCurve(26);
+          shaper.oversample = '2x';
+
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1350, now);
+          filter.Q.value = 0.95;
+
+          masterGain.gain.setValueAtTime(0.001, now);
+          masterGain.gain.linearRampToValueAtTime(0.24, now + 0.015);
+          masterGain.gain.exponentialRampToValueAtTime(0.11, now + 1.3);
+
+          o1.connect(shaper);
+          o2.connect(shaper);
+          shaper.connect(filter);
+          filter.connect(masterGain);
+          releaseTime = 0.11;
+          break;
+        }
+
+        case 'sax_flute':
+        default: {
+          // Saxophone / Flute: expressieve riet-/luchtklank met subtiel vibrato
+          const o1 = makeOsc('sawtooth', freq);
+          const o2 = makeOsc('sine', freq);
+          const vib = makeOsc('sine', 5.2);
+          const vibGain = ctx.createGain();
+          vibGain.gain.value = 5.5;
+          vib.connect(vibGain);
+          vibGain.connect(o1.detune);
+          vibGain.connect(o2.detune);
+
+          const g2 = ctx.createGain(); g2.gain.value = 0.45;
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1180, now);
+          filter.Q.value = 1.35;
+
+          masterGain.gain.setValueAtTime(0.001, now);
+          masterGain.gain.linearRampToValueAtTime(0.28, now + 0.055);
+
+          o1.connect(filter);
+          o2.connect(g2); g2.connect(filter);
+          filter.connect(masterGain);
+          releaseTime = 0.09;
+          break;
+        }
+      }
+
       masterGain.connect(ctx.destination);
-
-      osc1.start(now);
-      osc2.start(now);
-
-      activeVoices.set(midi, { osc1, osc2, masterGain });
+      activeVoices.set(midi, { nodesToStop, masterGain, releaseTime });
       state.activeMidi = midi;
       updateLiveCards(midi);
     }
@@ -1063,12 +1305,14 @@
       const voice = activeVoices.get(midi);
       if (!voice || !audioCtx) return;
       const now = audioCtx.currentTime;
+      const rel = voice.releaseTime || 0.08;
       try {
         voice.masterGain.gain.cancelScheduledValues(now);
         voice.masterGain.gain.setValueAtTime(Math.max(voice.masterGain.gain.value, 0.001), now);
-        voice.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
-        voice.osc1.stop(now + 0.07);
-        voice.osc2.stop(now + 0.07);
+        voice.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + rel);
+        voice.nodesToStop.forEach(node => {
+          try { node.stop(now + rel + 0.02); } catch (e) {}
+        });
       } catch (e) {}
       activeVoices.delete(midi);
     }
@@ -1107,10 +1351,9 @@
       return ctx;
     }
 
-    // Klassieke, proportionele G-sleutel geschaald op exacte lijnafstand (s = lineSpacing)
     function drawTrebleClef(ctx, cx, bottomLineY, s) {
       ctx.save();
-      ctx.translate(cx, bottomLineY - s); // Oorsprong op G4 (2e lijn van onderen)
+      ctx.translate(cx, bottomLineY - s);
       const scale = s / 10;
       ctx.scale(scale, scale);
 
@@ -1120,27 +1363,18 @@
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
-      // 1. Binnenste G-spiraal + sierlijke lus boven de notenbalk
       ctx.beginPath();
-      // Start midden op de G-lijn (0, 0) -> buikje naar rechts en onderen
       ctx.moveTo(-0.5, 0.5);
       ctx.bezierCurveTo(3.5, -2.5, 8.2, 0.5, 7.6, 5.2);
-      // Onderlangs naar links over de onderste lijn
       ctx.bezierCurveTo(7.0, 9.8, 0.5, 11.4, -4.4, 8.2);
-      // Links omhoog langs de middelste lijnen
       ctx.bezierCurveTo(-9.2, 4.8, -8.8, -3.5, -2.5, -9.5);
-      // Schuin omhoog naar de bovenste lus
       ctx.bezierCurveTo(3.2, -15.0, 6.2, -21.5, 4.2, -26.8);
-      // Top van de G-sleutel bocht naar links
       ctx.bezierCurveTo(2.8, -30.5, -0.8, -30.2, -1.5, -25.8);
-      // Rechte/licht gebogen verticale stam helemaal omlaag door alle lijnen heen
       ctx.bezierCurveTo(-2.3, -20.5, -0.4, 5.0, 0.2, 16.5);
-      // Onderste krul naar links
       ctx.bezierCurveTo(0.5, 21.5, -3.5, 23.8, -6.5, 21.5);
       ctx.bezierCurveTo(-8.2, 20.2, -8.2, 17.6, -6.4, 16.6);
       ctx.stroke();
 
-      // 2. Ronde bol op het uiteinde van de onderste krul
       ctx.beginPath();
       ctx.arc(-5.6, 18.2, 2.1, 0, Math.PI * 2);
       ctx.fill();
@@ -1996,10 +2230,10 @@
       pushStr('\nendstream\nendobj\n');
 
       const content =
-        `BT /F1 16 Tf ${margin} ${pageH - 48} Td (Benzie's TROMPOSE Studio - Partituur) Tj ET\n` +
+        `BT /F1 16 Tf ${margin} ${pageH - 48} Td (NOTE-IFY STUDIO - Partituur) Tj ET\n` +
         `BT /F1 9 Tf ${margin} ${pageH - 64} Td (Tempo: ${state.bpm} BPM | Maatsoort: ${state.beatsPerBar}/4) Tj ET\n` +
         `q ${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${margin} ${drawY.toFixed(2)} cm /Im1 Do Q\n` +
-        `BT /F1 8 Tf ${margin} 24 Td (Gemaakt met Benzie's TROMPOSE Studio) Tj ET\n`;
+        `BT /F1 8 Tf ${margin} 24 Td (NOTE-IFY STUDIO | direct2stage@gmail.com) Tj ET\n`;
 
       offsets.push(offset);
       pushStr(`6 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
@@ -2016,7 +2250,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'Benzies_TROMPOSE_Partituur.pdf';
+      a.download = 'NOTE-IFY_STUDIO_Partituur.pdf';
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
     }
@@ -2031,8 +2265,8 @@
       const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(iconSvg)));
 
       const manifest = {
-        name: "Benzie's TROMPOSE Studio",
-        short_name: 'TROMPOSE',
+        name: 'NOTE-IFY STUDIO',
+        short_name: 'NOTE-IFY',
         start_url: './',
         display: 'standalone',
         background_color: '#0f172a',
@@ -2075,7 +2309,6 @@
       renderKeyboard();
       loadDemoMelody();
 
-      // Broninstrument synchroniseren tussen Inzingen & Uploaden
       document.querySelectorAll('.source-inst-sync').forEach(sel => {
         sel.addEventListener('change', e => {
           state.sourceTranspose = parseInt(e.target.value, 10);
@@ -2083,7 +2316,6 @@
         });
       });
 
-      // Klank & Voortekens
       document.getElementById('soundSelect').addEventListener('change', e => state.sound = e.target.value);
       document.getElementById('accidentalSelect').addEventListener('change', e => {
         state.useFlats = e.target.value === 'flat';
@@ -2092,7 +2324,6 @@
         refreshScore();
       });
 
-      // Klavier bereik
       document.querySelectorAll('#rangeGroup button').forEach(btn => {
         btn.addEventListener('click', () => {
           state.keyRange = btn.dataset.range;
@@ -2102,7 +2333,6 @@
 
       document.getElementById('panicBtn').addEventListener('click', stopAllNotes);
 
-      // Es -8va
       document.getElementById('esOctaveCardBtn').addEventListener('click', () => {
         state.esOctaveLower = !state.esOctaveLower;
         syncEsOctaveUI();
@@ -2112,7 +2342,6 @@
         syncEsOctaveUI();
       });
 
-      // Metronoom & BPM
       document.getElementById('metroToggleBtn').addEventListener('click', () => {
         state.metroRunning ? stopMetronome() : startMetronome();
       });
@@ -2132,7 +2361,6 @@
         refreshScore();
       });
 
-      // Klavier Opname
       document.getElementById('recordKeysBtn').addEventListener('click', () => {
         const btn = document.getElementById('recordKeysBtn');
         if (isRecordingKeys) {
@@ -2166,7 +2394,6 @@
         });
       });
 
-      // Partituur knoppen
       document.getElementById('playScoreBtn').addEventListener('click', playScore);
       document.getElementById('demoBtn').addEventListener('click', loadDemoMelody);
       document.getElementById('clearScoreBtn').addEventListener('click', () => {
@@ -2185,17 +2412,14 @@
       });
       document.getElementById('exportPdfBtn').addEventListener('click', exportScoreAsPDF);
 
-      // Microfoon & Latency
       document.getElementById('latencySlider').addEventListener('input', e => {
         state.micLatencyMs = parseInt(e.target.value, 10);
         document.getElementById('latencyVal').textContent = state.micLatencyMs + ' ms';
       });
       document.getElementById('micBtn').addEventListener('click', toggleMicRecording);
 
-      // Audio Upload
       document.getElementById('analyzeFileBtn').addEventListener('click', analyzeUploadedAudio);
 
-      // App Installeren
       document.getElementById('installAppBtn').addEventListener('click', async () => {
         if (deferredInstallPrompt) {
           deferredInstallPrompt.prompt();
