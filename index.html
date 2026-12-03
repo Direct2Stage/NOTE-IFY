@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="NOTE-IFY STUDIO" />
-  <title>NOTE-IFY STUDIO — Start Muziek Maken</title>
+  <title>NOTE-IFY STUDIO — Start Making Music</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -120,7 +120,7 @@
     .btn-active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
 
     /* ==========================================================================
-       STARTSCHERM ("START MUZIEK MAKEN")
+       START SCREEN ("START MAKING MUSIC")
     ========================================================================== */
     .start-screen {
       background: linear-gradient(160deg, #1e293b 0%, #111827 100%);
@@ -205,7 +205,7 @@
       text-align: center;
     }
 
-    /* Navigatiebalk in werkpagina's */
+    /* Workspace Navigation Bar */
     .mode-nav {
       display: flex;
       flex-wrap: wrap;
@@ -593,72 +593,72 @@
     <header>
       <div class="brand">
         <h1>🎺 NOTE-IFY STUDIO</h1>
-        <p>Piano (C) • Bes-Trompet (B♭) • Es-Instrument (E♭) — Offline &amp; Live</p>
+        <p>Piano (C) • B♭ Trumpet (B♭) • E♭ Instrument (E♭) — Offline &amp; Live</p>
       </div>
       <div class="header-actions">
-        <span id="pwaStatus" class="badge">● Offline klaar</span>
-        <button id="installAppBtn" class="btn-gold">📲 Installeer als App</button>
+        <span id="pwaStatus" class="badge">● Offline Ready</span>
+        <button id="installAppBtn" class="btn-gold">📲 Install as App</button>
       </div>
     </header>
 
     <!-- ======================================================================
-         PAGINA 0: STARTSCHERM ("START MUZIEK MAKEN")
+         PAGE 0: START SCREEN ("START MAKING MUSIC")
     ====================================================================== -->
     <section id="startScreen" class="start-screen">
-      <h2>🎵 Start Muziek Maken</h2>
+      <h2>🎵 Start Making Music</h2>
       <p class="subtitle">
-        Kies hieronder hoe je wilt beginnen. Je komt direct op de juiste pagina uit en de studio zet alles om naar bladmuziek voor <strong>Piano (C)</strong>, <strong>Bes-Trompet (B♭)</strong> en <strong>Es-Instrument (E♭)</strong>.
+        Choose how you want to begin below. You will jump straight into the right workspace, and the studio automatically transcribes everything into sheet music for <strong>Piano (C)</strong>, <strong>B♭ Trumpet (B♭)</strong>, and <strong>E♭ Instrument (E♭)</strong>.
       </p>
 
       <div class="choice-grid">
-        <!-- Keuze 1: Zelf Inzingen / Inspelen -->
+        <!-- Choice 1: Sing / Play Live -->
         <div class="choice-card" role="button" tabindex="0" onclick="openStudioMode('sing')">
           <div>
             <div class="choice-icon">🎤</div>
-            <h3>Zelf Inzingen / Inspelen</h3>
-            <p>Zing je melodie in of speel live op je echte trompet of saxofoon op de maat van de metronoom (inclusief vertragingscorrectie).</p>
+            <h3>Sing / Play Live</h3>
+            <p>Sing your melody or play live on your real trumpet or saxophone to the metronome beat (including latency compensation).</p>
           </div>
-          <div class="choice-cta btn-rose">Ga naar Zelf Inzingen →</div>
+          <div class="choice-cta btn-rose">Go to Sing / Play Live →</div>
         </div>
 
-        <!-- Keuze 2: Audio Uploaden -->
+        <!-- Choice 2: Upload Audio -->
         <div class="choice-card" role="button" tabindex="0" onclick="openStudioMode('upload')">
           <div>
             <div class="choice-icon">📁</div>
-            <h3>Audio Uploaden</h3>
-            <p>Upload een bestaand geluidsbestand (<strong>MP3, WAV, M4A, OGG</strong>) vanaf je telefoon of computer en zet het om naar bladmuziek.</p>
+            <h3>Upload Audio</h3>
+            <p>Upload an existing audio file (<strong>MP3, WAV, M4A, OGG</strong>) from your phone or computer and convert it into sheet music.</p>
           </div>
-          <div class="choice-cta btn-gold">Ga naar Audio Uploaden →</div>
+          <div class="choice-cta btn-gold">Go to Upload Audio →</div>
         </div>
 
-        <!-- Keuze 3: Inspelen op de Toetsen -->
+        <!-- Choice 3: Play on Keyboard -->
         <div class="choice-card" role="button" tabindex="0" onclick="openStudioMode('keys')">
           <div>
             <div class="choice-icon">🎹</div>
-            <h3>Inspelen op de Toetsen</h3>
-            <p>Speel zelf op het interactieve pianoklavier met 10 verschillende instrumentgeluiden, bekijk de ventielgrepen en neem op maat op.</p>
+            <h3>Play on Keyboard</h3>
+            <p>Play on the interactive piano keyboard with 10 different instrument sounds, view trumpet valve fingerings, and record in time.</p>
           </div>
-          <div class="choice-cta btn-blue">Ga naar Toetsen Inspelen →</div>
+          <div class="choice-cta btn-blue">Go to Play on Keyboard →</div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         WERKRUIMTE (WORDT GETOOND NA KEUZE OP STARTSCHERM)
+         WORKSPACE (SHOWN AFTER SELECTING A MODE ON THE START SCREEN)
     ====================================================================== -->
     <main id="studioWorkspace" class="hidden">
-      <!-- Navigatiebalk terug naar Startmenu of wisselen van pagina -->
-      <nav class="mode-nav" aria-label="Pagina navigatie">
-        <button id="backToStartBtn" class="btn-sm" onclick="openStudioMode('start')">← Startmenu</button>
+      <!-- Navigation bar back to Start Menu or switching modes -->
+      <nav class="mode-nav" aria-label="Page navigation">
+        <button id="backToStartBtn" class="btn-sm" onclick="openStudioMode('start')">← Start Menu</button>
         <div class="mode-tabs">
-          <button class="btn-sm" data-switch-mode="sing" onclick="openStudioMode('sing')">🎤 Zelf Inzingen</button>
-          <button class="btn-sm" data-switch-mode="upload" onclick="openStudioMode('upload')">📁 Audio Uploaden</button>
-          <button class="btn-sm" data-switch-mode="keys" onclick="openStudioMode('keys')">🎹 Toetsen Inspelen</button>
+          <button class="btn-sm" data-switch-mode="sing" onclick="openStudioMode('sing')">🎤 Sing / Play Live</button>
+          <button class="btn-sm" data-switch-mode="upload" onclick="openStudioMode('upload')">📁 Upload Audio</button>
+          <button class="btn-sm" data-switch-mode="keys" onclick="openStudioMode('keys')">🎹 Play on Keyboard</button>
         </div>
       </nav>
 
-      <!-- DRIE LIVE NOTENBALKEN -->
-      <section class="live-grid" aria-label="Live notenbalken">
+      <!-- THREE LIVE STAVES -->
+      <section class="live-grid" aria-label="Live staves">
         <div class="live-card">
           <div class="live-card-header">
             <span class="live-title">🎹 Piano (C)</span>
@@ -668,21 +668,21 @@
             <canvas id="liveCanvasC" class="live-canvas"></canvas>
           </div>
           <div class="valves-row">
-            <span>Concerttoonhoogte</span>
+            <span>Concert Pitch</span>
             <span id="liveHz">0 Hz</span>
           </div>
         </div>
 
         <div class="live-card">
           <div class="live-card-header">
-            <span class="live-title">🎺 Bes-Trompet (B♭)</span>
+            <span class="live-title">🎺 B♭ Trumpet (B♭)</span>
             <span id="liveNoteBb" class="live-note-readout">—</span>
           </div>
           <div class="staff-canvas-wrap">
             <canvas id="liveCanvasBb" class="live-canvas"></canvas>
           </div>
           <div class="valves-row">
-            <span>Ventielen: <strong id="valveText">Open (0)</strong></span>
+            <span>Valves: <strong id="valveText">Open (0)</strong></span>
             <div class="valves-dots">
               <span id="v1" class="valve">1</span>
               <span id="v2" class="valve">2</span>
@@ -693,9 +693,9 @@
 
         <div class="live-card">
           <div class="live-card-header">
-            <span class="live-title">🎷 Es-Instrument (E♭)</span>
+            <span class="live-title">🎷 E♭ Instrument (E♭)</span>
             <div style="display:flex;align-items:center;gap:6px;">
-              <button id="esOctaveCardBtn" class="btn-sm btn-active" title="Zet Es-notenbalk 1 octaaf lager">-8va AAN</button>
+              <button id="esOctaveCardBtn" class="btn-sm btn-active" title="Shift E♭ staff 1 octave lower">-8va ON</button>
               <span id="liveNoteEb" class="live-note-readout">—</span>
             </div>
           </div>
@@ -703,84 +703,84 @@
             <canvas id="liveCanvasEb" class="live-canvas"></canvas>
           </div>
           <div class="valves-row">
-            <span>Altsax / Bariton / Es-klarinet</span>
+            <span>Alto Sax / Bari Sax / E♭ Clarinet</span>
             <span id="esShiftLabel">-3 st (-8va)</span>
           </div>
         </div>
       </section>
 
-      <!-- GEDEELDE METRONOOM & TEMPO BALK -->
+      <!-- SHARED METRONOME & TEMPO BAR -->
       <section class="panel">
         <div class="panel-title">
-          <span>⏱️ Tempo, Maatsoort &amp; Metronoom</span>
+          <span>⏱️ Tempo, Time Signature &amp; Metronome</span>
           <div class="beat-dots" id="beatDots"></div>
         </div>
         <div class="controls-row">
-          <button id="metroToggleBtn" class="btn-blue">▶ Metronoom</button>
+          <button id="metroToggleBtn" class="btn-blue">▶ Metronome</button>
           <div class="control-group">
             <button id="bpmDown" class="btn-sm">−</button>
             <span><strong id="bpmVal">100</strong> BPM</span>
             <button id="bpmUp" class="btn-sm">+</button>
           </div>
           <div class="control-group">
-            <label for="timeSigSelect">Maat:</label>
+            <label for="timeSigSelect">Time:</label>
             <select id="timeSigSelect">
               <option value="4" selected>4/4</option>
               <option value="3">3/4</option>
             </select>
           </div>
           <div class="control-group">
-            <label for="accidentalSelect">Voortekens:</label>
+            <label for="accidentalSelect">Accidentals:</label>
             <select id="accidentalSelect">
-              <option value="sharp" selected>Kruisen (♯)</option>
-              <option value="flat">Mollen (♭)</option>
+              <option value="sharp" selected>Sharps (♯)</option>
+              <option value="flat">Flats (♭)</option>
             </select>
           </div>
         </div>
       </section>
 
-      <!-- PAGINA A: ZELF INZINGEN / INSPELEN (MICROFOON) -->
+      <!-- PAGE A: SING / PLAY LIVE (MICROPHONE) -->
       <section id="panelSing" class="panel hidden">
         <div class="panel-title">
-          <span>🎤 Zelf Inzingen of Inspelen via Microfoon</span>
+          <span>🎤 Sing or Play Live via Microphone</span>
           <div class="control-group">
-            <label for="sourceInstSing">Ik zing / speel op:</label>
+            <label for="sourceInstSing">I am singing / playing:</label>
             <select id="sourceInstSing" class="source-inst-sync">
-              <option value="0" selected>Stem / Piano (Concert C)</option>
-              <option value="-2">Bes-Trompet / Tenorsax (B♭)</option>
-              <option value="-9">Es-Altsax (E♭)</option>
+              <option value="0" selected>Vocals / Piano (Concert C)</option>
+              <option value="-2">B♭ Trumpet / Tenor Sax (B♭)</option>
+              <option value="-9">E♭ Alto Sax (E♭)</option>
             </select>
           </div>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:10px;">
           <div class="controls-row">
-            <button id="micBtn" class="btn-rose">● Start Opname (1 maat aftellen)</button>
+            <button id="micBtn" class="btn-rose">● Start Recording (1-bar count-in)</button>
             <label style="font-size:0.82rem;display:flex;align-items:center;gap:5px;">
-              <input type="checkbox" id="micMetroChk" checked /> Metronoom tijdens opname
+              <input type="checkbox" id="micMetroChk" checked /> Metronome during recording
             </label>
           </div>
 
           <div class="control-group" style="justify-content:space-between;flex-wrap:wrap;">
-            <label for="latencySlider">Mic vertragingscorrectie: <strong id="latencyVal">120 ms</strong></label>
+            <label for="latencySlider">Mic latency compensation: <strong id="latencyVal">120 ms</strong></label>
             <input type="range" id="latencySlider" min="0" max="300" step="10" value="120" style="flex:1;min-width:140px;" />
           </div>
 
           <div class="meter-bar"><div id="micMeter" class="meter-fill"></div></div>
-          <div id="micStatus" class="status-line">Druk op Start Opname, wacht 1 maat aftellen en zing of speel op de tel.</div>
+          <div id="micStatus" class="status-line">Press Start Recording, wait for the 1-bar count-in, and sing or play on the beat.</div>
         </div>
       </section>
 
-      <!-- PAGINA B: AUDIO UPLOADEN -->
+      <!-- PAGE B: UPLOAD AUDIO -->
       <section id="panelUpload" class="panel hidden">
         <div class="panel-title">
-          <span>📁 Audiobestand Uploaden (MP3, WAV, M4A, OGG)</span>
+          <span>📁 Upload Audio File (MP3, WAV, M4A, OGG)</span>
           <div class="control-group">
-            <label for="sourceInstUpload">Instrument in opname:</label>
+            <label for="sourceInstUpload">Instrument in recording:</label>
             <select id="sourceInstUpload" class="source-inst-sync">
-              <option value="0" selected>Zang / Piano (Concert C)</option>
-              <option value="-2">Bes-Trompet / Tenorsax (B♭)</option>
-              <option value="-9">Es-Altsax (E♭)</option>
+              <option value="0" selected>Vocals / Piano (Concert C)</option>
+              <option value="-2">B♭ Trumpet / Tenor Sax (B♭)</option>
+              <option value="-9">E♭ Alto Sax (E♭)</option>
             </select>
           </div>
         </div>
@@ -788,22 +788,22 @@
         <div style="display:flex;flex-direction:column;gap:10px;">
           <input type="file" id="audioFileInput" accept="audio/*" />
           <div class="controls-row">
-            <button id="analyzeFileBtn" class="btn-gold">✨ Zet bestand om naar noten</button>
+            <button id="analyzeFileBtn" class="btn-gold">✨ Transcribe File to Notes</button>
             <label style="font-size:0.82rem;display:flex;align-items:center;gap:5px;">
-              <input type="checkbox" id="trimSilenceChk" checked /> Start op eerste noot (trim stilte)
+              <input type="checkbox" id="trimSilenceChk" checked /> Start on first note (trim silence)
             </label>
           </div>
-          <div id="fileStatus" class="status-line">Kies een eenstemmige opname vanaf je telefoon of computer.</div>
+          <div id="fileStatus" class="status-line">Select a monophonic recording from your phone or computer.</div>
         </div>
       </section>
 
-      <!-- PAGINA C: INSPELEN OP DE TOETSEN -->
+      <!-- PAGE C: PLAY ON KEYBOARD -->
       <section id="panelKeys" class="panel hidden">
         <div class="panel-title">
-          <span>🎹 Inspelen op de Toetsen</span>
+          <span>🎹 Play on Keyboard</span>
           <div class="controls-row">
             <div class="control-group">
-              <label for="soundSelect">Geluid:</label>
+              <label for="soundSelect">Sound:</label>
               <select id="soundSelect">
                 <option value="grand_piano">Grand Piano</option>
                 <option value="epiano">Electric Piano (E-Piano / Rhodes)</option>
@@ -818,12 +818,12 @@
               </select>
             </div>
             <div class="control-group" id="rangeGroup">
-              <button class="btn-sm" data-range="low">Laag C4–B4</button>
-              <button class="btn-sm" data-range="high">Hoog C5–B5</button>
-              <button class="btn-sm btn-active" data-range="all">Alle C4–B5</button>
+              <button class="btn-sm" data-range="low">Low C4–B4</button>
+              <button class="btn-sm" data-range="high">High C5–B5</button>
+              <button class="btn-sm btn-active" data-range="all">All C4–B5</button>
             </div>
-            <button id="recordKeysBtn" class="btn-rose">● Neem Toetsen Op (1 maat aftellen)</button>
-            <button id="panicBtn" class="btn-sm">🔇 Stop klank</button>
+            <button id="recordKeysBtn" class="btn-rose">● Record Keys (1-bar count-in)</button>
+            <button id="panicBtn" class="btn-sm">🔇 Stop Sound</button>
           </div>
         </div>
 
@@ -832,24 +832,24 @@
         </div>
       </section>
 
-      <!-- PARTITUUR & A4 PDF-EXPORT -->
+      <!-- SHEET MUSIC SCORE & A4 PDF EXPORT -->
       <section class="panel">
         <div class="panel-title">
-          <span>🎼 Jouw Bladmuziek &amp; A4 PDF-Export</span>
+          <span>🎼 Your Sheet Music &amp; A4 PDF Export</span>
           <div class="controls-row">
-            <button id="playScoreBtn" class="btn-emerald">▶ Speel Partituur</button>
-            <button id="demoBtn" class="btn-sm">🎵 Voorbeeld</button>
-            <button id="clearScoreBtn" class="btn-sm">🗑️ Wis</button>
+            <button id="playScoreBtn" class="btn-emerald">▶ Play Score</button>
+            <button id="demoBtn" class="btn-sm">🎵 Demo</button>
+            <button id="clearScoreBtn" class="btn-sm">🗑️ Clear</button>
             <label style="font-size:0.8rem;display:flex;align-items:center;gap:4px;">
-              <input type="checkbox" id="showEbStaffChk" checked /> Toon Es-balk
+              <input type="checkbox" id="showEbStaffChk" checked /> Show E♭ staff
             </label>
             <label style="font-size:0.8rem;display:flex;align-items:center;gap:4px;">
-              <input type="checkbox" id="esOctaveScoreChk" checked /> Es -8va
+              <input type="checkbox" id="esOctaveScoreChk" checked /> E♭ -8va
             </label>
             <label style="font-size:0.8rem;display:flex;align-items:center;gap:4px;">
-              <input type="checkbox" id="showValvesScoreChk" checked /> Ventielen
+              <input type="checkbox" id="showValvesScoreChk" checked /> Valves
             </label>
-            <button id="exportPdfBtn" class="btn-gold">📄 Exporteer PDF (A4)</button>
+            <button id="exportPdfBtn" class="btn-gold">📄 Export PDF (A4)</button>
           </div>
         </div>
 
@@ -859,7 +859,7 @@
       </section>
     </main>
 
-    <!-- VOETTEKST, CONTACT & BANDLINKS -->
+    <!-- FOOTER, CONTACT & BAND LINKS -->
     <footer>
       <div class="band-links">
         <a class="band-link" href="https://www.skippabeat.nl" target="_blank" rel="noopener">SKIPPABEAT</a>
@@ -868,31 +868,31 @@
       </div>
       <div class="footer-note">
         Contact: <a href="mailto:direct2stage@gmail.com">direct2stage@gmail.com</a><br />
-        Vrijwillig gemaakt om dingen te versimpelen<br />
-        Bevalt het niet? Probeer dan <a href="https://www.songscription.ai/nl" target="_blank" rel="noopener">https://www.songscription.ai/nl</a>
+        Voluntarily made to simplify things<br />
+        Not satisfied? Try <a href="https://www.songscription.ai/nl" target="_blank" rel="noopener">https://www.songscription.ai/nl</a>
       </div>
     </footer>
   </div>
 
-  <!-- INSTALLATIE MODAL -->
+  <!-- INSTALL MODAL -->
   <div id="installModal" class="modal-backdrop">
     <div class="modal">
-      <h2>📲 NOTE-IFY STUDIO als App</h2>
-      <p>Gebruik de studio schermvullend en 100% offline op je telefoon of tablet:</p>
+      <h2>📲 NOTE-IFY STUDIO as an App</h2>
+      <p>Use the studio full-screen and 100% offline on your phone or tablet:</p>
       <ul>
-        <li><strong>iPhone / iPad (Safari):</strong> Tik onderaan op het <strong>Deel-icoon</strong> (vierkantje met pijl omhoog) en kies <strong>Zet op beginscherm</strong>.</li>
-        <li><strong>Android (Chrome):</strong> Tik rechtsboven op de <strong>3 puntjes (⋮)</strong> en kies <strong>App installeren</strong> of <strong>Toevoegen aan startscherm</strong>.</li>
+        <li><strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share icon</strong> at the bottom (square with upward arrow) and choose <strong>Add to Home Screen</strong>.</li>
+        <li><strong>Android (Chrome):</strong> Tap the <strong>3 dots (⋮)</strong> in the top-right corner and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
       </ul>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
         <button id="downloadHtmlBtn" class="btn-emerald">💾 Download Offline HTML</button>
-        <button id="closeModalBtn" class="btn-gold">Sluiten</button>
+        <button id="closeModalBtn" class="btn-gold">Close</button>
       </div>
     </div>
   </div>
 
   <script>
     /* ==========================================================================
-       1. MUZIEKTHEORIE, TRANSPOSITIE & VENTIELGREPEN
+       1. MUSIC THEORY, TRANSPOSITION & VALVE FINGERINGS
     ========================================================================== */
     const SHARP_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
     const FLAT_NAMES  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
@@ -951,7 +951,7 @@
     }
 
     /* ==========================================================================
-       2. APPLICATIE STATUS & PAGINA NAVIGATIE
+       2. APPLICATION STATE & PAGE NAVIGATION
     ========================================================================== */
     const state = {
       currentMode: 'start',
@@ -1005,7 +1005,7 @@
     };
 
     /* ==========================================================================
-       3. MULTI-INSTRUMENT WEB AUDIO SYNTHESIZER & METRONOOM (10 GELUIDEN)
+       3. MULTI-INSTRUMENT WEB AUDIO SYNTHESIZER & METRONOME (10 SOUNDS)
     ========================================================================== */
     let audioCtx = null;
     const activeVoices = new Map();
@@ -1076,7 +1076,6 @@
         }
 
         case 'epiano': {
-          // Rhodes E-Piano: warme sinus + bel-boventoon + tremolo
           const o1 = makeOsc('sine', freq);
           const o2 = makeOsc('triangle', freq * 2);
           const bellGain = ctx.createGain();
@@ -1105,7 +1104,6 @@
         }
 
         case 'strings': {
-          // String Ensemble: 3 ontstemde strijkers + zachte attack
           const o1 = makeOsc('sawtooth', freq, -9);
           const o2 = makeOsc('sawtooth', freq, 0);
           const o3 = makeOsc('sawtooth', freq, 9);
@@ -1126,7 +1124,6 @@
         }
 
         case 'organ': {
-          // Jazz / Rock Hammond Organ: drawbar harmonischen + key click
           const oSub = makeOsc('sine', freq * 0.5);
           const oFund = makeOsc('sine', freq);
           const o2nd = makeOsc('sine', freq * 2);
@@ -1135,7 +1132,7 @@
           const gSub = ctx.createGain(); gSub.gain.value = 0.35;
           const g2nd = ctx.createGain(); g2nd.gain.value = 0.30;
           const g3rd = ctx.createGain(); g3rd.gain.setValueAtTime(0.28, now);
-          g3rd.gain.exponentialRampToValueAtTime(0.04, now + 0.09); // Percussieve klik
+          g3rd.gain.exponentialRampToValueAtTime(0.04, now + 0.09);
 
           filter.type = 'lowpass';
           filter.frequency.setValueAtTime(3200, now);
@@ -1153,7 +1150,6 @@
         }
 
         case 'bass': {
-          // Electric / Acoustic Bass (klinkt 1 octaaf lager voor echte basfundering)
           const bassFreq = freq * 0.5;
           const o1 = makeOsc('triangle', bassFreq);
           const o2 = makeOsc('sawtooth', bassFreq);
@@ -1176,7 +1172,6 @@
         }
 
         case 'brass': {
-          // Brass Section: dubbele koperblazers + koperglans filter-sweep
           const o1 = makeOsc('sawtooth', freq, -5);
           const o2 = makeOsc('sawtooth', freq, 6);
           const o3 = makeOsc('square', freq * 0.5);
@@ -1199,7 +1194,6 @@
         }
 
         case 'synth_pad': {
-          // Warm Synth Pad: brede zwevende golfvormen + trage sweep
           const o1 = makeOsc('sawtooth', freq, -12);
           const o2 = makeOsc('triangle', freq, 12);
           const o3 = makeOsc('sine', freq * 0.5);
@@ -1221,7 +1215,6 @@
         }
 
         case 'acoustic_guitar': {
-          // Acoustic Guitar (Nylon / Steel): snelle tokkel + warme body-decay
           const o1 = makeOsc('triangle', freq);
           const o2 = makeOsc('sawtooth', freq * 2);
           const g2 = ctx.createGain();
@@ -1244,7 +1237,6 @@
         }
 
         case 'electric_guitar': {
-          // Electric Guitar (Clean / Overdrive): waveshaper overdrive + amp-filter
           const o1 = makeOsc('sawtooth', freq);
           const o2 = makeOsc('triangle', freq, 3);
           const shaper = ctx.createWaveShaper();
@@ -1269,7 +1261,6 @@
 
         case 'sax_flute':
         default: {
-          // Saxophone / Flute: expressieve riet-/luchtklank met subtiel vibrato
           const o1 = makeOsc('sawtooth', freq);
           const o2 = makeOsc('sine', freq);
           const vib = makeOsc('sine', 5.2);
@@ -1338,7 +1329,7 @@
     }
 
     /* ==========================================================================
-       4. STRAAK GETEKENDE, ONVERVORMDE G-SLEUTEL & NOTENBALKEN
+       4. CRISP, UNDISTORTED TREBLE CLEF & STAVES
     ========================================================================== */
     function setupHiDPICanvas(canvas, cssW, cssH) {
       const dpr = window.devicePixelRatio || 1;
@@ -1555,7 +1546,7 @@
     }
 
     /* ==========================================================================
-       5. PARTITUUR OPBOUWEN & TEKENEN (RESPONSIEF + A4 PDF)
+       5. SCORE LAYOUT & RENDERING (RESPONSIVE + A4 PDF)
     ========================================================================== */
     function buildBarsFromEvents(events, beatsPerBar) {
       const eighthsPerBar = beatsPerBar * 2;
@@ -1625,10 +1616,10 @@
 
         const staves = [
           { label: 'Piano (C)', shift: 0 },
-          { label: 'Trompet (B♭)', shift: 2, isBb: true }
+          { label: 'Trumpet (B♭)', shift: 2, isBb: true }
         ];
         if (state.showEbStaff) {
-          staves.push({ label: state.esOctaveLower ? 'Es (-8va)' : 'Es (E♭)', shift: state.esOctaveLower ? -3 : 9 });
+          staves.push({ label: state.esOctaveLower ? 'E♭ (-8va)' : 'E♭ Inst.', shift: state.esOctaveLower ? -3 : 9 });
         }
 
         staves.forEach((st, sIdx) => {
@@ -1714,7 +1705,7 @@
     }
 
     /* ==========================================================================
-       6. PIANO KLAVIER BOUWEN
+       6. BUILD PIANO KEYBOARD
     ========================================================================== */
     function renderKeyboard() {
       const container = document.getElementById('pianoKeyboard');
@@ -1779,7 +1770,7 @@
     }
 
     /* ==========================================================================
-       7. METRONOOM & KLAVIER-OPNAME
+       7. METRONOME & KEYBOARD RECORDING
     ========================================================================== */
     let metroTimer = null;
     let isRecordingKeys = false;
@@ -1808,7 +1799,7 @@
     function startMetronome() {
       stopMetronome();
       state.metroRunning = true;
-      document.getElementById('metroToggleBtn').textContent = '⏹ Stop Metronoom';
+      document.getElementById('metroToggleBtn').textContent = '⏹ Stop Metronome';
       let beat = 0;
       const stepMs = (60 / state.bpm) * 1000;
 
@@ -1825,7 +1816,7 @@
       if (metroTimer) clearInterval(metroTimer);
       metroTimer = null;
       state.metroRunning = false;
-      document.getElementById('metroToggleBtn').textContent = '▶ Metronoom';
+      document.getElementById('metroToggleBtn').textContent = '▶ Metronome';
       highlightBeat(-1);
     }
 
@@ -1891,7 +1882,7 @@
     }
 
     /* ==========================================================================
-       8. PITCH-DETECTIE (AUTOCORRELATIE)
+       8. PITCH DETECTION (AUTOCORRELATION)
     ========================================================================== */
     function autoCorrelate(buffer, sampleRate) {
       let size = buffer.length;
@@ -1976,7 +1967,7 @@
     }
 
     /* ==========================================================================
-       9. LIVE MICROFOON OPNAME
+       9. LIVE MICROPHONE RECORDING
     ========================================================================== */
     let micStream = null;
     let micActive = false;
@@ -2006,15 +1997,15 @@
         source.connect(analyser);
         const buf = new Float32Array(analyser.fftSize);
 
-        btn.textContent = '⏳ Aftellen...';
-        status.textContent = 'Luister naar 1 maat aftellen...';
+        btn.textContent = '⏳ Counting in...';
+        status.textContent = 'Listen to the 1-bar count-in...';
 
         runCountIn(() => {
           micActive = true;
           micFrames = [];
           micStartTime = performance.now();
-          btn.textContent = '⏹ Stop Opname & Schrijf Uit';
-          status.textContent = `Opname bezig (${state.bpm} BPM, compensatie -${state.micLatencyMs} ms)...`;
+          btn.textContent = '⏹ Stop Recording & Transcribe';
+          status.textContent = `Recording (${state.bpm} BPM, compensation -${state.micLatencyMs} ms)...`;
 
           if (document.getElementById('micMetroChk').checked) {
             let b = 0;
@@ -2045,7 +2036,7 @@
           }, 25);
         });
       } catch (err) {
-        status.textContent = 'Microfoontoegang geweigerd of niet beschikbaar (vereist HTTPS).';
+        status.textContent = 'Microphone access denied or unavailable (requires HTTPS).';
       }
     }
 
@@ -2061,7 +2052,7 @@
       }
 
       document.getElementById('micMeter').style.width = '0%';
-      document.getElementById('micBtn').textContent = '● Start Opname (1 maat aftellen)';
+      document.getElementById('micBtn').textContent = '● Start Recording (1-bar count-in)';
 
       const events = framesToQuantizedEvents(micFrames, state.bpm, state.sourceTranspose, state.micLatencyMs, false);
 
@@ -2069,14 +2060,14 @@
         state.scoreEvents = events;
         refreshScore();
         document.getElementById('micStatus').textContent =
-          `✅ ${events.filter(e => e.midi !== null).length} noten uitgeschreven op de partituur!`;
+          `✅ ${events.filter(e => e.midi !== null).length} notes transcribed onto the sheet music!`;
       } else {
-        document.getElementById('micStatus').textContent = 'Geen duidelijke tonen herkend. Zing of speel iets luider.';
+        document.getElementById('micStatus').textContent = 'No clear pitches detected. Try singing or playing a bit louder.';
       }
     }
 
     /* ==========================================================================
-       10. AUDIOBESTAND UPLOAD ANALYSEREN
+       10. ANALYZE UPLOADED AUDIO FILE
     ========================================================================== */
     async function analyzeUploadedAudio() {
       const input = document.getElementById('audioFileInput');
@@ -2084,11 +2075,11 @@
       const file = input.files && input.files[0];
 
       if (!file) {
-        status.textContent = 'Selecteer eerst een audiobestand (MP3, WAV, M4A of OGG).';
+        status.textContent = 'Please select an audio file first (MP3, WAV, M4A, or OGG).';
         return;
       }
 
-      status.textContent = 'Bezig met analyseren van ' + file.name + '...';
+      status.textContent = 'Analyzing ' + file.name + '...';
       try {
         const ctx = ensureAudioCtx();
         const arrayBuf = await file.arrayBuffer();
@@ -2111,17 +2102,17 @@
         if (events.length) {
           state.scoreEvents = events;
           refreshScore();
-          status.textContent = `✅ Klaar! ${events.filter(e => e.midi !== null).length} noten uit "${file.name}" op de partituur gezet.`;
+          status.textContent = `✅ Done! Transcribed ${events.filter(e => e.midi !== null).length} notes from "${file.name}" onto the score.`;
         } else {
-          status.textContent = 'Geen herkenbare melodie gevonden in dit audiobestand.';
+          status.textContent = 'No recognizable melody found in this audio file.';
         }
       } catch (err) {
-        status.textContent = 'Fout bij lezen van audiobestand: ' + err.message;
+        status.textContent = 'Error reading audio file: ' + err.message;
       }
     }
 
     /* ==========================================================================
-       11. PARTITUUR AFSPELEN & VOORBEELD
+       11. SCORE PLAYBACK & DEMO MELODY
     ========================================================================== */
     let playTimers = [];
 
@@ -2179,7 +2170,7 @@
     }
 
     /* ==========================================================================
-       12. PURE JAVASCRIPT A4 PDF-EXPORT
+       12. PURE JAVASCRIPT A4 PDF EXPORT
     ========================================================================== */
     function exportScoreAsPDF() {
       const offCanvas = document.createElement('canvas');
@@ -2230,8 +2221,8 @@
       pushStr('\nendstream\nendobj\n');
 
       const content =
-        `BT /F1 16 Tf ${margin} ${pageH - 48} Td (NOTE-IFY STUDIO - Partituur) Tj ET\n` +
-        `BT /F1 9 Tf ${margin} ${pageH - 64} Td (Tempo: ${state.bpm} BPM | Maatsoort: ${state.beatsPerBar}/4) Tj ET\n` +
+        `BT /F1 16 Tf ${margin} ${pageH - 48} Td (NOTE-IFY STUDIO - Sheet Music Score) Tj ET\n` +
+        `BT /F1 9 Tf ${margin} ${pageH - 64} Td (Tempo: ${state.bpm} BPM | Time Signature: ${state.beatsPerBar}/4) Tj ET\n` +
         `q ${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${margin} ${drawY.toFixed(2)} cm /Im1 Do Q\n` +
         `BT /F1 8 Tf ${margin} 24 Td (NOTE-IFY STUDIO | direct2stage@gmail.com) Tj ET\n`;
 
@@ -2250,13 +2241,13 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'NOTE-IFY_STUDIO_Partituur.pdf';
+      a.download = 'NOTE-IFY_STUDIO_Score.pdf';
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
     }
 
     /* ==========================================================================
-       13. PWA MANIFEST & INITIALISATIE
+       13. PWA MANIFEST & INITIALIZATION
     ========================================================================== */
     let deferredInstallPrompt = null;
 
@@ -2280,7 +2271,7 @@
       document.head.appendChild(link);
 
       if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
-        document.getElementById('pwaStatus').textContent = '● App modus';
+        document.getElementById('pwaStatus').textContent = '● App Mode';
       }
 
       window.addEventListener('beforeinstallprompt', (e) => {
@@ -2294,10 +2285,10 @@
       const chk = document.getElementById('esOctaveScoreChk');
       const lbl = document.getElementById('esShiftLabel');
 
-      btn.textContent = state.esOctaveLower ? '-8va AAN' : '-8va UIT';
+      btn.textContent = state.esOctaveLower ? '-8va ON' : '-8va OFF';
       btn.classList.toggle('btn-active', state.esOctaveLower);
       chk.checked = state.esOctaveLower;
-      lbl.textContent = state.esOctaveLower ? '-3 st (-8va)' : '+9 st (standaard)';
+      lbl.textContent = state.esOctaveLower ? '-3 st (-8va)' : '+9 st (standard)';
 
       updateLiveCards(state.activeMidi);
       refreshScore();
@@ -2379,17 +2370,17 @@
           const events = quantizeNoteSegments(segs, state.bpm);
           if (events.length) state.scoreEvents = events;
           refreshScore();
-          btn.textContent = '● Neem Toetsen Op (1 maat aftellen)';
+          btn.textContent = '● Record Keys (1-bar count-in)';
           return;
         }
 
-        btn.textContent = '⏳ Aftellen...';
+        btn.textContent = '⏳ Counting in...';
         runCountIn(() => {
           isRecordingKeys = true;
           recordedKeyNotes = [];
           openKeyNote = null;
           recordStartTime = performance.now();
-          btn.textContent = '⏹ Stop Toetsen-Opname';
+          btn.textContent = '⏹ Stop Key Recording';
           startMetronome();
         });
       });
