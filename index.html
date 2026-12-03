@@ -81,6 +81,35 @@
       flex-wrap: wrap;
     }
 
+    /* Language Selector (Flags only) */
+    .lang-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      padding: 4px 8px;
+      font-size: 1.15rem;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 7px;
+      line-height: 1;
+    }
+
+    .lang-btn:hover {
+      background: var(--surface-2);
+    }
+
+    .lang-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
     .badge {
       font-size: 0.75rem;
       padding: 5px 10px;
@@ -140,7 +169,7 @@
 
     .start-screen .subtitle {
       margin: 0 auto 24px;
-      max-width: 580px;
+      max-width: 600px;
       color: #e2e8f0;
       font-size: 0.95rem;
     }
@@ -653,11 +682,19 @@
     <header>
       <div class="brand">
         <h1>🎺 NOTE-IFY STUDIO</h1>
-        <p>Piano (C) • B♭ Trumpet (B♭) • E♭ Instrument (E♭) — Offline &amp; Live</p>
+        <p data-i18n="brandSubtitle">Piano (C) • B♭ Trumpet (B♭) • E♭ Instrument (E♭) — Offline &amp; Live</p>
       </div>
       <div class="header-actions">
-        <span id="pwaStatus" class="badge">● Offline Ready</span>
-        <button id="installAppBtn" class="btn-gold">📲 Install as App</button>
+        <!-- Language Flags Selector (Flags only) -->
+        <div class="lang-bar" role="group" aria-label="Language selection">
+          <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')" title="English" aria-label="English">🇬🇧</button>
+          <button class="lang-btn" data-lang="nl" onclick="setLanguage('nl')" title="Nederlands" aria-label="Nederlands">🇳🇱</button>
+          <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')" title="Français" aria-label="Français">🇫🇷</button>
+          <button class="lang-btn" data-lang="es" onclick="setLanguage('es')" title="Español" aria-label="Español">🇪🇸</button>
+          <button class="lang-btn" data-lang="de" onclick="setLanguage('de')" title="Deutsch" aria-label="Deutsch">🇩🇪</button>
+        </div>
+        <span id="pwaStatus" class="badge" data-i18n="offlineReady">● Offline Ready</span>
+        <button id="installAppBtn" class="btn-gold" data-i18n="installBtn">📲 Install as App</button>
       </div>
     </header>
 
@@ -665,8 +702,8 @@
          PAGE 0: START SCREEN ("START MAKING MUSIC")
     ====================================================================== -->
     <section id="startScreen" class="start-screen">
-      <h2>🎵 Start Making Music</h2>
-      <p class="subtitle">
+      <h2 data-i18n="startTitle">🎵 Start Making Music</h2>
+      <p class="subtitle" data-i18n-html="startSubtitle">
         Choose how you want to begin below. You will jump straight into the right workspace, and the studio automatically transcribes everything into sheet music for <strong>Piano (C)</strong>, <strong>B♭ Trumpet (B♭)</strong>, and <strong>E♭ Instrument (E♭)</strong>.
       </p>
 
@@ -675,30 +712,30 @@
         <div class="choice-card" role="button" tabindex="0" onclick="openStudioMode('sing')">
           <div>
             <div class="choice-icon">🎤</div>
-            <h3>Sing / Play Live</h3>
-            <p>Sing your melody or play live on your real trumpet or saxophone to the metronome beat (including latency compensation).</p>
+            <h3 data-i18n="choiceSingTitle">Sing / Play Live</h3>
+            <p data-i18n="choiceSingDesc">Sing your melody or play live on your real trumpet or saxophone to the metronome beat (including latency compensation).</p>
           </div>
-          <div class="choice-cta btn-rose">Go to Sing / Play Live →</div>
+          <div class="choice-cta btn-rose" data-i18n="choiceSingCta">Go to Sing / Play Live →</div>
         </div>
 
         <!-- Choice 2: Upload Audio -->
         <div class="choice-card" role="button" tabindex="0" onclick="openStudioMode('upload')">
           <div>
             <div class="choice-icon">📁</div>
-            <h3>Upload Audio</h3>
-            <p>Upload an existing audio file (<strong>MP3, WAV, M4A, OGG</strong>) from your phone or computer and convert it into sheet music.</p>
+            <h3 data-i18n="choiceUploadTitle">Upload Audio</h3>
+            <p data-i18n-html="choiceUploadDesc">Upload an existing audio file (<strong>MP3, WAV, M4A, OGG</strong>) from your phone or computer and convert it into sheet music.</p>
           </div>
-          <div class="choice-cta btn-gold">Go to Upload Audio →</div>
+          <div class="choice-cta btn-gold" data-i18n="choiceUploadCta">Go to Upload Audio →</div>
         </div>
 
         <!-- Choice 3: Play on Keyboard -->
         <div class="choice-card" role="button" tabindex="0" onclick="openStudioMode('keys')">
           <div>
             <div class="choice-icon">🎹</div>
-            <h3>Play on Keyboard</h3>
-            <p>Play on the interactive piano keyboard with 10 different instrument sounds, view trumpet valve fingerings, and record in time.</p>
+            <h3 data-i18n="choiceKeysTitle">Play on Keyboard</h3>
+            <p data-i18n="choiceKeysDesc">Play on the interactive piano keyboard with 10 different instrument sounds, view trumpet valve fingerings, and record in time.</p>
           </div>
-          <div class="choice-cta btn-blue">Go to Play on Keyboard →</div>
+          <div class="choice-cta btn-blue" data-i18n="choiceKeysCta">Go to Play on Keyboard →</div>
         </div>
       </div>
     </section>
@@ -709,11 +746,11 @@
     <main id="studioWorkspace" class="hidden">
       <!-- Navigation bar back to Start Menu or switching modes -->
       <nav class="mode-nav" aria-label="Page navigation">
-        <button id="backToStartBtn" class="btn-sm" onclick="openStudioMode('start')">← Start Menu</button>
+        <button id="backToStartBtn" class="btn-sm" onclick="openStudioMode('start')" data-i18n="backToStart">← Start Menu</button>
         <div class="mode-tabs">
-          <button class="btn-sm" data-switch-mode="sing" onclick="openStudioMode('sing')">🎤 Sing / Play Live</button>
-          <button class="btn-sm" data-switch-mode="upload" onclick="openStudioMode('upload')">📁 Upload Audio</button>
-          <button class="btn-sm" data-switch-mode="keys" onclick="openStudioMode('keys')">🎹 Play on Keyboard</button>
+          <button class="btn-sm" data-switch-mode="sing" onclick="openStudioMode('sing')" data-i18n="tabSing">🎤 Sing / Play Live</button>
+          <button class="btn-sm" data-switch-mode="upload" onclick="openStudioMode('upload')" data-i18n="tabUpload">📁 Upload Audio</button>
+          <button class="btn-sm" data-switch-mode="keys" onclick="openStudioMode('keys')" data-i18n="tabKeys">🎹 Play on Keyboard</button>
         </div>
       </nav>
 
@@ -721,28 +758,28 @@
       <section class="live-grid" aria-label="Live staves">
         <div class="live-card">
           <div class="live-card-header">
-            <span class="live-title">🎹 Piano (C)</span>
+            <span class="live-title" data-i18n="staffPiano">🎹 Piano (C)</span>
             <span id="liveNoteC" class="live-note-readout">—</span>
           </div>
           <div class="staff-canvas-wrap">
             <canvas id="liveCanvasC" class="live-canvas"></canvas>
           </div>
           <div class="valves-row">
-            <span>Concert Pitch</span>
+            <span data-i18n="concertPitch">Concert Pitch</span>
             <span id="liveHz">0 Hz</span>
           </div>
         </div>
 
         <div class="live-card">
           <div class="live-card-header">
-            <span class="live-title">🎺 B♭ Trumpet (B♭)</span>
+            <span class="live-title" data-i18n="staffBb">🎺 B♭ Trumpet (B♭)</span>
             <span id="liveNoteBb" class="live-note-readout">—</span>
           </div>
           <div class="staff-canvas-wrap">
             <canvas id="liveCanvasBb" class="live-canvas"></canvas>
           </div>
           <div class="valves-row">
-            <span>Valves: <strong id="valveText">Open (0)</strong></span>
+            <span><span data-i18n="valvesLabel">Valves:</span> <strong id="valveText">Open (0)</strong></span>
             <div class="valves-dots">
               <span id="v1" class="valve">1</span>
               <span id="v2" class="valve">2</span>
@@ -753,7 +790,7 @@
 
         <div class="live-card">
           <div class="live-card-header">
-            <span class="live-title">🎷 E♭ Instrument (E♭)</span>
+            <span class="live-title" data-i18n="staffEb">🎷 E♭ Instrument (E♭)</span>
             <div style="display:flex;align-items:center;gap:6px;">
               <button id="esOctaveCardBtn" class="btn-sm btn-active" title="Shift E♭ staff 1 octave lower">-8va ON</button>
               <span id="liveNoteEb" class="live-note-readout">—</span>
@@ -763,7 +800,7 @@
             <canvas id="liveCanvasEb" class="live-canvas"></canvas>
           </div>
           <div class="valves-row">
-            <span>Alto Sax / Bari Sax / E♭ Clarinet</span>
+            <span data-i18n="ebSubLabel">Alto Sax / Bari Sax / E♭ Clarinet</span>
             <span id="esShiftLabel">-3 st (-8va)</span>
           </div>
         </div>
@@ -772,28 +809,28 @@
       <!-- SHARED METRONOME & TEMPO BAR -->
       <section class="panel">
         <div class="panel-title">
-          <span>⏱️ Tempo, Time Signature &amp; Metronome</span>
+          <span data-i18n="metroPanelTitle">⏱️ Tempo, Time Signature &amp; Metronome</span>
           <div class="beat-dots" id="beatDots"></div>
         </div>
         <div class="controls-row">
-          <button id="metroToggleBtn" class="btn-blue">▶ Metronome</button>
+          <button id="metroToggleBtn" class="btn-blue" data-i18n="metroStart">▶ Metronome</button>
           <div class="control-group">
             <button id="bpmDown" class="btn-sm">−</button>
             <span><strong id="bpmVal">100</strong> BPM</span>
             <button id="bpmUp" class="btn-sm">+</button>
           </div>
           <div class="control-group">
-            <label for="timeSigSelect">Time:</label>
+            <label for="timeSigSelect" data-i18n="timeLabel">Time:</label>
             <select id="timeSigSelect">
               <option value="4" selected>4/4</option>
               <option value="3">3/4</option>
             </select>
           </div>
           <div class="control-group">
-            <label for="accidentalSelect">Accidentals:</label>
+            <label for="accidentalSelect" data-i18n="accidentalLabel">Accidentals:</label>
             <select id="accidentalSelect">
-              <option value="sharp" selected>Sharps (♯)</option>
-              <option value="flat">Flats (♭)</option>
+              <option value="sharp" selected data-i18n="optSharp">Sharps (♯)</option>
+              <option value="flat" data-i18n="optFlat">Flats (♭)</option>
             </select>
           </div>
         </div>
@@ -802,45 +839,45 @@
       <!-- PAGE A: SING / PLAY LIVE (MICROPHONE) -->
       <section id="panelSing" class="panel hidden">
         <div class="panel-title">
-          <span>🎤 Sing or Play Live via Microphone</span>
+          <span data-i18n="singPanelTitle">🎤 Sing or Play Live via Microphone</span>
           <div class="control-group">
-            <label for="sourceInstSing">I am singing / playing:</label>
+            <label for="sourceInstSing" data-i18n="singInstLabel">I am singing / playing:</label>
             <select id="sourceInstSing" class="source-inst-sync">
-              <option value="0" selected>Vocals / Piano (Concert C)</option>
-              <option value="-2">B♭ Trumpet / Tenor Sax (B♭)</option>
-              <option value="-9">E♭ Alto Sax (E♭)</option>
+              <option value="0" selected data-i18n="instC">Vocals / Piano (Concert C)</option>
+              <option value="-2" data-i18n="instBb">B♭ Trumpet / Tenor Sax (B♭)</option>
+              <option value="-9" data-i18n="instEb">E♭ Alto Sax (E♭)</option>
             </select>
           </div>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:10px;">
           <div class="controls-row">
-            <button id="micBtn" class="btn-rose">● Start Recording (1-bar count-in)</button>
+            <button id="micBtn" class="btn-rose" data-i18n="micStartBtn">● Start Recording (1-bar count-in)</button>
             <label style="font-size:0.82rem;display:flex;align-items:center;gap:5px;">
-              <input type="checkbox" id="micMetroChk" checked /> Metronome during recording
+              <input type="checkbox" id="micMetroChk" checked /> <span data-i18n="micMetroLabel">Metronome during recording</span>
             </label>
           </div>
 
           <div class="control-group" style="justify-content:space-between;flex-wrap:wrap;">
-            <label for="latencySlider">Mic latency compensation: <strong id="latencyVal">120 ms</strong></label>
+            <label for="latencySlider"><span data-i18n="latencyLabel">Mic latency compensation:</span> <strong id="latencyVal">120 ms</strong></label>
             <input type="range" id="latencySlider" min="0" max="300" step="10" value="120" style="flex:1;min-width:140px;" />
           </div>
 
           <div class="meter-bar"><div id="micMeter" class="meter-fill"></div></div>
-          <div id="micStatus" class="status-line">Press Start Recording, wait for the 1-bar count-in, and sing or play on the beat.</div>
+          <div id="micStatus" class="status-line" data-i18n="micStatusIdle">Press Start Recording, wait for the 1-bar count-in, and sing or play on the beat.</div>
         </div>
       </section>
 
       <!-- PAGE B: UPLOAD AUDIO -->
       <section id="panelUpload" class="panel hidden">
         <div class="panel-title">
-          <span>📁 Upload Audio File (MP3, WAV, M4A, OGG)</span>
+          <span data-i18n="uploadPanelTitle">📁 Upload Audio File (MP3, WAV, M4A, OGG)</span>
           <div class="control-group">
-            <label for="sourceInstUpload">Instrument in recording:</label>
+            <label for="sourceInstUpload" data-i18n="uploadInstLabel">Instrument in recording:</label>
             <select id="sourceInstUpload" class="source-inst-sync">
-              <option value="0" selected>Vocals / Piano (Concert C)</option>
-              <option value="-2">B♭ Trumpet / Tenor Sax (B♭)</option>
-              <option value="-9">E♭ Alto Sax (E♭)</option>
+              <option value="0" selected data-i18n="instC">Vocals / Piano (Concert C)</option>
+              <option value="-2" data-i18n="instBb">B♭ Trumpet / Tenor Sax (B♭)</option>
+              <option value="-9" data-i18n="instEb">E♭ Alto Sax (E♭)</option>
             </select>
           </div>
         </div>
@@ -848,22 +885,22 @@
         <div style="display:flex;flex-direction:column;gap:10px;">
           <input type="file" id="audioFileInput" accept="audio/*" />
           <div class="controls-row">
-            <button id="analyzeFileBtn" class="btn-gold">✨ Transcribe File to Notes</button>
+            <button id="analyzeFileBtn" class="btn-gold" data-i18n="analyzeBtn">✨ Transcribe File to Notes</button>
             <label style="font-size:0.82rem;display:flex;align-items:center;gap:5px;">
-              <input type="checkbox" id="trimSilenceChk" checked /> Start on first note (trim silence)
+              <input type="checkbox" id="trimSilenceChk" checked /> <span data-i18n="trimSilenceLabel">Start on first note (trim silence)</span>
             </label>
           </div>
-          <div id="fileStatus" class="status-line">Select a monophonic recording from your phone or computer.</div>
+          <div id="fileStatus" class="status-line" data-i18n="fileStatusIdle">Select a monophonic recording from your phone or computer.</div>
         </div>
       </section>
 
       <!-- PAGE C: PLAY ON KEYBOARD -->
       <section id="panelKeys" class="panel hidden">
         <div class="panel-title">
-          <span>🎹 Play on Keyboard</span>
+          <span data-i18n="keysPanelTitle">🎹 Play on Keyboard</span>
           <div class="controls-row">
             <div class="control-group">
-              <label for="soundSelect">Sound:</label>
+              <label for="soundSelect" data-i18n="soundLabel">Sound:</label>
               <select id="soundSelect">
                 <option value="grand_piano">Grand Piano</option>
                 <option value="epiano">Electric Piano (E-Piano / Rhodes)</option>
@@ -878,12 +915,12 @@
               </select>
             </div>
             <div class="control-group" id="rangeGroup">
-              <button class="btn-sm" data-range="low">Low C4–B4</button>
-              <button class="btn-sm" data-range="high">High C5–B5</button>
-              <button class="btn-sm btn-active" data-range="all">All C4–B5</button>
+              <button class="btn-sm" data-range="low" data-i18n="rangeLow">Low C4–B4</button>
+              <button class="btn-sm" data-range="high" data-i18n="rangeHigh">High C5–B5</button>
+              <button class="btn-sm btn-active" data-range="all" data-i18n="rangeAll">All C4–B5</button>
             </div>
-            <button id="recordKeysBtn" class="btn-rose">● Record Keys (1-bar count-in)</button>
-            <button id="panicBtn" class="btn-sm">🔇 Stop Sound</button>
+            <button id="recordKeysBtn" class="btn-rose" data-i18n="recordKeysStart">● Record Keys (1-bar count-in)</button>
+            <button id="panicBtn" class="btn-sm" data-i18n="panicBtn">🔇 Stop Sound</button>
           </div>
         </div>
 
@@ -892,24 +929,25 @@
         </div>
       </section>
 
-      <!-- SHEET MUSIC SCORE & A4 PDF EXPORT -->
+      <!-- SHEET MUSIC SCORE & EXPORTS (PDF + MIDI) -->
       <section class="panel">
         <div class="panel-title">
-          <span>🎼 Your Sheet Music &amp; A4 PDF Export</span>
+          <span data-i18n="scorePanelTitle">🎼 Your Sheet Music, MIDI &amp; A4 PDF Export</span>
           <div class="controls-row">
-            <button id="playScoreBtn" class="btn-emerald">▶ Play Score</button>
-            <button id="demoBtn" class="btn-sm">🎵 Demo</button>
-            <button id="clearScoreBtn" class="btn-sm">🗑️ Clear</button>
+            <button id="playScoreBtn" class="btn-emerald" data-i18n="playScoreBtn">▶ Play Score</button>
+            <button id="demoBtn" class="btn-sm" data-i18n="demoBtn">🎵 Demo</button>
+            <button id="clearScoreBtn" class="btn-sm" data-i18n="clearBtn">🗑️ Clear</button>
             <label style="font-size:0.8rem;display:flex;align-items:center;gap:4px;">
-              <input type="checkbox" id="showEbStaffChk" checked /> Show E♭ staff
+              <input type="checkbox" id="showEbStaffChk" checked /> <span data-i18n="showEbLabel">Show E♭ staff</span>
             </label>
             <label style="font-size:0.8rem;display:flex;align-items:center;gap:4px;">
               <input type="checkbox" id="esOctaveScoreChk" checked /> E♭ -8va
             </label>
             <label style="font-size:0.8rem;display:flex;align-items:center;gap:4px;">
-              <input type="checkbox" id="showValvesScoreChk" checked /> Valves
+              <input type="checkbox" id="showValvesScoreChk" checked /> <span data-i18n="valvesScoreLabel">Valves</span>
             </label>
-            <button id="exportPdfBtn" class="btn-gold">📄 Export PDF (A4)</button>
+            <button id="exportMidiBtn" class="btn-blue" data-i18n="exportMidiBtn">🎹 Export MIDI (Piano C)</button>
+            <button id="exportPdfBtn" class="btn-gold" data-i18n="exportPdfBtn">📄 Export PDF (A4)</button>
           </div>
         </div>
 
@@ -925,22 +963,51 @@
         <a class="band-link" href="https://www.skippabeat.nl" target="_blank" rel="noopener">SKIPPABEAT</a>
         <a class="band-link" href="https://www.skankinrebels.nl" target="_blank" rel="noopener">SKANKIN'REBELS</a>
         <a class="band-link" href="https://www.ratatta.nl" target="_blank" rel="noopener">RATATTA!</a>
+        <a class="band-link" href="https://www.macm.nu" target="_blank" rel="noopener">MAC'M</a>
       </div>
       <div class="footer-note">
-        Contact: <a href="mailto:direct2stage@gmail.com">direct2stage@gmail.com</a><br />
-        Voluntarily made to simplify things<br />
-        Not satisfied? Try <a href="https://www.songscription.ai/nl" target="_blank" rel="noopener">https://www.songscription.ai/nl</a>
+        <span data-i18n="contactLabel">Contact:</span> <a href="mailto:direct2stage@gmail.com">direct2stage@gmail.com</a><br />
+        <span data-i18n="voluntaryNote">Voluntarily made to simplify things</span><br />
+        <span data-i18n="notSatisfied">Not satisfied? Try</span> <a href="https://www.songscription.ai/nl" target="_blank" rel="noopener">https://www.songscription.ai/nl</a>
       </div>
       <div class="changelog">
-        <strong class="version-title">Version 26.6 — Last updated: December 3, 2026 at 16:10</strong>
+        <strong class="version-title" data-i18n="v270Title">Version 27.0 — Last updated: December 3, 2026 at 17:06</strong>
         <ul>
-          <li><strong>Full English Translation:</strong> Converted all interface labels, buttons, menus, status messages, and PDF exports into English.</li>
-          <li><strong>10 Keyboard Instrument Sounds:</strong> Expanded keyboard synthesis with Grand Piano, Electric Piano (Rhodes), Strings, Jazz/Rock Organ, Electric/Acoustic Bass, Brass Section, Warm Synth Pad, Acoustic Guitar, Electric Guitar (Overdrive), and Saxophone/Flute.</li>
-          <li><strong>Rebranding &amp; Footer Update:</strong> Renamed the app to <em>NOTE-IFY STUDIO</em>, added contact info (<code>direct2stage@gmail.com</code>), and updated the footer note and reference link.</li>
+          <li data-i18n-html="v270Item1"><strong>MIDI Export (Piano Treble Clef / C Only):</strong> Added one-click Standard MIDI File (<code>.mid</code>) export containing only the concert-pitch <strong>Piano (C)</strong> treble-clef melody track with tempo (BPM) and time signature metadata.</li>
         </ul>
 
         <details>
-          <summary>View Previous Releases (v26.0 – v26.5)</summary>
+          <summary data-i18n="prevReleasesSummary">View Previous Releases (v26.0 – v26.9)</summary>
+
+          <div class="history-item">
+            <strong class="past-version">Version 26.9 — December 3, 2026 at 16:26</strong>
+            <ul>
+              <li><strong>Flag-Only Language Selector:</strong> Removed the text abbreviations (<code>EN</code>, <code>NL</code>, <code>FR</code>, <code>ES</code>, <code>DE</code>) from the header language buttons so only clean flag icons (🇬🇧 🇳🇱 🇫🇷 🇪🇸 🇩🇪) are shown.</li>
+            </ul>
+          </div>
+
+          <div class="history-item">
+            <strong class="past-version">Version 26.8 — December 3, 2026 at 16:22</strong>
+            <ul>
+              <li><strong>Multi-Language Support (5 Languages):</strong> Added language selector at the top for <em>English, Dutch, French, Spanish,</em> and <em>German</em> with full instant translation across the entire app and PDF export.</li>
+            </ul>
+          </div>
+
+          <div class="history-item">
+            <strong class="past-version">Version 26.7 — December 3, 2026 at 16:18</strong>
+            <ul>
+              <li><strong>Footer Band Links Update:</strong> Added the <em>MAC'M</em> link (<code>https://www.macm.nu</code>) alongside the existing band links in the footer.</li>
+            </ul>
+          </div>
+
+          <div class="history-item">
+            <strong class="past-version">Version 26.6 — December 3, 2026 at 16:10</strong>
+            <ul>
+              <li><strong>Full English Translation:</strong> Converted all interface labels, buttons, menus, status messages, and PDF exports into English.</li>
+              <li><strong>10 Keyboard Instrument Sounds:</strong> Expanded keyboard synthesis with Grand Piano, Electric Piano (Rhodes), Strings, Jazz/Rock Organ, Electric/Acoustic Bass, Brass Section, Warm Synth Pad, Acoustic Guitar, Electric Guitar (Overdrive), and Saxophone/Flute.</li>
+              <li><strong>Rebranding &amp; Footer Update:</strong> Renamed the app to <em>NOTE-IFY STUDIO</em>, added contact info (<code>direct2stage@gmail.com</code>), and updated the footer note and reference link.</li>
+            </ul>
+          </div>
 
           <div class="history-item">
             <strong class="past-version">Version 26.5 — Start Screen &amp; Workspace Navigation</strong>
@@ -996,20 +1063,568 @@
   <!-- INSTALL MODAL -->
   <div id="installModal" class="modal-backdrop">
     <div class="modal">
-      <h2>📲 NOTE-IFY STUDIO as an App</h2>
-      <p>Use the studio full-screen and 100% offline on your phone or tablet:</p>
+      <h2 data-i18n="modalTitle">📲 NOTE-IFY STUDIO as an App</h2>
+      <p data-i18n="modalIntro">Use the studio full-screen and 100% offline on your phone or tablet:</p>
       <ul>
-        <li><strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share icon</strong> at the bottom (square with upward arrow) and choose <strong>Add to Home Screen</strong>.</li>
-        <li><strong>Android (Chrome):</strong> Tap the <strong>3 dots (⋮)</strong> in the top-right corner and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+        <li data-i18n-html="modalIos"><strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share icon</strong> at the bottom (square with upward arrow) and choose <strong>Add to Home Screen</strong>.</li>
+        <li data-i18n-html="modalAndroid"><strong>Android (Chrome):</strong> Tap the <strong>3 dots (⋮)</strong> in the top-right corner and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
       </ul>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
-        <button id="downloadHtmlBtn" class="btn-emerald">💾 Download Offline HTML</button>
-        <button id="closeModalBtn" class="btn-gold">Close</button>
+        <button id="downloadHtmlBtn" class="btn-emerald" data-i18n="downloadHtmlBtn">💾 Download Offline HTML</button>
+        <button id="closeModalBtn" class="btn-gold" data-i18n="closeBtn">Close</button>
       </div>
     </div>
   </div>
 
   <script>
+    /* ==========================================================================
+       0. MULTI-LANGUAGE DICTIONARY (EN, NL, FR, ES, DE)
+    ========================================================================== */
+    const TRANSLATIONS = {
+      en: {
+        pageTitle: 'NOTE-IFY STUDIO — Start Making Music',
+        brandSubtitle: 'Piano (C) • B♭ Trumpet (B♭) • E♭ Instrument (E♭) — Offline & Live',
+        offlineReady: '● Offline Ready',
+        appMode: '● App Mode',
+        installBtn: '📲 Install as App',
+        startTitle: '🎵 Start Making Music',
+        startSubtitle: 'Choose how you want to begin below. You will jump straight into the right workspace, and the studio automatically transcribes everything into sheet music for <strong>Piano (C)</strong>, <strong>B♭ Trumpet (B♭)</strong>, and <strong>E♭ Instrument (E♭)</strong>.',
+        choiceSingTitle: 'Sing / Play Live',
+        choiceSingDesc: 'Sing your melody or play live on your real trumpet or saxophone to the metronome beat (including latency compensation).',
+        choiceSingCta: 'Go to Sing / Play Live →',
+        choiceUploadTitle: 'Upload Audio',
+        choiceUploadDesc: 'Upload an existing audio file (<strong>MP3, WAV, M4A, OGG</strong>) from your phone or computer and convert it into sheet music.',
+        choiceUploadCta: 'Go to Upload Audio →',
+        choiceKeysTitle: 'Play on Keyboard',
+        choiceKeysDesc: 'Play on the interactive piano keyboard with 10 different instrument sounds, view trumpet valve fingerings, and record in time.',
+        choiceKeysCta: 'Go to Play on Keyboard →',
+        backToStart: '← Start Menu',
+        tabSing: '🎤 Sing / Play Live',
+        tabUpload: '📁 Upload Audio',
+        tabKeys: '🎹 Play on Keyboard',
+        staffPiano: '🎹 Piano (C)',
+        concertPitch: 'Concert Pitch',
+        staffBb: '🎺 B♭ Trumpet (B♭)',
+        valvesLabel: 'Valves:',
+        valveOpen: 'Open (0)',
+        staffEb: '🎷 E♭ Instrument (E♭)',
+        ebSubLabel: 'Alto Sax / Bari Sax / E♭ Clarinet',
+        esOctaveOn: '-8va ON',
+        esOctaveOff: '-8va OFF',
+        esShiftOn: '-3 st (-8va)',
+        esShiftOff: '+9 st (standard)',
+        metroPanelTitle: '⏱️ Tempo, Time Signature & Metronome',
+        metroStart: '▶ Metronome',
+        metroStop: '⏹ Stop Metronome',
+        timeLabel: 'Time:',
+        accidentalLabel: 'Accidentals:',
+        optSharp: 'Sharps (♯)',
+        optFlat: 'Flats (♭)',
+        singPanelTitle: '🎤 Sing or Play Live via Microphone',
+        singInstLabel: 'I am singing / playing:',
+        instC: 'Vocals / Piano (Concert C)',
+        instBb: 'B♭ Trumpet / Tenor Sax (B♭)',
+        instEb: 'E♭ Alto Sax (E♭)',
+        micStartBtn: '● Start Recording (1-bar count-in)',
+        micCountingIn: '⏳ Counting in...',
+        micStopBtn: '⏹ Stop Recording & Transcribe',
+        micMetroLabel: 'Metronome during recording',
+        latencyLabel: 'Mic latency compensation:',
+        micStatusIdle: 'Press Start Recording, wait for the 1-bar count-in, and sing or play on the beat.',
+        micStatusCountIn: 'Listen to the 1-bar count-in...',
+        micStatusRec: 'Recording ({bpm} BPM, compensation -{lat} ms)...',
+        micStatusDenied: 'Microphone access denied or unavailable (requires HTTPS).',
+        micStatusSuccess: '✅ {n} notes transcribed onto the sheet music!',
+        micStatusEmpty: 'No clear pitches detected. Try singing or playing a bit louder.',
+        uploadPanelTitle: '📁 Upload Audio File (MP3, WAV, M4A, OGG)',
+        uploadInstLabel: 'Instrument in recording:',
+        analyzeBtn: '✨ Transcribe File to Notes',
+        trimSilenceLabel: 'Start on first note (trim silence)',
+        fileStatusIdle: 'Select a monophonic recording from your phone or computer.',
+        fileStatusSelectFirst: 'Please select an audio file first (MP3, WAV, M4A, or OGG).',
+        fileStatusAnalyzing: 'Analyzing {name}...',
+        fileStatusSuccess: '✅ Done! Transcribed {n} notes from "{name}" onto the score.',
+        fileStatusEmpty: 'No recognizable melody found in this audio file.',
+        fileStatusError: 'Error reading audio file: {err}',
+        keysPanelTitle: '🎹 Play on Keyboard',
+        soundLabel: 'Sound:',
+        rangeLow: 'Low C4–B4',
+        rangeHigh: 'High C5–B5',
+        rangeAll: 'All C4–B5',
+        recordKeysStart: '● Record Keys (1-bar count-in)',
+        recordKeysStop: '⏹ Stop Key Recording',
+        panicBtn: '🔇 Stop Sound',
+        scorePanelTitle: '🎼 Your Sheet Music, MIDI & A4 PDF Export',
+        playScoreBtn: '▶ Play Score',
+        demoBtn: '🎵 Demo',
+        clearBtn: '🗑️ Clear',
+        showEbLabel: 'Show E♭ staff',
+        valvesScoreLabel: 'Valves',
+        exportMidiBtn: '🎹 Export MIDI (Piano C)',
+        exportPdfBtn: '📄 Export PDF (A4)',
+        scoreLabelPiano: 'Piano (C)',
+        scoreLabelBb: 'Trumpet (B♭)',
+        scoreLabelEb8va: 'E♭ (-8va)',
+        scoreLabelEbStd: 'E♭ Inst.',
+        pdfHeaderTitle: 'NOTE-IFY STUDIO - Sheet Music Score',
+        pdfMetaLine: 'Tempo: {bpm} BPM | Time Signature: {beats}/4',
+        contactLabel: 'Contact:',
+        voluntaryNote: 'Voluntarily made to simplify things',
+        notSatisfied: 'Not satisfied? Try',
+        v270Title: 'Version 27.0 — Last updated: December 3, 2026 at 17:06',
+        v270Item1: '<strong>MIDI Export (Piano Treble Clef / C Only):</strong> Added one-click Standard MIDI File (<code>.mid</code>) export containing only the concert-pitch <strong>Piano (C)</strong> treble-clef melody track with tempo (BPM) and time signature metadata.',
+        prevReleasesSummary: 'View Previous Releases (v26.0 – v26.9)',
+        modalTitle: '📲 NOTE-IFY STUDIO as an App',
+        modalIntro: 'Use the studio full-screen and 100% offline on your phone or tablet:',
+        modalIos: '<strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share icon</strong> at the bottom (square with upward arrow) and choose <strong>Add to Home Screen</strong>.',
+        modalAndroid: '<strong>Android (Chrome):</strong> Tap the <strong>3 dots (⋮)</strong> in the top-right corner and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.',
+        downloadHtmlBtn: '💾 Download Offline HTML',
+        closeBtn: 'Close'
+      },
+      nl: {
+        pageTitle: 'NOTE-IFY STUDIO — Start Muziek Maken',
+        brandSubtitle: 'Piano (C) • Bes-Trompet (B♭) • Es-Instrument (E♭) — Offline & Live',
+        offlineReady: '● Offline Klaar',
+        appMode: '● App-modus',
+        installBtn: '📲 Installeer als App',
+        startTitle: '🎵 Start Muziek Maken',
+        startSubtitle: 'Kies hieronder hoe je wilt beginnen. Je komt direct in de juiste werkruimte terecht en de studio zet alles automatisch om naar bladmuziek voor <strong>Piano (C)</strong>, <strong>Bes-Trompet (B♭)</strong> en <strong>Es-Instrument (E♭)</strong>.',
+        choiceSingTitle: 'Zelf Inzingen / Inspelen',
+        choiceSingDesc: 'Zing je melodie in of speel live mee op je echte trompet of saxofoon op de maat van de metronoom (inclusief vertragingscorrectie).',
+        choiceSingCta: 'Ga naar Inzingen / Inspelen →',
+        choiceUploadTitle: 'Audio Uploaden',
+        choiceUploadDesc: 'Upload een bestaand geluidsbestand (<strong>MP3, WAV, M4A, OGG</strong>) vanaf je telefoon of computer en laat dit omzetten naar bladmuziek.',
+        choiceUploadCta: 'Ga naar Audio Uploaden →',
+        choiceKeysTitle: 'Inspelen op de Toetsen',
+        choiceKeysDesc: 'Speel op het interactieve pianoklavier met 10 verschillende instrumentklanken, bekijk de ventielgrepen en neem strak in de maat op.',
+        choiceKeysCta: 'Ga naar Inspelen op Toetsen →',
+        backToStart: '← Startmenu',
+        tabSing: '🎤 Inzingen / Inspelen',
+        tabUpload: '📁 Audio Uploaden',
+        tabKeys: '🎹 Op de Toetsen',
+        staffPiano: '🎹 Piano (C)',
+        concertPitch: 'Concerttoon (C)',
+        staffBb: '🎺 Bes-Trompet (B♭)',
+        valvesLabel: 'Ventielen:',
+        valveOpen: 'Open (0)',
+        staffEb: '🎷 Es-Instrument (E♭)',
+        ebSubLabel: 'Altsax / Baritonsax / Es-Klarinet',
+        esOctaveOn: '-8va AAN',
+        esOctaveOff: '-8va UIT',
+        esShiftOn: '-3 ht (-8va)',
+        esShiftOff: '+9 ht (standaard)',
+        metroPanelTitle: '⏱️ Tempo, Maatsoort & Metronoom',
+        metroStart: '▶ Metronoom',
+        metroStop: '⏹ Stop Metronoom',
+        timeLabel: 'Maat:',
+        accidentalLabel: 'Voortekens:',
+        optSharp: 'Kruisen (♯)',
+        optFlat: 'Mollen (♭)',
+        singPanelTitle: '🎤 Zelf Inzingen of Inspelen via Microfoon',
+        singInstLabel: 'Ik zing / speel op:',
+        instC: 'Zang / Piano (Concert C)',
+        instBb: 'Bes-Trompet / Tenorsax (B♭)',
+        instEb: 'Es-Altsax (E♭)',
+        micStartBtn: '● Start Opname (1 maat aftellen)',
+        micCountingIn: '⏳ Aftellen...',
+        micStopBtn: '⏹ Stop Opname & Noteer',
+        micMetroLabel: 'Metronoom tijdens opname',
+        latencyLabel: 'Microfoon-vertragingscorrectie:',
+        micStatusIdle: 'Druk op Start Opname, wacht 1 maat aftellen en zing of speel op de tel.',
+        micStatusCountIn: 'Luister naar 1 maat aftellen...',
+        micStatusRec: 'Opname loopt ({bpm} BPM, correctie -{lat} ms)...',
+        micStatusDenied: 'Microfoon geweigerd of niet beschikbaar (vereist HTTPS).',
+        micStatusSuccess: '✅ {n} noten uitgeschreven op de bladmuziek!',
+        micStatusEmpty: 'Geen duidelijke toonhoogtes herkend. Zing of speel iets luider.',
+        uploadPanelTitle: '📁 Audiobestand Uploaden (MP3, WAV, M4A, OGG)',
+        uploadInstLabel: 'Instrument in opname:',
+        analyzeBtn: '✨ Analyseer Bestand naar Noten',
+        trimSilenceLabel: 'Start bij eerste noot (stilte wegknippen)',
+        fileStatusIdle: 'Kies een eenstemmige opname vanaf je telefoon of computer.',
+        fileStatusSelectFirst: 'Kies eerst een audiobestand (MP3, WAV, M4A of OGG).',
+        fileStatusAnalyzing: 'Analyseren van {name}...',
+        fileStatusSuccess: '✅ Klaar! {n} noten uit "{name}" op de balk gezet.',
+        fileStatusEmpty: 'Geen herkenbare melodie gevonden in dit geluidsbestand.',
+        fileStatusError: 'Fout bij lezen van audiobestand: {err}',
+        keysPanelTitle: '🎹 Inspelen op de Toetsen',
+        soundLabel: 'Klank:',
+        rangeLow: 'Laag C4–B4',
+        rangeHigh: 'Hoog C5–B5',
+        rangeAll: 'Alles C4–B5',
+        recordKeysStart: '● Toetsen Opnemen (1 maat aftellen)',
+        recordKeysStop: '⏹ Stop Toetsopname',
+        panicBtn: '🔇 Stop Geluid',
+        scorePanelTitle: '🎼 Jouw Bladmuziek, MIDI & A4 PDF-Export',
+        playScoreBtn: '▶ Speel Partituur',
+        demoBtn: '🎵 Demo',
+        clearBtn: '🗑️ Wis',
+        showEbLabel: 'Toon Es-balk',
+        valvesScoreLabel: 'Ventielen',
+        exportMidiBtn: '🎹 Exporteer MIDI (Piano C)',
+        exportPdfBtn: '📄 Exporteer PDF (A4)',
+        scoreLabelPiano: 'Piano (C)',
+        scoreLabelBb: 'Trompet (B♭)',
+        scoreLabelEb8va: 'Es (-8va)',
+        scoreLabelEbStd: 'Es Inst.',
+        pdfHeaderTitle: 'NOTE-IFY STUDIO - Bladmuziek Partituur',
+        pdfMetaLine: 'Tempo: {bpm} BPM | Maatsoort: {beats}/4',
+        contactLabel: 'Contact:',
+        voluntaryNote: 'Vrijwillig gemaakt om het makkelijker te maken',
+        notSatisfied: 'Niet tevreden? Probeer',
+        v270Title: 'Versie 27.0 — Laatst bijgewerkt: 3 december 2026 om 17:06',
+        v270Item1: '<strong>MIDI-export (alleen Piano G-sleutel / C):</strong> Knop toegevoegd om de partituur direct als standaard MIDI-bestand (<code>.mid</code>) te downloaden met uitsluitend de <strong>Piano (C)</strong> G-sleutel melodie, inclusief tempo (BPM) en maatsoort.',
+        prevReleasesSummary: 'Bekijk eerdere versies (v26.0 – v26.9)',
+        modalTitle: '📲 NOTE-IFY STUDIO als App',
+        modalIntro: 'Gebruik de studio schermvullend en 100% offline op je telefoon of tablet:',
+        modalIos: '<strong>iPhone / iPad (Safari):</strong> Tik onderaan op het <strong>Deel-icoon</strong> (vierkantje met pijl omhoog) en kies <strong>Zet op beginscherm</strong>.',
+        modalAndroid: '<strong>Android (Chrome):</strong> Tik rechtsboven op de <strong>3 puntjes (⋮)</strong> en kies <strong>App installeren</strong> of <strong>Toevoegen aan startscherm</strong>.',
+        downloadHtmlBtn: '💾 Download Offline HTML',
+        closeBtn: 'Sluiten'
+      },
+      fr: {
+        pageTitle: 'NOTE-IFY STUDIO — Commencer à Faire de la Musique',
+        brandSubtitle: 'Piano (Ut) • Trompette Si♭ (B♭) • Instrument Mi♭ (E♭) — Hors ligne & En direct',
+        offlineReady: '● Prêt hors ligne',
+        appMode: '● Mode App',
+        installBtn: '📲 Installer l’App',
+        startTitle: '🎵 Commencer à Faire de la Musique',
+        startSubtitle: 'Choisissez comment vous souhaitez commencer ci-dessous. Vous accéderez directement au bon espace de travail et le studio transcrit tout automatiquement en partition pour <strong>Piano (Ut)</strong>, <strong>Trompette Si♭ (B♭)</strong> et <strong>Instrument Mi♭ (E♭)</strong>.',
+        choiceSingTitle: 'Chanter / Jouer en Direct',
+        choiceSingDesc: 'Chantez votre mélodie ou jouez en direct sur votre trompette ou saxophone au rythme du métronome (avec compensation de latence).',
+        choiceSingCta: 'Aller à Chanter / Jouer →',
+        choiceUploadTitle: 'Importer un Audio',
+        choiceUploadDesc: 'Importez un fichier audio existant (<strong>MP3, WAV, M4A, OGG</strong>) depuis votre téléphone ou ordinateur et convertissez-le en partition.',
+        choiceUploadCta: 'Aller à Importer un Audio →',
+        choiceKeysTitle: 'Jouer au Clavier',
+        choiceKeysDesc: 'Jouez sur le clavier interactif avec 10 sons d’instruments différents, voyez les doigtés de trompette et enregistrez en rythme.',
+        choiceKeysCta: 'Aller à Jouer au Clavier →',
+        backToStart: '← Menu principal',
+        tabSing: '🎤 Chanter / En direct',
+        tabUpload: '📁 Importer Audio',
+        tabKeys: '🎹 Jouer au Clavier',
+        staffPiano: '🎹 Piano (Ut)',
+        concertPitch: 'Son réel (Ut)',
+        staffBb: '🎺 Trompette Si♭ (B♭)',
+        valvesLabel: 'Pistons :',
+        valveOpen: 'À vide (0)',
+        staffEb: '🎷 Instrument Mi♭ (E♭)',
+        ebSubLabel: 'Sax Alto / Sax Baryton / Clarinette Mi♭',
+        esOctaveOn: '-8va ACTIF',
+        esOctaveOff: '-8va INACTIF',
+        esShiftOn: '-3 dt (-8va)',
+        esShiftOff: '+9 dt (standard)',
+        metroPanelTitle: '⏱️ Tempo, Signature Rythmique & Métronome',
+        metroStart: '▶ Métronome',
+        metroStop: '⏹ Arrêter Métronome',
+        timeLabel: 'Mesure :',
+        accidentalLabel: 'Altérations :',
+        optSharp: 'Dièses (♯)',
+        optFlat: 'Bémols (♭)',
+        singPanelTitle: '🎤 Chanter ou Jouer en Direct via Microphone',
+        singInstLabel: 'Je chante / joue :',
+        instC: 'Chant / Piano (Ut)',
+        instBb: 'Trompette Si♭ / Sax Ténor (B♭)',
+        instEb: 'Saxophone Alto Mi♭ (E♭)',
+        micStartBtn: '● Démarrer l’enregistrement (1 mesure)',
+        micCountingIn: '⏳ Décompte...',
+        micStopBtn: '⏹ Arrêter & Transcrire',
+        micMetroLabel: 'Métronome pendant l’enregistrement',
+        latencyLabel: 'Compensation de latence micro :',
+        micStatusIdle: 'Appuyez sur Démarrer l’enregistrement, attendez 1 mesure de décompte et chantez ou jouez en rythme.',
+        micStatusCountIn: 'Écoutez le décompte d’une mesure...',
+        micStatusRec: 'Enregistrement ({bpm} BPM, compensation -{lat} ms)...',
+        micStatusDenied: 'Accès au microphone refusé ou indisponible (HTTPS requis).',
+        micStatusSuccess: '✅ {n} notes transcrites sur la partition !',
+        micStatusEmpty: 'Aucune hauteur claire détectée. Essayez de chanter ou jouer un peu plus fort.',
+        uploadPanelTitle: '📁 Importer un Fichier Audio (MP3, WAV, M4A, OGG)',
+        uploadInstLabel: 'Instrument enregistré :',
+        analyzeBtn: '✨ Transcrire le Fichier en Notes',
+        trimSilenceLabel: 'Démarrer à la 1re note (couper le silence)',
+        fileStatusIdle: 'Sélectionnez un enregistrement monodique sur votre téléphone ou ordinateur.',
+        fileStatusSelectFirst: 'Veuillez d’abord sélectionner un fichier audio (MP3, WAV, M4A ou OGG).',
+        fileStatusAnalyzing: 'Analyse de {name}...',
+        fileStatusSuccess: '✅ Terminé ! {n} notes de « {name} » transcrites sur la partition.',
+        fileStatusEmpty: 'Aucune mélodie reconnaissable trouvée dans ce fichier audio.',
+        fileStatusError: 'Erreur lors de la lecture du fichier audio : {err}',
+        keysPanelTitle: '🎹 Jouer au Clavier',
+        soundLabel: 'Son :',
+        rangeLow: 'Grave C4–B4',
+        rangeHigh: 'Aigu C5–B5',
+        rangeAll: 'Tout C4–B5',
+        recordKeysStart: '● Enregistrer Clavier (1 mesure)',
+        recordKeysStop: '⏹ Arrêter l’enregistrement',
+        panicBtn: '🔇 Couper le Son',
+        scorePanelTitle: '🎼 Votre Partition, MIDI & Export PDF A4',
+        playScoreBtn: '▶ Lire Partition',
+        demoBtn: '🎵 Démo',
+        clearBtn: '🗑️ Effacer',
+        showEbLabel: 'Afficher portée Mi♭',
+        valvesScoreLabel: 'Pistons',
+        exportMidiBtn: '🎹 Exporter MIDI (Piano Ut)',
+        exportPdfBtn: '📄 Exporter PDF (A4)',
+        scoreLabelPiano: 'Piano (Ut)',
+        scoreLabelBb: 'Trompette (B♭)',
+        scoreLabelEb8va: 'Mi♭ (-8va)',
+        scoreLabelEbStd: 'Inst. Mi♭',
+        pdfHeaderTitle: 'NOTE-IFY STUDIO - Partition Musicale',
+        pdfMetaLine: 'Tempo : {bpm} BPM | Mesure : {beats}/4',
+        contactLabel: 'Contact :',
+        voluntaryNote: 'Créé bénévolement pour simplifier les choses',
+        notSatisfied: 'Pas satisfait ? Essayez',
+        v270Title: 'Version 27.0 — Dernière mise à jour : 3 décembre 2026 à 17:06',
+        v270Item1: '<strong>Export MIDI (Piano Clé de Sol / Ut uniquement) :</strong> Ajout d’un bouton d’exportation en fichier MIDI standard (<code>.mid</code>) contenant uniquement la piste mélodique <strong>Piano (Ut)</strong> avec tempo (BPM) et signature rythmique.',
+        prevReleasesSummary: 'Voir les versions précédentes (v26.0 – v26.9)',
+        modalTitle: '📲 NOTE-IFY STUDIO en tant qu’App',
+        modalIntro: 'Utilisez le studio en plein écran et 100 % hors ligne sur votre téléphone ou tablette :',
+        modalIos: '<strong>iPhone / iPad (Safari) :</strong> Appuyez sur l’<strong>icône Partager</strong> en bas (carré avec flèche vers le haut) et choisissez <strong>Sur l’écran d’accueil</strong>.',
+        modalAndroid: '<strong>Android (Chrome) :</strong> Appuyez sur les <strong>3 points (⋮)</strong> en haut à droite et choisissez <strong>Installer l’application</strong> ou <strong>Ajouter à l’écran d’accueil</strong>.',
+        downloadHtmlBtn: '💾 Télécharger HTML Hors Ligne',
+        closeBtn: 'Fermer'
+      },
+      es: {
+        pageTitle: 'NOTE-IFY STUDIO — Empieza a Hacer Música',
+        brandSubtitle: 'Piano (Do) • Trompeta Si♭ (B♭) • Instrumento Mi♭ (E♭) — Sin conexión y En vivo',
+        offlineReady: '● Listo sin conexión',
+        appMode: '● Modo App',
+        installBtn: '📲 Instalar como App',
+        startTitle: '🎵 Empieza a Hacer Música',
+        startSubtitle: 'Elige cómo quieres empezar abajo. Entrarás directamente en el espacio de trabajo adecuado y el estudio transcribirá todo automáticamente a partitura para <strong>Piano (Do)</strong>, <strong>Trompeta Si♭ (B♭)</strong> e <strong>Instrumento Mi♭ (E♭)</strong>.',
+        choiceSingTitle: 'Cantar / Tocar en Vivo',
+        choiceSingDesc: 'Canta tu melodía o toca en vivo con tu trompeta o saxofón al ritmo del metrónomo (incluye compensación de latencia).',
+        choiceSingCta: 'Ir a Cantar / Tocar en Vivo →',
+        choiceUploadTitle: 'Subir Audio',
+        choiceUploadDesc: 'Sube un archivo de audio existente (<strong>MP3, WAV, M4A, OGG</strong>) desde tu teléfono u ordenador y conviértelo en partitura.',
+        choiceUploadCta: 'Ir a Subir Audio →',
+        choiceKeysTitle: 'Tocar en el Teclado',
+        choiceKeysDesc: 'Toca en el teclado interactivo con 10 sonidos de instrumentos diferentes, mira las posiciones de pistones y graba a tiempo.',
+        choiceKeysCta: 'Ir a Tocar en el Teclado →',
+        backToStart: '← Menú de inicio',
+        tabSing: '🎤 Cantar / En vivo',
+        tabUpload: '📁 Subir Audio',
+        tabKeys: '🎹 Tocar en Teclado',
+        staffPiano: '🎹 Piano (Do)',
+        concertPitch: 'Tono de concierto',
+        staffBb: '🎺 Trompeta Si♭ (B♭)',
+        valvesLabel: 'Pistones:',
+        valveOpen: 'Al aire (0)',
+        staffEb: '🎷 Instrumento Mi♭ (E♭)',
+        ebSubLabel: 'Saxo Alto / Saxo Barítono / Clarinete Mi♭',
+        esOctaveOn: '-8va ACTIVO',
+        esOctaveOff: '-8va INACTIVO',
+        esShiftOn: '-3 st (-8va)',
+        esShiftOff: '+9 st (estándar)',
+        metroPanelTitle: '⏱️ Tempo, Compás y Metrónomo',
+        metroStart: '▶ Metrónomo',
+        metroStop: '⏹ Detener Metrónomo',
+        timeLabel: 'Compás:',
+        accidentalLabel: 'Alteraciones:',
+        optSharp: 'Sostenidos (♯)',
+        optFlat: 'Bemoles (♭)',
+        singPanelTitle: '🎤 Cantar o Tocar en Vivo por Micrófono',
+        singInstLabel: 'Estoy cantando / tocando:',
+        instC: 'Voz / Piano (Do)',
+        instBb: 'Trompeta Si♭ / Saxo Tenor (B♭)',
+        instEb: 'Saxofón Alto Mi♭ (E♭)',
+        micStartBtn: '● Iniciar Grabación (1 compás de cuenta)',
+        micCountingIn: '⏳ Contando...',
+        micStopBtn: '⏹ Detener y Transcribir',
+        micMetroLabel: 'Metrónomo durante la grabación',
+        latencyLabel: 'Compensación de latencia del mic:',
+        micStatusIdle: 'Pulsa Iniciar Grabación, espera 1 compás de cuenta y canta o toca a tiempo.',
+        micStatusCountIn: 'Escucha el compás de cuenta...',
+        micStatusRec: 'Grabando ({bpm} BPM, compensación -{lat} ms)...',
+        micStatusDenied: 'Acceso al micrófono denegado o no disponible (requiere HTTPS).',
+        micStatusSuccess: '✅ ¡{n} notas transcritas en la partitura!',
+        micStatusEmpty: 'No se detectaron tonos claros. Intenta cantar o tocar un poco más fuerte.',
+        uploadPanelTitle: '📁 Subir Archivo de Audio (MP3, WAV, M4A, OGG)',
+        uploadInstLabel: 'Instrumento en la grabación:',
+        analyzeBtn: '✨ Transcribir Archivo a Notas',
+        trimSilenceLabel: 'Empezar en la 1.ª nota (recortar silencio)',
+        fileStatusIdle: 'Selecciona una grabación monofónica desde tu teléfono u ordenador.',
+        fileStatusSelectFirst: 'Por favor, selecciona primero un archivo de audio (MP3, WAV, M4A u OGG).',
+        fileStatusAnalyzing: 'Analizando {name}...',
+        fileStatusSuccess: '✅ ¡Listo! {n} notas de "{name}" transcritas en la partitura.',
+        fileStatusEmpty: 'No se encontró una melodía reconocible en este archivo de audio.',
+        fileStatusError: 'Error al leer el archivo de audio: {err}',
+        keysPanelTitle: '🎹 Tocar en el Teclado',
+        soundLabel: 'Sonido:',
+        rangeLow: 'Grave C4–B4',
+        rangeHigh: 'Agudo C5–B5',
+        rangeAll: 'Todo C4–B5',
+        recordKeysStart: '● Grabar Teclas (1 compás de cuenta)',
+        recordKeysStop: '⏹ Detener Grabación',
+        panicBtn: '🔇 Detener Sonido',
+        scorePanelTitle: '🎼 Tu Partitura, MIDI y Exportación PDF A4',
+        playScoreBtn: '▶ Reproducir',
+        demoBtn: '🎵 Demo',
+        clearBtn: '🗑️ Borrar',
+        showEbLabel: 'Mostrar pentagrama Mi♭',
+        valvesScoreLabel: 'Pistones',
+        exportMidiBtn: '🎹 Exportar MIDI (Piano Do)',
+        exportPdfBtn: '📄 Exportar PDF (A4)',
+        scoreLabelPiano: 'Piano (Do)',
+        scoreLabelBb: 'Trompeta (B♭)',
+        scoreLabelEb8va: 'Mi♭ (-8va)',
+        scoreLabelEbStd: 'Inst. Mi♭',
+        pdfHeaderTitle: 'NOTE-IFY STUDIO - Partitura Musical',
+        pdfMetaLine: 'Tempo: {bpm} BPM | Compás: {beats}/4',
+        contactLabel: 'Contacto:',
+        voluntaryNote: 'Hecho voluntariamente para simplificar las cosas',
+        notSatisfied: '¿No estás satisfecho? Prueba',
+        v270Title: 'Versión 27.0 — Última actualización: 3 de diciembre de 2026 a las 17:06',
+        v270Item1: '<strong>Exportación MIDI (solo Piano Clave de Sol / Do):</strong> Se añadió un botón para descargar un archivo MIDI estándar (<code>.mid</code>) que contiene únicamente la pista melódica de <strong>Piano (Do)</strong> con metadatos de tempo (BPM) y compás.',
+        prevReleasesSummary: 'Ver versiones anteriores (v26.0 – v26.9)',
+        modalTitle: '📲 NOTE-IFY STUDIO como App',
+        modalIntro: 'Usa el estudio a pantalla completa y 100% sin conexión en tu teléfono o tableta:',
+        modalIos: '<strong>iPhone / iPad (Safari):</strong> Toca el <strong>icono Compartir</strong> abajo (cuadrado con flecha hacia arriba) y elige <strong>Añadir a pantalla de inicio</strong>.',
+        modalAndroid: '<strong>Android (Chrome):</strong> Toca los <strong>3 puntos (⋮)</strong> arriba a la derecha y elige <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.',
+        downloadHtmlBtn: '💾 Descargar HTML Sin Conexión',
+        closeBtn: 'Cerrar'
+      },
+      de: {
+        pageTitle: 'NOTE-IFY STUDIO — Fang an Musik zu Machen',
+        brandSubtitle: 'Klavier (C) • B-Trompete (B♭) • Es-Instrument (E♭) — Offline & Live',
+        offlineReady: '● Offline bereit',
+        appMode: '● App-Modus',
+        installBtn: '📲 Als App installieren',
+        startTitle: '🎵 Fang an Musik zu Machen',
+        startSubtitle: 'Wähle unten aus, wie du starten möchtest. Du gelangst direkt in den passenden Arbeitsbereich und das Studio transkribiert alles automatisch in Noten für <strong>Klavier (C)</strong>, <strong>B-Trompete (B♭)</strong> und <strong>Es-Instrument (E♭)</strong>.',
+        choiceSingTitle: 'Live Singen / Spielen',
+        choiceSingDesc: 'Singe deine Melodie ein oder spiele live auf deiner echten Trompete oder deinem Saxophon zum Metronom-Takt (inkl. Latenz-Ausgleich).',
+        choiceSingCta: 'Zu Live Singen / Spielen →',
+        choiceUploadTitle: 'Audio Hochladen',
+        choiceUploadDesc: 'Lade eine vorhandene Audiodatei (<strong>MP3, WAV, M4A, OGG</strong>) von deinem Handy oder Computer hoch und wandle sie in Noten um.',
+        choiceUploadCta: 'Zu Audio Hochladen →',
+        choiceKeysTitle: 'Auf der Tastatur Spielen',
+        choiceKeysDesc: 'Spiele auf der interaktiven Klaviertastatur mit 10 verschiedenen Instrumentenklängen, sieh dir Trompeten-Ventilgriffe an und nimm im Takt auf.',
+        choiceKeysCta: 'Zu Auf der Tastatur Spielen →',
+        backToStart: '← Startmenü',
+        tabSing: '🎤 Live Singen / Spielen',
+        tabUpload: '📁 Audio Hochladen',
+        tabKeys: '🎹 Auf Tastatur Spielen',
+        staffPiano: '🎹 Klavier (C)',
+        concertPitch: 'Klingend (C)',
+        staffBb: '🎺 B-Trompete (B♭)',
+        valvesLabel: 'Ventile:',
+        valveOpen: 'Offen (0)',
+        staffEb: '🎷 Es-Instrument (E♭)',
+        ebSubLabel: 'Altsax / Baritonsax / Es-Klarinette',
+        esOctaveOn: '-8va AN',
+        esOctaveOff: '-8va AUS',
+        esShiftOn: '-3 HT (-8va)',
+        esShiftOff: '+9 HT (Standard)',
+        metroPanelTitle: '⏱️ Tempo, Taktart & Metronom',
+        metroStart: '▶ Metronom',
+        metroStop: '⏹ Metronom stoppen',
+        timeLabel: 'Takt:',
+        accidentalLabel: 'Vorzeichen:',
+        optSharp: 'Kreuze (♯)',
+        optFlat: 'Bs (♭)',
+        singPanelTitle: '🎤 Live über Mikrofon Singen oder Spielen',
+        singInstLabel: 'Ich singe / spiele:',
+        instC: 'Gesang / Klavier (Klingend C)',
+        instBb: 'B-Trompete / Tenorsax (B♭)',
+        instEb: 'Es-Altsaxophon (E♭)',
+        micStartBtn: '● Aufnahme starten (1 Takt Vorzähler)',
+        micCountingIn: '⏳ Vorzähler...',
+        micStopBtn: '⏹ Aufnahme stoppen & Notieren',
+        micMetroLabel: 'Metronom während der Aufnahme',
+        latencyLabel: 'Mikrofon-Latenzkompensation:',
+        micStatusIdle: 'Drücke auf Aufnahme starten, warte 1 Takt Vorzähler ab und singe oder spiele im Takt.',
+        micStatusCountIn: 'Höre auf den 1-Takt-Vorzähler...',
+        micStatusRec: 'Aufnahme läuft ({bpm} BPM, Ausgleich -{lat} ms)...',
+        micStatusDenied: 'Mikrofonzugriff verweigert oder nicht verfügbar (erfordert HTTPS).',
+        micStatusSuccess: '✅ {n} Noten in das Notenblatt transkribiert!',
+        micStatusEmpty: 'Keine klaren Tonhöhen erkannt. Bitte etwas lauter singen oder spielen.',
+        uploadPanelTitle: '📁 Audiodatei Hochladen (MP3, WAV, M4A, OGG)',
+        uploadInstLabel: 'Instrument in der Aufnahme:',
+        analyzeBtn: '✨ Datei in Noten transkribieren',
+        trimSilenceLabel: 'Bei erster Note starten (Stille abschneiden)',
+        fileStatusIdle: 'Wähle eine einstimmige Aufnahme von deinem Handy oder Computer aus.',
+        fileStatusSelectFirst: 'Bitte wähle zuerst eine Audiodatei aus (MP3, WAV, M4A oder OGG).',
+        fileStatusAnalyzing: 'Analysiere {name}...',
+        fileStatusSuccess: '✅ Fertig! {n} Noten aus „{name}“ in die Partitur übertragen.',
+        fileStatusEmpty: 'Keine erkennbare Melodie in dieser Audiodatei gefunden.',
+        fileStatusError: 'Fehler beim Lesen der Audiodatei: {err}',
+        keysPanelTitle: '🎹 Auf der Tastatur Spielen',
+        soundLabel: 'Klang:',
+        rangeLow: 'Tief C4–B4',
+        rangeHigh: 'Hoch C5–B5',
+        rangeAll: 'Alle C4–B5',
+        recordKeysStart: '● Tasten aufnehmen (1 Takt Vorzähler)',
+        recordKeysStop: '⏹ Tastenaufnahme stoppen',
+        panicBtn: '🔇 Ton stoppen',
+        scorePanelTitle: '🎼 Dein Notenblatt, MIDI & A4 PDF-Export',
+        playScoreBtn: '▶ Partitur abspielen',
+        demoBtn: '🎵 Demo',
+        clearBtn: '🗑️ Leeren',
+        showEbLabel: 'Es-System zeigen',
+        valvesScoreLabel: 'Ventile',
+        exportMidiBtn: '🎹 MIDI exportieren (Klavier C)',
+        exportPdfBtn: '📄 PDF exportieren (A4)',
+        scoreLabelPiano: 'Klavier (C)',
+        scoreLabelBb: 'Trompete (B♭)',
+        scoreLabelEb8va: 'Es (-8va)',
+        scoreLabelEbStd: 'Es-Inst.',
+        pdfHeaderTitle: 'NOTE-IFY STUDIO - Notenblatt Partitur',
+        pdfMetaLine: 'Tempo: {bpm} BPM | Taktart: {beats}/4',
+        contactLabel: 'Kontakt:',
+        voluntaryNote: 'Ehrenamtlich erstellt, um Dinge zu vereinfachen',
+        notSatisfied: 'Nicht zufrieden? Probiere',
+        v270Title: 'Version 27.0 — Zuletzt aktualisiert: 3. Dezember 2026 um 17:06',
+        v270Item1: '<strong>MIDI-Export (nur Klavier Violinschlüssel / C):</strong> Schaltfläche zum Exportieren als Standard-MIDI-Datei (<code>.mid</code>) hinzugefügt, die ausschließlich die klingende <strong>Klavier (C)</strong>-Melodiespur samt Tempo (BPM) und Taktart enthält.',
+        prevReleasesSummary: 'Frühere Versionen anzeigen (v26.0 – v26.9)',
+        modalTitle: '📲 NOTE-IFY STUDIO als App',
+        modalIntro: 'Nutze das Studio im Vollbildmodus und 100 % offline auf deinem Smartphone oder Tablet:',
+        modalIos: '<strong>iPhone / iPad (Safari):</strong> Tippe unten auf das <strong>Teilen-Symbol</strong> (Quadrat mit Pfeil nach oben) und wähle <strong>Zum Home-Bildschirm</strong>.',
+        modalAndroid: '<strong>Android (Chrome):</strong> Tippe oben rechts auf die <strong>3 Punkte (⋮)</strong> und wähle <strong>App installieren</strong> oder <strong>Zum Startbildschirm hinzufügen</strong>.',
+        downloadHtmlBtn: '💾 Offline-HTML herunterladen',
+        closeBtn: 'Schließen'
+      }
+    };
+
+    function t(key, vars = {}) {
+      const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
+      let str = dict[key] !== undefined ? dict[key] : (TRANSLATIONS.en[key] || key);
+      for (const [k, v] of Object.entries(vars)) {
+        str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), v);
+      }
+      return str;
+    }
+
+    window.setLanguage = function(lang) {
+      if (!TRANSLATIONS[lang]) lang = 'en';
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('noteify_lang', lang); } catch (e) {}
+
+      document.title = t('pageTitle');
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        el.innerHTML = t(el.dataset.i18nHtml);
+      });
+
+      if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+        document.getElementById('pwaStatus').textContent = t('appMode');
+      }
+
+      document.getElementById('metroToggleBtn').textContent = state.metroRunning ? t('metroStop') : t('metroStart');
+      document.getElementById('micBtn').textContent = micActive ? t('micStopBtn') : t('micStartBtn');
+      document.getElementById('recordKeysBtn').textContent = isRecordingKeys ? t('recordKeysStop') : t('recordKeysStart');
+
+      syncEsOctaveUI();
+      updateLiveCards(state.activeMidi);
+      refreshScore();
+    };
+
     /* ==========================================================================
        1. MUSIC THEORY, TRANSPOSITION & VALVE FINGERINGS
     ========================================================================== */
@@ -1073,6 +1688,7 @@
        2. APPLICATION STATE & PAGE NAVIGATION
     ========================================================================== */
     const state = {
+      lang: 'en',
       currentMode: 'start',
       sound: 'brass',
       useFlats: false,
@@ -1633,7 +2249,7 @@
         document.getElementById('liveNoteBb').textContent = '—';
         document.getElementById('liveNoteEb').textContent = '—';
         document.getElementById('liveHz').textContent = '0 Hz';
-        document.getElementById('valveText').textContent = 'Open (0)';
+        document.getElementById('valveText').textContent = t('valveOpen');
         ['v1', 'v2', 'v3'].forEach(id => document.getElementById(id).classList.remove('pressed'));
         renderSingleLiveStaff('liveCanvasC', null);
         renderSingleLiveStaff('liveCanvasBb', null);
@@ -1654,7 +2270,7 @@
       document.getElementById('liveHz').textContent = Math.round(midiToFreq(concertMidi)) + ' Hz';
 
       const valveStr = getValveCode(bbMidi);
-      document.getElementById('valveText').textContent = valveStr === '0' ? 'Open (0)' : valveStr;
+      document.getElementById('valveText').textContent = valveStr === '0' ? t('valveOpen') : valveStr;
       document.getElementById('v1').classList.toggle('pressed', valveStr.includes('1'));
       document.getElementById('v2').classList.toggle('pressed', valveStr.includes('2'));
       document.getElementById('v3').classList.toggle('pressed', valveStr.includes('3'));
@@ -1725,7 +2341,7 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, parentW, totalHeight);
 
-      const leftPad = 56;
+      const leftPad = 62;
       const rightPad = 14;
       const usableW = parentW - leftPad - rightPad;
       const barW = usableW / barsPerRow;
@@ -1734,11 +2350,14 @@
         const rowTop = topMargin + r * rowHeight;
 
         const staves = [
-          { label: 'Piano (C)', shift: 0 },
-          { label: 'Trumpet (B♭)', shift: 2, isBb: true }
+          { label: t('scoreLabelPiano'), shift: 0 },
+          { label: t('scoreLabelBb'), shift: 2, isBb: true }
         ];
         if (state.showEbStaff) {
-          staves.push({ label: state.esOctaveLower ? 'E♭ (-8va)' : 'E♭ Inst.', shift: state.esOctaveLower ? -3 : 9 });
+          staves.push({
+            label: state.esOctaveLower ? t('scoreLabelEb8va') : t('scoreLabelEbStd'),
+            shift: state.esOctaveLower ? -3 : 9
+          });
         }
 
         staves.forEach((st, sIdx) => {
@@ -1918,7 +2537,7 @@
     function startMetronome() {
       stopMetronome();
       state.metroRunning = true;
-      document.getElementById('metroToggleBtn').textContent = '⏹ Stop Metronome';
+      document.getElementById('metroToggleBtn').textContent = t('metroStop');
       let beat = 0;
       const stepMs = (60 / state.bpm) * 1000;
 
@@ -1935,7 +2554,7 @@
       if (metroTimer) clearInterval(metroTimer);
       metroTimer = null;
       state.metroRunning = false;
-      document.getElementById('metroToggleBtn').textContent = '▶ Metronome';
+      document.getElementById('metroToggleBtn').textContent = t('metroStart');
       highlightBeat(-1);
     }
 
@@ -2116,15 +2735,15 @@
         source.connect(analyser);
         const buf = new Float32Array(analyser.fftSize);
 
-        btn.textContent = '⏳ Counting in...';
-        status.textContent = 'Listen to the 1-bar count-in...';
+        btn.textContent = t('micCountingIn');
+        status.textContent = t('micStatusCountIn');
 
         runCountIn(() => {
           micActive = true;
           micFrames = [];
           micStartTime = performance.now();
-          btn.textContent = '⏹ Stop Recording & Transcribe';
-          status.textContent = `Recording (${state.bpm} BPM, compensation -${state.micLatencyMs} ms)...`;
+          btn.textContent = t('micStopBtn');
+          status.textContent = t('micStatusRec', { bpm: state.bpm, lat: state.micLatencyMs });
 
           if (document.getElementById('micMetroChk').checked) {
             let b = 0;
@@ -2155,7 +2774,7 @@
           }, 25);
         });
       } catch (err) {
-        status.textContent = 'Microphone access denied or unavailable (requires HTTPS).';
+        status.textContent = t('micStatusDenied');
       }
     }
 
@@ -2171,7 +2790,7 @@
       }
 
       document.getElementById('micMeter').style.width = '0%';
-      document.getElementById('micBtn').textContent = '● Start Recording (1-bar count-in)';
+      document.getElementById('micBtn').textContent = t('micStartBtn');
 
       const events = framesToQuantizedEvents(micFrames, state.bpm, state.sourceTranspose, state.micLatencyMs, false);
 
@@ -2179,9 +2798,9 @@
         state.scoreEvents = events;
         refreshScore();
         document.getElementById('micStatus').textContent =
-          `✅ ${events.filter(e => e.midi !== null).length} notes transcribed onto the sheet music!`;
+          t('micStatusSuccess', { n: events.filter(e => e.midi !== null).length });
       } else {
-        document.getElementById('micStatus').textContent = 'No clear pitches detected. Try singing or playing a bit louder.';
+        document.getElementById('micStatus').textContent = t('micStatusEmpty');
       }
     }
 
@@ -2194,11 +2813,11 @@
       const file = input.files && input.files[0];
 
       if (!file) {
-        status.textContent = 'Please select an audio file first (MP3, WAV, M4A, or OGG).';
+        status.textContent = t('fileStatusSelectFirst');
         return;
       }
 
-      status.textContent = 'Analyzing ' + file.name + '...';
+      status.textContent = t('fileStatusAnalyzing', { name: file.name });
       try {
         const ctx = ensureAudioCtx();
         const arrayBuf = await file.arrayBuffer();
@@ -2221,12 +2840,15 @@
         if (events.length) {
           state.scoreEvents = events;
           refreshScore();
-          status.textContent = `✅ Done! Transcribed ${events.filter(e => e.midi !== null).length} notes from "${file.name}" onto the score.`;
+          status.textContent = t('fileStatusSuccess', {
+            n: events.filter(e => e.midi !== null).length,
+            name: file.name
+          });
         } else {
-          status.textContent = 'No recognizable melody found in this audio file.';
+          status.textContent = t('fileStatusEmpty');
         }
       } catch (err) {
-        status.textContent = 'Error reading audio file: ' + err.message;
+        status.textContent = t('fileStatusError', { err: err.message });
       }
     }
 
@@ -2289,8 +2911,108 @@
     }
 
     /* ==========================================================================
-       12. PURE JAVASCRIPT A4 PDF EXPORT
+       12. PURE JAVASCRIPT STANDARD MIDI FILE (.MID) EXPORT — PIANO (C) ONLY
     ========================================================================== */
+    function encodeMidiVarLen(value) {
+      let buffer = value & 0x7F;
+      const bytes = [];
+      while ((value >>= 7) > 0) {
+        buffer <<= 8;
+        buffer |= ((value & 0x7F) | 0x80);
+      }
+      while (true) {
+        bytes.push(buffer & 0xFF);
+        if (buffer & 0x80) buffer >>= 8;
+        else break;
+      }
+      return bytes;
+    }
+
+    function exportPianoMidi() {
+      const ppq = 480; // Ticks per quarter note
+      const ticksPerEighth = ppq / 2; // 240 ticks per eighth note
+      const trackEvents = [];
+
+      function pushMeta(delta, type, dataBytes) {
+        trackEvents.push(...encodeMidiVarLen(delta), 0xFF, type, ...encodeMidiVarLen(dataBytes.length), ...dataBytes);
+      }
+
+      function pushMidi(delta, status, data1, data2) {
+        trackEvents.push(...encodeMidiVarLen(delta), status, data1, data2);
+      }
+
+      // Track Name: "Piano (C)"
+      const trackName = Array.from(new TextEncoder().encode('Piano (C)'));
+      pushMeta(0, 0x03, trackName);
+
+      // Tempo (microseconds per quarter note)
+      const mpqn = Math.round(60000000 / state.bpm);
+      pushMeta(0, 0x51, [(mpqn >> 16) & 0xFF, (mpqn >> 8) & 0xFF, mpqn & 0xFF]);
+
+      // Time Signature (beatsPerBar / 4)
+      pushMeta(0, 0x58, [state.beatsPerBar & 0xFF, 0x02, 0x18, 0x08]);
+
+      // Program Change: Acoustic Grand Piano (0) on Channel 0
+      trackEvents.push(0x00, 0xC0, 0x00);
+
+      // Note Events (Concert pitch / Piano C treble clef)
+      const list = state.scoreEvents.length ? state.scoreEvents : [{ midi: null, eighths: state.beatsPerBar * 2 }];
+      let pendingDelta = 0;
+
+      for (const ev of list) {
+        const durTicks = Math.max(1, Math.round(ev.eighths * ticksPerEighth));
+        if (ev.midi === null || ev.midi === undefined) {
+          pendingDelta += durTicks;
+        } else {
+          const noteNum = Math.max(0, Math.min(127, Math.round(ev.midi)));
+          pushMidi(pendingDelta, 0x90, noteNum, 96); // Note On
+          pushMidi(durTicks, 0x80, noteNum, 0);      // Note Off
+          pendingDelta = 0;
+        }
+      }
+
+      // End of Track
+      pushMeta(pendingDelta, 0x2F, []);
+
+      // Header Chunk (MThd, length 6, format 0, 1 track, 480 ppq)
+      const headerChunk = [
+        0x4D, 0x54, 0x68, 0x64,
+        0x00, 0x00, 0x00, 0x06,
+        0x00, 0x00,
+        0x00, 0x01,
+        (ppq >> 8) & 0xFF, ppq & 0xFF
+      ];
+
+      // Track Chunk Header (MTrk + 4-byte length)
+      const trackLen = trackEvents.length;
+      const trackHeader = [
+        0x4D, 0x54, 0x72, 0x6B,
+        (trackLen >> 24) & 0xFF,
+        (trackLen >> 16) & 0xFF,
+        (trackLen >> 8) & 0xFF,
+        trackLen & 0xFF
+      ];
+
+      const midiBytes = new Uint8Array([...headerChunk, ...trackHeader, ...trackEvents]);
+      const blob = new Blob([midiBytes], { type: 'audio/midi' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `NOTE-IFY_STUDIO_Piano_C_${state.bpm}BPM.mid`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    /* ==========================================================================
+       13. PURE JAVASCRIPT A4 PDF EXPORT
+    ========================================================================== */
+    function toPdfAscii(str) {
+      return str
+        .replace(/♭/g, 'b')
+        .replace(/♯/g, '#')
+        .replace(/[^\x20-\x7E]/g, '');
+    }
+
     function exportScoreAsPDF() {
       const offCanvas = document.createElement('canvas');
       renderScore(offCanvas, 4, 1120);
@@ -2339,11 +3061,14 @@
       pushBytes(imgBytes);
       pushStr('\nendstream\nendobj\n');
 
+      const headerTitle = toPdfAscii(t('pdfHeaderTitle'));
+      const metaLine = toPdfAscii(t('pdfMetaLine', { bpm: state.bpm, beats: state.beatsPerBar }));
+
       const content =
-        `BT /F1 16 Tf ${margin} ${pageH - 48} Td (NOTE-IFY STUDIO - Sheet Music Score) Tj ET\n` +
-        `BT /F1 9 Tf ${margin} ${pageH - 64} Td (Tempo: ${state.bpm} BPM | Time Signature: ${state.beatsPerBar}/4) Tj ET\n` +
+        `BT /F1 16 Tf ${margin} ${pageH - 48} Td (${headerTitle}) Tj ET\n` +
+        `BT /F1 9 Tf ${margin} ${pageH - 64} Td (${metaLine}) Tj ET\n` +
         `q ${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${margin} ${drawY.toFixed(2)} cm /Im1 Do Q\n` +
-        `BT /F1 8 Tf ${margin} 24 Td (NOTE-IFY STUDIO v26.6 | direct2stage@gmail.com) Tj ET\n`;
+        `BT /F1 8 Tf ${margin} 24 Td (NOTE-IFY STUDIO v27.0 | direct2stage@gmail.com) Tj ET\n`;
 
       offsets.push(offset);
       pushStr(`6 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
@@ -2360,13 +3085,13 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'NOTE-IFY_STUDIO_Score.pdf';
+      a.download = `NOTE-IFY_STUDIO_Score_${state.lang.toUpperCase()}.pdf`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
     }
 
     /* ==========================================================================
-       13. PWA MANIFEST & INITIALIZATION
+       14. PWA MANIFEST & INITIALIZATION
     ========================================================================== */
     let deferredInstallPrompt = null;
 
@@ -2390,7 +3115,7 @@
       document.head.appendChild(link);
 
       if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
-        document.getElementById('pwaStatus').textContent = '● App Mode';
+        document.getElementById('pwaStatus').textContent = t('appMode');
       }
 
       window.addEventListener('beforeinstallprompt', (e) => {
@@ -2404,20 +3129,27 @@
       const chk = document.getElementById('esOctaveScoreChk');
       const lbl = document.getElementById('esShiftLabel');
 
-      btn.textContent = state.esOctaveLower ? '-8va ON' : '-8va OFF';
+      btn.textContent = state.esOctaveLower ? t('esOctaveOn') : t('esOctaveOff');
       btn.classList.toggle('btn-active', state.esOctaveLower);
       chk.checked = state.esOctaveLower;
-      lbl.textContent = state.esOctaveLower ? '-3 st (-8va)' : '+9 st (standard)';
+      lbl.textContent = state.esOctaveLower ? t('esShiftOn') : t('esShiftOff');
 
       updateLiveCards(state.activeMidi);
       refreshScore();
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      let savedLang = 'en';
+      try {
+        const stored = localStorage.getItem('noteify_lang');
+        if (stored && TRANSLATIONS[stored]) savedLang = stored;
+      } catch (e) {}
+
       setupPWA();
       buildBeatDots();
       renderKeyboard();
       loadDemoMelody();
+      setLanguage(savedLang);
 
       document.querySelectorAll('.source-inst-sync').forEach(sel => {
         sel.addEventListener('change', e => {
@@ -2489,17 +3221,17 @@
           const events = quantizeNoteSegments(segs, state.bpm);
           if (events.length) state.scoreEvents = events;
           refreshScore();
-          btn.textContent = '● Record Keys (1-bar count-in)';
+          btn.textContent = t('recordKeysStart');
           return;
         }
 
-        btn.textContent = '⏳ Counting in...';
+        btn.textContent = t('micCountingIn');
         runCountIn(() => {
           isRecordingKeys = true;
           recordedKeyNotes = [];
           openKeyNote = null;
           recordStartTime = performance.now();
-          btn.textContent = '⏹ Stop Key Recording';
+          btn.textContent = t('recordKeysStop');
           startMetronome();
         });
       });
@@ -2520,6 +3252,7 @@
         state.showValvesScore = e.target.checked;
         refreshScore();
       });
+      document.getElementById('exportMidiBtn').addEventListener('click', exportPianoMidi);
       document.getElementById('exportPdfBtn').addEventListener('click', exportScoreAsPDF);
 
       document.getElementById('latencySlider').addEventListener('input', e => {
