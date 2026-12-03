@@ -564,7 +564,7 @@
       margin-top: 6px;
       font-size: 0.78rem;
       color: var(--muted);
-      max-width: 640px;
+      max-width: 680px;
       width: 100%;
       text-align: left;
       background: var(--surface);
@@ -580,7 +580,7 @@
     }
 
     .changelog ul {
-      margin: 0;
+      margin: 0 0 10px;
       padding-left: 18px;
       line-height: 1.5;
     }
@@ -590,6 +590,34 @@
       background: var(--surface-2);
       padding: 1px 5px;
       border-radius: 4px;
+    }
+
+    .changelog details {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    .changelog summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #cbd5e1;
+      user-select: none;
+      padding: 2px 0;
+    }
+
+    .changelog summary:hover {
+      color: var(--gold);
+    }
+
+    .history-item {
+      margin-top: 10px;
+    }
+
+    .history-item strong.past-version {
+      color: #e2e8f0;
+      display: block;
+      margin-bottom: 3px;
     }
 
     /* Modal */
@@ -891,7 +919,7 @@
       </section>
     </main>
 
-    <!-- FOOTER, CONTACT, BAND LINKS & CHANGELOG -->
+    <!-- FOOTER, CONTACT, BAND LINKS & RELEASE HISTORY -->
     <footer>
       <div class="band-links">
         <a class="band-link" href="https://www.skippabeat.nl" target="_blank" rel="noopener">SKIPPABEAT</a>
@@ -904,12 +932,63 @@
         Not satisfied? Try <a href="https://www.songscription.ai/nl" target="_blank" rel="noopener">https://www.songscription.ai/nl</a>
       </div>
       <div class="changelog">
-        <strong class="version-title">Version 26.6 — Last updated: December 3, 2026 at 16:05</strong>
+        <strong class="version-title">Version 26.6 — Last updated: December 3, 2026 at 16:10</strong>
         <ul>
           <li><strong>Full English Translation:</strong> Converted all interface labels, buttons, menus, status messages, and PDF exports into English.</li>
           <li><strong>10 Keyboard Instrument Sounds:</strong> Expanded keyboard synthesis with Grand Piano, Electric Piano (Rhodes), Strings, Jazz/Rock Organ, Electric/Acoustic Bass, Brass Section, Warm Synth Pad, Acoustic Guitar, Electric Guitar (Overdrive), and Saxophone/Flute.</li>
           <li><strong>Rebranding &amp; Footer Update:</strong> Renamed the app to <em>NOTE-IFY STUDIO</em>, added contact info (<code>direct2stage@gmail.com</code>), and updated the footer note and reference link.</li>
         </ul>
+
+        <details>
+          <summary>View Previous Releases (v26.0 – v26.5)</summary>
+
+          <div class="history-item">
+            <strong class="past-version">Version 26.5 — Start Screen &amp; Workspace Navigation</strong>
+            <ul>
+              <li><strong>Start Making Music Hub:</strong> Added a dedicated landing screen with three quick-start cards (<em>Sing / Play Live</em>, <em>Upload Audio</em>, and <em>Play on Keyboard</em>) plus a top navigation bar for seamless mode switching.</li>
+            </ul>
+          </div>
+
+          <div class="history-item">
+            <strong class="past-version">Version 26.4 — E♭ Octave Shift (-8va) &amp; Score Display Controls</strong>
+            <ul>
+              <li><strong>E♭ -8va Toggle:</strong> Added a one-click octave-lower toggle (<code>-3</code> semitones instead of <code>+9</code>) for Alto Sax, Bari Sax, and E♭ Clarinet staves to improve readability.</li>
+              <li><strong>Customizable Score Layout:</strong> Added checkboxes to show or hide the E♭ staff and B♭ trumpet valve fingerings on the sheet music.</li>
+            </ul>
+          </div>
+
+          <div class="history-item">
+            <strong class="past-version">Version 26.3 — Audio File Transcription &amp; Latency Compensation</strong>
+            <ul>
+              <li><strong>Audio File Upload:</strong> Added support for transcribing monophonic audio recordings (<em>MP3, WAV, M4A, OGG</em>) with automatic leading-silence trimming.</li>
+              <li><strong>Microphone Latency Slider:</strong> Added adjustable latency compensation (0–300 ms) to align live microphone recordings tightly with the metronome beat.</li>
+            </ul>
+          </div>
+
+          <div class="history-item">
+            <strong class="past-version">Version 26.2 — Live Microphone Pitch Detection &amp; Metronome</strong>
+            <ul>
+              <li><strong>Real-Time Pitch Detection:</strong> Implemented autocorrelation pitch tracking via microphone with selectable source transposition (<em>Concert C, B♭,</em> or <em>E♭</em>).</li>
+              <li><strong>Built-in Metronome &amp; Count-In:</strong> Added adjustable tempo (40–220 BPM), 4/4 and 3/4 time signatures, visual beat dots, and a 1-bar count-in before recording.</li>
+            </ul>
+          </div>
+
+          <div class="history-item">
+            <strong class="past-version">Version 26.1 — A4 PDF Export &amp; Offline PWA Support</strong>
+            <ul>
+              <li><strong>Standalone A4 PDF Generator:</strong> Added instant client-side A4 PDF export of the multi-staff score (Piano C, B♭ Trumpet with valve numbers, and E♭ instrument).</li>
+              <li><strong>Offline PWA Mode:</strong> Added install instructions for iOS/Android home screens and a one-click offline HTML download option.</li>
+            </ul>
+          </div>
+
+          <div class="history-item">
+            <strong class="past-version">Version 26.0 — Initial Release (Benzie's Trompose Studio)</strong>
+            <ul>
+              <li><strong>Three Live Staves &amp; Valve Visualizer:</strong> Simultaneous real-time notation for <em>Piano (C)</em>, <em>B♭ Trumpet (B♭)</em> (with live 1–2–3 valve indicators), and <em>E♭ Instrument (E♭)</em>.</li>
+              <li><strong>Interactive Piano Keyboard:</strong> Touch- and mouse-enabled keyboard (C4–B5) with sharp/flat accidental switching and integrated score playback.</li>
+            </ul>
+          </div>
+        </details>
       </div>
     </footer>
   </div>
