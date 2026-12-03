@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="TROMPOSE">
-    <meta name="description" content="Benzie's TROMPOSE Studio - Piano, Bes-Trompet & Es-Instrument Studio met metronoom, audio-naar-noten, opname en PDF-export.">
+    <meta name="description" content="Benzie's TROMPOSE Studio - Piano, Bes-Trompet & Es-Instrument Studio met metronoom, live microfoon-opname, audio-upload en A4 PDF-export.">
     <title>Benzie's TROMPOSE Studio</title>
 
     <!-- Inline SVG App Icoon & Apple Touch Icon -->
@@ -62,27 +62,24 @@
             gap: 14px;
         }
 
-        /* 1. HEADER, PWA STATUS & INSTALLATIEKNOP */
+        /* 1. HEADER, PWA STATUS & SYNTHESIZER BESTURING */
         .header-bar {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: 16px;
             padding: 14px 16px;
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
+            flex-direction: column;
             gap: 12px;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
         }
 
-        .brand-row {
+        .header-top-row {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            flex: 1;
-            min-width: 260px;
         }
 
         .brand {
@@ -112,7 +109,7 @@
         }
 
         .brand h1 {
-            font-size: 1.18rem;
+            font-size: 1.22rem;
             font-weight: 800;
             letter-spacing: -0.02em;
             color: #ffffff;
@@ -177,12 +174,21 @@
             box-shadow: none;
         }
 
+        .synth-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
         .control-groups {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 10px;
-            width: auto;
+            gap: 8px;
         }
 
         .segmented-control {
@@ -197,10 +203,10 @@
             border: none;
             background: transparent;
             color: var(--text-muted);
-            padding: 8px 12px;
-            min-height: 38px;
+            padding: 7px 11px;
+            min-height: 36px;
             border-radius: 9px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.15s ease;
@@ -223,16 +229,33 @@
             box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
         }
 
+        .btn-panic {
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            padding: 7px 12px;
+            min-height: 38px;
+            border-radius: 11px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .btn-panic:hover {
+            background: rgba(239, 68, 68, 0.28);
+            color: #ffffff;
+        }
+
         @media (max-width: 760px) {
             body {
                 padding: 10px;
             }
             .header-bar {
                 padding: 12px;
-            }
-            .brand-row {
-                width: 100%;
-                flex-wrap: wrap;
             }
             .brand h1 {
                 font-size: 1.06rem;
@@ -242,6 +265,10 @@
             }
             .btn-install-app {
                 width: 100%;
+            }
+            .synth-toolbar {
+                flex-direction: column;
+                align-items: stretch;
             }
             .control-groups {
                 width: 100%;
@@ -253,8 +280,12 @@
             }
             .control-groups .seg-btn {
                 flex: 1;
-                padding: 8px 6px;
-                font-size: 0.75rem;
+                padding: 7px 6px;
+                font-size: 0.74rem;
+            }
+            .btn-panic {
+                width: 100%;
+                justify-content: center;
             }
         }
 
@@ -670,7 +701,7 @@
             background: rgba(255, 255, 255, 0.12);
         }
 
-        /* 4. METRONOOM & TRANSPORT BEDIENING */
+        /* 4. METRONOOM & PIANO-OPNAME STUDIO */
         .transport-card {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
@@ -911,7 +942,7 @@
             gap: 8px;
         }
 
-        /* 4B. AUDIO-NAAR-NOTEN STUDIO (MP3/WAV UPLOAD & LIVE MICROFOON) */
+        /* 4B. AUDIO-NAAR-NOTEN STUDIO (LIVE MICROFOON MET METRONOOM & FILE UPLOAD) */
         .audio-transcribe-card {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
@@ -936,55 +967,106 @@
             font-weight: 800;
             color: #ffffff;
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             gap: 8px;
         }
 
-        .audio-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
+        .audio-tabs {
+            display: inline-flex;
+            background: var(--bg-card-alt);
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            width: fit-content;
+            max-width: 100%;
         }
 
-        @media (max-width: 780px) {
-            .audio-grid {
-                grid-template-columns: 1fr;
-            }
+        .audio-tab-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            padding: 8px 14px;
+            min-height: 38px;
+            border-radius: 9px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .audio-tab-btn.active {
+            background: var(--accent-emerald);
+            color: #052e16;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
         }
 
         .audio-panel {
             background: var(--bg-card-alt);
             border: 1px solid var(--border-subtle);
             border-radius: 12px;
-            padding: 12px 14px;
+            padding: 14px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            gap: 10px;
+            gap: 12px;
+        }
+
+        .audio-panel.hidden {
+            display: none;
         }
 
         .audio-panel-title {
-            font-size: 0.84rem;
+            font-size: 0.86rem;
             font-weight: 800;
             color: #fbbf24;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-        }
-
-        .audio-field-row {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            font-size: 0.78rem;
-            color: #cbd5e1;
+        }
+
+        .audio-controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 10px;
+            align-items: center;
+        }
+
+        .audio-field-box {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 9px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: #e2e8f0;
+        }
+
+        .dark-checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .dark-checkbox-label input {
+            width: 17px;
+            height: 17px;
+            accent-color: #10b981;
+            cursor: pointer;
         }
 
         .audio-select {
-            background: #1e293b;
+            background: #0f172a;
             color: #f8fafc;
             border: 1px solid #475569;
             border-radius: 8px;
@@ -993,6 +1075,7 @@
             font-weight: 700;
             outline: none;
             cursor: pointer;
+            max-width: 100%;
         }
 
         .file-upload-box {
@@ -1002,12 +1085,12 @@
             background: #1e293b;
             border: 1px dashed #475569;
             border-radius: 10px;
-            padding: 8px 10px;
+            padding: 10px 12px;
         }
 
         .file-upload-box input[type="file"] {
             width: 100%;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             color: #cbd5e1;
             cursor: pointer;
         }
@@ -1017,10 +1100,10 @@
             color: #f8fafc;
             border: 1px solid #475569;
             border-radius: 7px;
-            padding: 6px 10px;
+            padding: 6px 12px;
             margin-right: 10px;
             font-weight: 700;
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             cursor: pointer;
         }
 
@@ -1028,17 +1111,19 @@
             background: #1e293b;
             border: 1px solid #334155;
             border-radius: 10px;
-            padding: 9px 11px;
+            padding: 10px 12px;
             display: flex;
             flex-direction: column;
-            gap: 7px;
+            gap: 8px;
         }
 
         .mic-meter-header {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            font-size: 0.76rem;
+            gap: 6px;
+            font-size: 0.78rem;
             color: #94a3b8;
         }
 
@@ -1046,12 +1131,12 @@
             font-weight: 800;
             color: #34d399;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.86rem;
+            font-size: 0.88rem;
         }
 
         .mic-meter-track {
             width: 100%;
-            height: 10px;
+            height: 11px;
             background: #0f172a;
             border-radius: 999px;
             overflow: hidden;
@@ -1062,7 +1147,7 @@
             height: 100%;
             width: 0%;
             background: linear-gradient(90deg, #10b981 0%, #f59e0b 75%, #ef4444 100%);
-            transition: width 0.06s linear;
+            transition: width 0.05s linear;
         }
 
         .btn-transcribe {
@@ -1070,16 +1155,16 @@
             background: linear-gradient(135deg, #6366f1, #4f46e5);
             color: #ffffff;
             border: none;
-            border-radius: 10px;
-            padding: 10px 14px;
-            min-height: 40px;
-            font-size: 0.82rem;
+            border-radius: 11px;
+            padding: 11px 16px;
+            min-height: 44px;
+            font-size: 0.85rem;
             font-weight: 800;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
+            gap: 8px;
             box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
         }
 
@@ -1093,16 +1178,16 @@
             background: #059669;
             color: #ffffff;
             border: none;
-            border-radius: 10px;
-            padding: 10px 14px;
-            min-height: 40px;
-            font-size: 0.82rem;
+            border-radius: 11px;
+            padding: 11px 16px;
+            min-height: 44px;
+            font-size: 0.85rem;
             font-weight: 800;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
+            gap: 8px;
             box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
         }
 
@@ -1463,9 +1548,9 @@
 </head>
 <body>
     <div class="container">
-        <!-- 1. HEADER, PWA STATUS & INSTALLATIEKNOP -->
+        <!-- 1. HEADER, PWA STATUS & SYNTHESIZER BESTURING -->
         <header class="header-bar">
-            <div class="brand-row">
+            <div class="header-top-row">
                 <div class="brand">
                     <div class="brand-icon" aria-hidden="true">🎺</div>
                     <div>
@@ -1476,7 +1561,7 @@
                                 <span id="pwa-status-text">Offline klaar</span>
                             </span>
                         </div>
-                        <p>Piano, Bes-Trompet &amp; Es-Instrument + Audio-naar-Noten</p>
+                        <p>Piano (C), Bes-Trompet (B♭) &amp; Es-Instrument (E♭) + Metronoom &amp; Audio-naar-Noten</p>
                     </div>
                 </div>
 
@@ -1485,17 +1570,23 @@
                 </button>
             </div>
 
-            <div class="control-groups">
-                <div class="segmented-control" role="group" aria-label="Klankkeuze">
-                    <button type="button" id="btn-sound-piano" class="seg-btn active">🎹 Piano</button>
-                    <button type="button" id="btn-sound-trumpet" class="seg-btn">🎺 Bes-Trompet</button>
-                    <button type="button" id="btn-sound-sax" class="seg-btn">🎷 Altsaxofoon</button>
+            <div class="synth-toolbar">
+                <div class="control-groups">
+                    <div class="segmented-control" role="group" aria-label="Klankkeuze">
+                        <button type="button" id="btn-sound-piano" class="seg-btn active">🎹 Piano</button>
+                        <button type="button" id="btn-sound-trumpet" class="seg-btn">🎺 Bes-Trompet</button>
+                        <button type="button" id="btn-sound-sax" class="seg-btn">🎷 Altsaxofoon</button>
+                    </div>
+
+                    <div class="segmented-control" role="group" aria-label="Voortekens">
+                        <button type="button" id="btn-acc-sharp" class="seg-btn active-indigo">Kruisen (♯)</button>
+                        <button type="button" id="btn-acc-flat" class="seg-btn">Mollen (♭)</button>
+                    </div>
                 </div>
 
-                <div class="segmented-control" role="group" aria-label="Toonsoort-weergave">
-                    <button type="button" id="btn-acc-sharp" class="seg-btn active-indigo">Kruisen (♯)</button>
-                    <button type="button" id="btn-acc-flat" class="seg-btn">Mollen (♭)</button>
-                </div>
+                <button type="button" id="btn-panic" class="btn-panic" title="Stop alle klinkende tonen direct">
+                    🔇 Stop alle klanken
+                </button>
             </div>
         </header>
 
@@ -1573,9 +1664,9 @@
                 <h2>🎹 Klavier</h2>
 
                 <div class="octave-switcher" role="group" aria-label="Octaaf-bereik">
-                    <button type="button" id="btn-oct-low" class="oct-btn">Laag (C4–B4)</button>
-                    <button type="button" id="btn-oct-high" class="oct-btn">Hoog (C5–B5)</button>
-                    <button type="button" id="btn-oct-all" class="oct-btn active">Alle (C4–B5)</button>
+                    <button type="button" id="btn-oct-low" class="oct-btn">Laag C4–B4</button>
+                    <button type="button" id="btn-oct-high" class="oct-btn">Hoog C5–B5</button>
+                    <button type="button" id="btn-oct-all" class="oct-btn active">Alle C4–B5</button>
                 </div>
 
                 <span class="kbd-hint">Toetsenbord: <strong>A W S E D F T G Y H U J</strong> (octaaf 4) • <strong>K O L P ; ' Z X V B N M C</strong> (octaaf 5)</span>
@@ -1585,13 +1676,13 @@
             </div>
         </section>
 
-        <!-- 4. METRONOOM & OPNAME-STUDIO -->
-        <section class="transport-card" aria-label="Metronoom en Opname">
+        <!-- 4. METRONOOM & PIANO-OPNAME STUDIO -->
+        <section class="transport-card" aria-label="Metronoom en Piano-opname">
             <div class="transport-top">
                 <div class="tempo-box">
                     <div class="bpm-stepper" aria-label="Tempo instellen">
                         <button type="button" id="btn-bpm-down" class="step-btn" title="Tempo verlagen">−</button>
-                        <input id="tempo-slider" class="tempo-slider" type="range" min="60" max="160" value="100" aria-label="Tempo slider">
+                        <input id="tempo-slider" class="tempo-slider" type="range" min="50" max="180" value="100" aria-label="Tempo slider">
                         <button type="button" id="btn-bpm-up" class="step-btn" title="Tempo verhogen">+</button>
                         <span id="bpm-display" class="bpm-badge">100 BPM</span>
                     </div>
@@ -1610,89 +1701,115 @@
                 </div>
 
                 <div class="action-buttons">
-                    <button type="button" id="btn-record" class="btn btn-record">● Start Opname (1 maat aftellen)</button>
+                    <button type="button" id="btn-record" class="btn btn-record">● Opnemen (1 maat aftellen)</button>
                     <button type="button" id="btn-metro-toggle" class="btn btn-metro">⏱ Metronoom Uit</button>
                     <button type="button" id="btn-stop" class="btn btn-stop" disabled>■ Stop</button>
                     <button type="button" id="btn-play" class="btn btn-play">▶ Afspelen</button>
-                    <button type="button" id="btn-demo" class="btn btn-demo">🎵 Voorbeeld melodie</button>
-                    <button type="button" id="btn-clear" class="btn btn-clear">🗑 Wis</button>
+                    <button type="button" id="btn-demo" class="btn btn-demo">🎵 Laat voorbeeld horen</button>
+                    <button type="button" id="btn-clear" class="btn btn-clear">🗑 Wis partituur</button>
                 </div>
             </div>
 
             <div class="status-banner">
-                <span id="status-text">💡 Tip: Klik op <strong>Voorbeeld melodie</strong> om direct een meerstemmige partituur te zien en beluisteren, of neem zelf in!</span>
+                <span id="status-text">💡 Tip: Klik op <strong>Laat voorbeeld horen</strong> om direct een meerstemmige partituur te zien en beluisteren, of neem zelf in!</span>
                 <span id="pdf-feedback" style="font-weight: 700; color: #34d399;"></span>
             </div>
         </section>
 
-        <!-- 4B. AUDIO-NAAR-NOTEN STUDIO (MP3/WAV UPLOAD & LIVE MICROFOON) -->
-        <section class="audio-transcribe-card" aria-label="Audio naar Noten omzetten">
+        <!-- 4B. AUDIO-NAAR-NOTEN STUDIO (LIVE MICROFOON MET METRONOOM & FILE UPLOAD) -->
+        <section class="audio-transcribe-card" aria-label="Audio naar Noten Studio">
             <div class="audio-transcribe-header">
-                <h2>🎙️ Audio-naar-Noten <span class="badge badge-indigo">100% in je browser • GitHub Pages klaar</span></h2>
-                <span style="font-size: 0.75rem; color: var(--text-muted);">Zet een solo-melodie (MP3/WAV of microfoon) om naar bladmuziek op basis van je BPM</span>
+                <h2>🎙️ Audio-naar-Noten Studio <span class="badge badge-indigo">Metronoom-synchroon • 100% client-side</span></h2>
+                <div class="audio-tabs" role="tablist" aria-label="Kies audio invoer">
+                    <button type="button" id="tab-btn-mic" class="audio-tab-btn active" role="tab" aria-selected="true">🎤 Live Microfoon (met metronoom)</button>
+                    <button type="button" id="tab-btn-file" class="audio-tab-btn" role="tab" aria-selected="false">📁 Audiobestand Uploaden (MP3 / WAV / M4A / OGG)</button>
+                </div>
             </div>
 
-            <div class="audio-grid">
-                <!-- Paneel A: Audiobestand Uploaden -->
-                <div class="audio-panel">
-                    <div>
-                        <div class="audio-panel-title">
-                            <span>📁 Audiobestand Uploaden (MP3 / WAV / M4A / OGG)</span>
-                        </div>
-                        <div class="file-upload-box" style="margin-top: 8px;">
-                            <input type="file" id="audio-file-input" accept="audio/*">
-                        </div>
-                    </div>
-
-                    <div class="audio-field-row">
-                        <label for="upload-source-inst"><strong>Welk instrument klinkt er?</strong></label>
-                        <select id="upload-source-inst" class="audio-select">
-                            <option value="0">Concert C (Piano / Zang / Fluit)</option>
-                            <option value="-2">Bes-Trompet / Tenorsax (B♭)</option>
-                            <option value="3">Es-Altsaxofoon / Baritonsax (E♭)</option>
-                        </select>
-                    </div>
-
-                    <div class="audio-field-row">
-                        <label for="audio-gate-slider">Ruisdrempel: <strong id="audio-gate-val">Normaal</strong></label>
-                        <input type="range" id="audio-gate-slider" min="1" max="5" value="2" style="width: 110px; accent-color: #6366f1;">
-                    </div>
-
-                    <button type="button" id="btn-transcribe-file" class="btn-transcribe" disabled>
-                        🎼 Zet audiobestand om naar noten
-                    </button>
+            <!-- Tab 1: Live Microfoon (met metronoom) -->
+            <div id="panel-mic" class="audio-panel" role="tabpanel">
+                <div class="audio-panel-title">
+                    <span>🎤 Live Microfoon Opname (uitgelijnd op BPM &amp; maatstrepen)</span>
+                    <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 600;">Filtert korte tikjes &amp; ademhaling automatisch</span>
                 </div>
 
-                <!-- Paneel B: Live Microfoon Opnemen -->
-                <div class="audio-panel">
-                    <div>
-                        <div class="audio-panel-title">
-                            <span>🎤 Live Inspelen via Microfoon</span>
-                        </div>
-                        <div class="mic-live-box" style="margin-top: 8px;">
-                            <div class="mic-meter-header">
-                                <span>Ingangsniveau &amp; toonhoogte:</span>
-                                <span id="mic-detected-note" class="mic-detected-note">—</span>
-                            </div>
-                            <div class="mic-meter-track">
-                                <div id="mic-meter-fill" class="mic-meter-fill"></div>
-                            </div>
-                        </div>
+                <div class="audio-controls-grid">
+                    <div class="audio-field-box">
+                        <label class="dark-checkbox-label">
+                            <input type="checkbox" id="chk-mic-metronome" checked>
+                            <span>Metronoom tijdens opname</span>
+                        </label>
                     </div>
 
-                    <div class="audio-field-row">
-                        <label for="mic-source-inst"><strong>Jouw instrument:</strong></label>
+                    <div class="audio-field-box">
+                        <label class="dark-checkbox-label">
+                            <input type="checkbox" id="chk-mic-countin" checked>
+                            <span>1 maat aftellen</span>
+                        </label>
+                    </div>
+
+                    <div class="audio-field-box">
+                        <label for="mic-source-inst"><strong>Broninstrument:</strong></label>
                         <select id="mic-source-inst" class="audio-select">
                             <option value="0">Concert C (Piano / Zang / Fluit)</option>
-                            <option value="-2">Bes-Trompet / Tenorsax (B♭)</option>
-                            <option value="3">Es-Altsaxofoon / Baritonsax (E♭)</option>
+                            <option value="-2">Bes-instrument (Trompet / Tenorsax)</option>
+                            <option value="3">Es-instrument (Altsax / Baritonsax)</option>
                         </select>
                     </div>
 
-                    <button type="button" id="btn-mic-record" class="btn-mic">
-                        🎙️ Start Microfoon Opname
-                    </button>
+                    <div class="audio-field-box">
+                        <label for="audio-gate-slider">Ruisdrempel: <strong id="audio-gate-val">Normaal</strong></label>
+                        <input type="range" id="audio-gate-slider" min="1" max="5" value="2" style="width: 105px; accent-color: #10b981;">
+                    </div>
                 </div>
+
+                <div class="mic-live-box">
+                    <div class="mic-meter-header">
+                        <span>Live ingangsniveau &amp; herkende toonhoogte:</span>
+                        <span id="mic-detected-note" class="mic-detected-note">—</span>
+                    </div>
+                    <div class="mic-meter-track">
+                        <div id="mic-meter-fill" class="mic-meter-fill"></div>
+                    </div>
+                </div>
+
+                <button type="button" id="btn-mic-record" class="btn-mic">
+                    🎙️ Start Microfoon Opname
+                </button>
+            </div>
+
+            <!-- Tab 2: Audiobestand Uploaden (MP3 / WAV / M4A / OGG) -->
+            <div id="panel-file" class="audio-panel hidden" role="tabpanel">
+                <div class="audio-panel-title">
+                    <span>📁 Audiobestand Uploaden (MP3 / WAV / M4A / OGG)</span>
+                    <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 600;">Zet solo-opnames direct om op basis van je BPM</span>
+                </div>
+
+                <div class="file-upload-box">
+                    <input type="file" id="audio-file-input" accept="audio/*">
+                </div>
+
+                <div class="audio-controls-grid">
+                    <div class="audio-field-box">
+                        <label for="upload-source-inst"><strong>Broninstrument:</strong></label>
+                        <select id="upload-source-inst" class="audio-select">
+                            <option value="0">Concert C (Piano / Zang / Fluit)</option>
+                            <option value="-2">Bes-instrument (Trompet / Tenorsax)</option>
+                            <option value="3">Es-instrument (Altsax / Baritonsax)</option>
+                        </select>
+                    </div>
+
+                    <div class="audio-field-box">
+                        <label class="dark-checkbox-label">
+                            <input type="checkbox" id="chk-trim-silence" checked>
+                            <span>Start op eerste noot (trim stilte)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="button" id="btn-transcribe-file" class="btn-transcribe" disabled>
+                    🎼 Zet bestand om naar noten
+                </button>
             </div>
         </section>
 
@@ -1706,16 +1823,16 @@
 
                 <div class="score-actions">
                     <label class="checkbox-label">
-                        <input id="chk-show-valves" type="checkbox" checked>
-                        <span>Trompet ventielen tonen</span>
-                    </label>
-                    <label class="checkbox-label">
                         <input id="chk-show-eb" type="checkbox" checked>
                         <span>Toon Es-instrument</span>
                     </label>
                     <label class="checkbox-label">
                         <input id="chk-eb-oct-lower" type="checkbox">
                         <span>Es octaaf lager (-8va)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input id="chk-show-valves" type="checkbox" checked>
+                        <span>Toon trompet-ventielen</span>
                     </label>
                     <span id="score-stats" class="stats-pill">0 maten • 0 noten</span>
                     <button type="button" id="btn-export-pdf" class="btn-pdf">⬇ Exporteer als PDF</button>
@@ -1787,7 +1904,7 @@
                     const manifestData = {
                         name: "Benzie's TROMPOSE Studio",
                         short_name: "TROMPOSE",
-                        description: "Piano, Bes-Trompet & Es-Instrument Studio met metronoom, opname en PDF-export.",
+                        description: "Piano, Bes-Trompet & Es-Instrument Studio met metronoom, live microfoon-opname en A4 PDF-export.",
                         start_url: window.location.href,
                         display: "standalone",
                         orientation: "any",
@@ -1812,7 +1929,7 @@
                 if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
                     try {
                         const swCode = `
-                            const CACHE_NAME = 'benzies-trompose-canvas-v1';
+                            const CACHE_NAME = 'benzies-trompose-v2';
                             self.addEventListener('install', (event) => {
                                 self.skipWaiting();
                                 event.waitUntil(
@@ -1868,14 +1985,14 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'benzies-trompose-studio.html';
+            a.download = 'index.html';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(url), 4000);
 
             document.getElementById('status-text').innerHTML =
-                `💾 <strong>Offline bestand gedownload!</strong> Open <em>benzies-trompose-studio.html</em> op je telefoon in Safari of Chrome om hem zonder internet te gebruiken.`;
+                `💾 <strong>Offline bestand gedownload!</strong> Open <em>index.html</em> op je telefoon of upload hem naar GitHub Pages.`;
             closeInstallModal();
         }
 
@@ -1916,7 +2033,7 @@
                     </div>
                     <div class="install-step">
                         <span class="step-num">3</span>
-                        <span>Open het opgeslagen bestand in <strong>Chrome</strong> of <strong>Safari</strong>: alle geluiden, notenbalken en PDF-export werken 100% offline!</span>
+                        <span>Open het opgeslagen bestand in <strong>Chrome</strong> of <strong>Safari</strong> (of zet het als <code>index.html</code> op GitHub Pages)!</span>
                     </div>
                 `;
             } else {
@@ -2238,6 +2355,13 @@
             activeVoices.delete(midi);
         }
 
+        function stopAllSoundsPanic() {
+            Array.from(activeVoices.keys()).forEach(m => stopNoteSound(m));
+            Array.from(pressedMidis).forEach(m => highlightKey(m, false));
+            pressedMidis.clear();
+            keyElements.forEach((_, m) => highlightKey(m, false));
+        }
+
         function playMetronomeClick(isAccent) {
             ensureAudio();
             const now = audioCtx.currentTime;
@@ -2245,28 +2369,25 @@
             const gain = audioCtx.createGain();
 
             osc.type = 'triangle';
-            osc.frequency.setValueAtTime(isAccent ? 1320 : 880, now);
-            osc.frequency.exponentialRampToValueAtTime(isAccent ? 660 : 440, now + 0.045);
+            // Hoog duidelijk accent op tel 1, korte tik zodat de microfoon hem niet oppikt als noot
+            osc.frequency.setValueAtTime(isAccent ? 1560 : 940, now);
+            osc.frequency.exponentialRampToValueAtTime(isAccent ? 780 : 470, now + 0.032);
 
             gain.gain.setValueAtTime(0.001, now);
-            gain.gain.linearRampToValueAtTime(isAccent ? 0.35 : 0.22, now + 0.004);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+            gain.gain.linearRampToValueAtTime(isAccent ? 0.34 : 0.21, now + 0.003);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
 
             osc.connect(gain);
             gain.connect(audioCtx.destination);
 
             osc.start(now);
-            osc.stop(now + 0.075);
+            osc.stop(now + 0.05);
         }
 
         /**
          * ============================================================================
          * 4. PURE HTML5 CANVAS MUZIEKNOTATIE TEKENFUNCTIES (G-SLEUTEL, NOTEN, RUSTEN)
          * ============================================================================
-         */
-        /**
-         * Tekent een sierlijke G-sleutel (vioolsleutel) op het HTML5 Canvas,
-         * verankerd rond de G4-lijn (tweede lijn van onderen: e4Y - lineSpacing).
          */
         function drawTrebleClefCanvas(ctx, x, e4Y, lineSpacing, color = '#0f172a') {
             const g4Y = e4Y - lineSpacing;
@@ -2277,20 +2398,15 @@
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
 
-            // Hoofdlijn van de G-sleutel van boven tot onder de notenbalk
             ctx.lineWidth = Math.max(1.8, s * 0.21);
             ctx.beginPath();
-            // Bovenste lus rechtsom
             ctx.moveTo(x + s * 0.15, e4Y - s * 5.2);
             ctx.bezierCurveTo(x + s * 0.85, e4Y - s * 5.6, x + s * 0.95, e4Y - s * 3.6, x + s * 0.12, e4Y - s * 2.5);
-            // Grote bocht links om de G4-lijn heen
             ctx.bezierCurveTo(x - s * 0.85, e4Y - s * 1.4, x - s * 0.85, e4Y + s * 0.3, x + s * 0.18, e4Y + s * 0.2);
-            // Binnenste krul rond de G4-lijn
             ctx.bezierCurveTo(x + s * 0.95, e4Y + s * 0.12, x + s * 0.92, g4Y - s * 0.65, x + s * 0.18, g4Y - s * 0.58);
             ctx.bezierCurveTo(x - s * 0.38, g4Y - s * 0.52, x - s * 0.32, g4Y + s * 0.25, x + s * 0.22, g4Y + s * 0.12);
             ctx.stroke();
 
-            // Verticale schacht door de sleutel met onderste krul & stip
             ctx.lineWidth = Math.max(1.6, s * 0.18);
             ctx.beginPath();
             ctx.moveTo(x + s * 0.16, e4Y - s * 5.2);
@@ -2298,7 +2414,6 @@
             ctx.bezierCurveTo(x + s * 0.16, e4Y + s * 2.05, x - s * 0.48, e4Y + s * 2.05, x - s * 0.45, e4Y + s * 1.52);
             ctx.stroke();
 
-            // Stip onderaan de krul
             ctx.beginPath();
             ctx.arc(x - s * 0.34, e4Y + s * 1.48, Math.max(1.8, s * 0.17), 0, Math.PI * 2);
             ctx.fill();
@@ -2317,14 +2432,13 @@
                 const w = size * 0.45;
                 const h = size * 0.95;
                 ctx.lineWidth = Math.max(1.4, size * 0.11);
-                // Twee verticale streepjes
                 ctx.beginPath();
                 ctx.moveTo(x - w * 0.42, y - h * 0.45);
                 ctx.lineTo(x - w * 0.42, y + h * 0.52);
                 ctx.moveTo(x + w * 0.42, y - h * 0.52);
                 ctx.lineTo(x + w * 0.42, y + h * 0.45);
                 ctx.stroke();
-                // Twee schuine dwarsbalkjes
+
                 ctx.lineWidth = Math.max(2.1, size * 0.17);
                 ctx.beginPath();
                 ctx.moveTo(x - w * 0.85, y - h * 0.12);
@@ -2354,13 +2468,10 @@
             ctx.strokeStyle = color;
 
             if (beats >= 4) {
-                // Hele rust (hangt onder de 4e lijn)
                 ctx.fillRect(x - 6, baseY - 3 * lineSpacing, 12, 4.8);
             } else if (beats >= 2) {
-                // Halve rust (ligt op de 3e lijn)
                 ctx.fillRect(x - 6, baseY - 2 * lineSpacing - 4.8, 12, 4.8);
             } else if (beats >= 1) {
-                // Kwartrust (zig-zag symbool)
                 const topY = baseY - 3.3 * lineSpacing;
                 ctx.lineWidth = 2.2;
                 ctx.lineCap = 'round';
@@ -2373,7 +2484,6 @@
                 ctx.bezierCurveTo(x - 3, topY + lineSpacing * 2.2, x - 4, topY + lineSpacing * 2.85, x + 2, topY + lineSpacing * 3.15);
                 ctx.stroke();
             } else {
-                // Achtste rust
                 const midY = baseY - 2.3 * lineSpacing;
                 ctx.beginPath();
                 ctx.arc(x - 2.5, midY, 2.6, 0, Math.PI * 2);
@@ -2413,7 +2523,6 @@
             ctx.save();
             ctx.scale(dpr, dpr);
 
-            // Witte achtergrond
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, cssW, cssH);
 
@@ -2422,7 +2531,6 @@
             const leftX = 12;
             const rightX = cssW - 12;
 
-            // 5 Notenbalklijnen
             ctx.strokeStyle = '#94a3b8';
             ctx.lineWidth = 1.25;
             for (let i = 0; i < 5; i++) {
@@ -2433,7 +2541,6 @@
                 ctx.stroke();
             }
 
-            // G-sleutel tekenen
             drawTrebleClefCanvas(ctx, leftX + 16, e4Y, spacing, '#1e293b');
 
             if (!noteInfo) {
@@ -2448,7 +2555,6 @@
             const noteX = cssW * 0.58;
             const noteY = e4Y - noteInfo.stepsFromE4 * (spacing / 2);
 
-            // Hulplijntjes onder of boven de balk
             ctx.strokeStyle = '#334155';
             ctx.lineWidth = 1.4;
             if (noteInfo.stepsFromE4 <= -2) {
@@ -2469,12 +2575,10 @@
                 }
             }
 
-            // Kruis of Mol
             if (noteInfo.accidental) {
                 drawAccidentalCanvas(ctx, noteInfo.accidental, noteX - 15, noteY, 15, accentColor);
             }
 
-            // Nootkop (ovaal)
             ctx.save();
             ctx.translate(noteX, noteY);
             ctx.rotate(-0.3);
@@ -2484,7 +2588,6 @@
             ctx.fill();
             ctx.restore();
 
-            // Nootstok
             ctx.strokeStyle = accentColor;
             ctx.lineWidth = 1.9;
             ctx.beginPath();
@@ -2732,7 +2835,7 @@
 
         /**
          * ============================================================================
-         * 7. METRONOOM, OPNAME & RITMISCHE KWANTISATIE
+         * 7. METRONOOM, PIANO-OPNAME & RITMISCHE KWANTISATIE
          * ============================================================================
          */
         let metroTimer = null;
@@ -2860,7 +2963,7 @@
                     }
                     const recMeasure = Math.floor((currentBeatCount - totalCountInBeats) / state.beatsPerMeasure) + 1;
                     document.getElementById('status-text').innerHTML =
-                        `🔴 <strong>Opname (Maat ${recMeasure}):</strong> Speel op de maat en druk op <strong>Stop</strong> als je klaar bent.`;
+                        `🔴 <strong>Piano-opname (Maat ${recMeasure}):</strong> Speel op de maat en druk op <strong>Stop</strong> als je klaar bent.`;
                 }
 
                 currentBeatCount++;
@@ -2950,7 +3053,7 @@
         function startPlayback() {
             if (state.recordedEvents.length === 0) {
                 document.getElementById('status-text').innerHTML =
-                    `⚠️ Nog geen noten om af te spelen. Klik op <strong>Voorbeeld melodie</strong> of neem eerst iets op.`;
+                    `⚠️ Nog geen noten om af te spelen. Klik op <strong>Laat voorbeeld horen</strong> of neem eerst iets op.`;
                 return;
             }
 
@@ -3013,6 +3116,10 @@
             playbackTimers.forEach(t => clearTimeout(t));
             playbackTimers = [];
 
+            if (isMicListening) {
+                stopMicRecordingAndTranscribe();
+            }
+
             if (wasRecording && !wasCountingIn) {
                 const endMs = performance.now();
                 if (activeRecNote) {
@@ -3043,16 +3150,7 @@
             metroBtn.classList.remove('active');
             metroBtn.textContent = '⏱ Metronoom Uit';
 
-            Array.from(pressedMidis).forEach(m => {
-                highlightKey(m, false);
-                stopNoteSound(m);
-            });
-            pressedMidis.clear();
-            keyElements.forEach((_, m) => {
-                highlightKey(m, false);
-                stopNoteSound(m);
-            });
-
+            stopAllSoundsPanic();
             updateBeatLamps(0);
 
             const recBtn = document.getElementById('btn-record');
@@ -3066,7 +3164,7 @@
 
         /**
          * ============================================================================
-         * 8B. AUDIO-NAAR-NOTEN: YIN/AUTOCORRELATIE PITCH-DETECTIE, FILE UPLOAD & MIC
+         * 8B. AUDIO-NAAR-NOTEN STUDIO: METRONOOM-SYNCHRONE MICROFOON & FILE UPLOAD
          * ============================================================================
          */
         function detectPitchYIN(buffer, sampleRate, rmsThreshold) {
@@ -3080,9 +3178,9 @@
                 return { freq: -1, rms };
             }
 
-            // YIN difference function voor zuivere grondtoonherkenning (80 Hz - 1150 Hz)
+            // YIN difference function voor stabiele grondtoonherkenning (82 Hz - 1150 Hz)
             const minPeriod = Math.floor(sampleRate / 1150);
-            const maxPeriod = Math.min(Math.floor(sampleRate / 80), Math.floor(size / 2));
+            const maxPeriod = Math.min(Math.floor(sampleRate / 82), Math.floor(size / 2));
             const diff = new Float32Array(maxPeriod + 1);
 
             for (let tau = 1; tau <= maxPeriod; tau++) {
@@ -3102,7 +3200,7 @@
                 cmndf[tau] = runningSum > 0 ? (diff[tau] * tau) / runningSum : 1;
             }
 
-            const threshold = 0.16;
+            const threshold = 0.15;
             let bestTau = -1;
             for (let tau = minPeriod; tau <= maxPeriod; tau++) {
                 if (cmndf[tau] < threshold) {
@@ -3118,7 +3216,6 @@
                 return { freq: -1, rms };
             }
 
-            // Parabolische interpolatie voor nauwkeurige frequentie
             let betterTau = bestTau;
             if (bestTau > 1 && bestTau < maxPeriod) {
                 const s0 = cmndf[bestTau - 1];
@@ -3138,113 +3235,130 @@
             if (!freq || freq <= 0) return null;
             const rawMidi = Math.round(69 + 12 * Math.log2(freq / 440));
             let concertMidi = rawMidi + sourceSemitoneOffset;
-            // Houd noten binnen een goed leesbaar bereik rond de notenbalk (C3 t/m C6)
             while (concertMidi < 48) concertMidi += 12;
             while (concertMidi > 84) concertMidi -= 12;
             return concertMidi;
         }
 
-        function framesToQuantizedScore(frames, frameDurationSec, bpm, beatsPerMeasure) {
-            if (!frames || frames.length === 0) return [];
+        function getNoiseGateThreshold() {
+            const level = parseInt(document.getElementById('audio-gate-slider').value, 10) || 2;
+            const map = { 1: 0.010, 2: 0.019, 3: 0.032, 4: 0.050, 5: 0.075 };
+            return map[level] || 0.019;
+        }
 
-            // Trim stilte aan begin en eind
-            let firstSound = frames.findIndex(m => m !== null);
-            if (firstSound === -1) return [];
-            let lastSound = frames.length - 1;
-            while (lastSound > firstSound && frames[lastSound] === null) {
-                lastSound--;
-            }
+        /**
+         * Zet tijdgebonden pitch-metingen (met exact tijdstip sinds tel 1) om naar een
+         * strak 1/8-tel raster, waarbij korte metronoomtikjes (< 95ms) worden weggefilterd
+         * en aanloopstilte vóór tel 1 behouden blijft als je met metronoom inspeelt!
+         */
+        function timedSamplesToQuantizedScore(timedSamples, totalDurationMs, bpm, beatsPerMeasure, trimLeadingSilence) {
+            if (!timedSamples || timedSamples.length === 0) return [];
 
-            const trimmed = frames.slice(firstSound, lastSound + 1);
-
-            // Mediaanfilter (3 frames) tegen losse octaaf- of ruis-uitglijders
-            const smoothed = trimmed.map((val, idx) => {
-                const win = [trimmed[idx - 1], val, trimmed[idx + 1]].filter(v => v !== undefined);
-                win.sort((a, b) => (a || 0) - (b || 0));
-                return win[Math.floor(win.length / 2)];
+            // 1. Mediaanfilter over 3 opeenvolgende samples tegen losse octaaf- of tikpiekjes
+            const smoothed = timedSamples.map((item, idx) => {
+                const win = [
+                    timedSamples[idx - 1] ? timedSamples[idx - 1].midi : item.midi,
+                    item.midi,
+                    timedSamples[idx + 1] ? timedSamples[idx + 1].midi : item.midi
+                ];
+                win.sort((a, b) => (a === null ? -1 : a) - (b === null ? -1 : b));
+                return { timeMs: item.timeMs, midi: win[1] };
             });
 
-            // Groepeer opeenvolgende gelijke toonhoogtes of stiltes
-            const rawSegments = [];
-            let curMidi = smoothed[0];
-            let curCount = 1;
-            for (let i = 1; i < smoothed.length; i++) {
-                if (smoothed[i] === curMidi) {
-                    curCount++;
+            // 2. Groepeer aaneengesloten gelijke toonhoogtes
+            const rawRuns = [];
+            for (let i = 0; i < smoothed.length; i++) {
+                const cur = smoothed[i];
+                const nextTime = (i + 1 < smoothed.length) ? smoothed[i + 1].timeMs : Math.max(cur.timeMs + 30, totalDurationMs);
+                const dur = Math.max(10, nextTime - cur.timeMs);
+
+                if (rawRuns.length > 0 && rawRuns[rawRuns.length - 1].midi === cur.midi) {
+                    rawRuns[rawRuns.length - 1].endMs = nextTime;
                 } else {
-                    rawSegments.push({ midi: curMidi, durationSec: curCount * frameDurationSec });
-                    curMidi = smoothed[i];
-                    curCount = 1;
+                    rawRuns.push({ midi: cur.midi, startMs: cur.timeMs, endMs: nextTime, durMs: dur });
                 }
             }
-            rawSegments.push({ midi: curMidi, durationSec: curCount * frameDurationSec });
 
-            // Filter ultra-korte glitches (< 75ms)
-            const cleanSegments = [];
-            rawSegments.forEach(seg => {
-                if (seg.durationSec < 0.075 && cleanSegments.length > 0) {
-                    cleanSegments[cleanSegments.length - 1].durationSec += seg.durationSec;
-                } else if (seg.durationSec >= 0.075) {
-                    if (cleanSegments.length > 0 && cleanSegments[cleanSegments.length - 1].midi === seg.midi) {
-                        cleanSegments[cleanSegments.length - 1].durationSec += seg.durationSec;
-                    } else {
-                        cleanSegments.push({ ...seg });
-                    }
+            // 3. Verwijder ultra-korte geluidspiekjes (< 95ms, zoals metronoomtik of ademhaling) -> worden stilte
+            const filteredRuns = [];
+            rawRuns.forEach(run => {
+                const duration = run.endMs - run.startMs;
+                const effectiveMidi = (run.midi !== null && duration < 95) ? null : run.midi;
+
+                if (filteredRuns.length > 0 && filteredRuns[filteredRuns.length - 1].midi === effectiveMidi) {
+                    filteredRuns[filteredRuns.length - 1].endMs = run.endMs;
+                } else {
+                    filteredRuns.push({ midi: effectiveMidi, startMs: run.startMs, endMs: run.endMs });
                 }
             });
 
-            const beatSec = 60 / bpm;
-            const measureHalfBeats = beatsPerMeasure * 2;
+            // Controleer of er überhaupt een noot in zit
+            const firstNoteIdx = filteredRuns.findIndex(r => r.midi !== null);
+            if (firstNoteIdx === -1) return [];
+
+            // Trim stilte aan het einde
+            let lastNoteIdx = filteredRuns.length - 1;
+            while (lastNoteIdx > firstNoteIdx && filteredRuns[lastNoteIdx].midi === null) {
+                lastNoteIdx--;
+            }
+
+            let activeRuns = filteredRuns.slice(0, lastNoteIdx + 1);
+            let timeShiftMs = 0;
+
+            if (trimLeadingSilence) {
+                timeShiftMs = activeRuns[firstNoteIdx].startMs;
+                activeRuns = activeRuns.slice(firstNoteIdx);
+            }
+
+            // 4. Projecteer op een strak achtste-noten raster vanaf tel 1 (0 ms)
+            const eighthMs = (60 / bpm / 2) * 1000;
+            const totalAdjustedMs = Math.max(eighthMs, activeRuns[activeRuns.length - 1].endMs - timeShiftMs);
+            const totalEighths = Math.max(1, Math.round(totalAdjustedMs / eighthMs));
+
+            const grid = new Array(totalEighths).fill(null);
+
+            activeRuns.forEach(run => {
+                if (run.midi === null) return;
+                const sIdx = Math.max(0, Math.round((run.startMs - timeShiftMs) / eighthMs));
+                const eIdx = Math.max(sIdx + 1, Math.round((run.endMs - timeShiftMs) / eighthMs));
+                for (let k = sIdx; k < eIdx && k < totalEighths; k++) {
+                    grid[k] = run.midi;
+                }
+            });
+
+            // 5. Vul aan tot hele maten en splits op maatstrepen in geldige nootwaarden
+            const measureEighths = beatsPerMeasure * 2;
+            while (grid.length % measureEighths !== 0) {
+                grid.push(null);
+            }
+
+            // Groepeer gelijke achtste vakjes binnen elke maat
             const finalEvents = [];
-            let posInMeasureHalf = 0;
+            for (let mStart = 0; mStart < grid.length; mStart += measureEighths) {
+                let idxInM = 0;
+                while (idxInM < measureEighths) {
+                    const mVal = grid[mStart + idxInM];
+                    let count = 1;
+                    while (idxInM + count < measureEighths && grid[mStart + idxInM + count] === mVal) {
+                        count++;
+                    }
 
-            cleanSegments.forEach(seg => {
-                const halfBeats = Math.max(1, Math.round((seg.durationSec / beatSec) * 2));
-                let remainingHalf = halfBeats;
-
-                while (remainingHalf > 0) {
-                    const spaceLeft = measureHalfBeats - posInMeasureHalf;
-                    const chunkHalf = Math.min(remainingHalf, spaceLeft);
                     const validDurations = [8, 6, 4, 3, 2, 1];
-                    let subRem = chunkHalf;
-
-                    while (subRem > 0) {
-                        const chosen = validDurations.find(d => d <= subRem) || 1;
+                    let rem = count;
+                    while (rem > 0) {
+                        const chosen = validDurations.find(d => d <= rem) || 1;
                         finalEvents.push({
-                            type: seg.midi === null ? 'rest' : 'note',
-                            midi: seg.midi,
+                            type: mVal === null ? 'rest' : 'note',
+                            midi: mVal,
                             beats: chosen * 0.5
                         });
-                        subRem -= chosen;
+                        rem -= chosen;
                     }
-
-                    remainingHalf -= chunkHalf;
-                    posInMeasureHalf = (posInMeasureHalf + chunkHalf) % measureHalfBeats;
-                }
-            });
-
-            // Vul laatste maat netjes aan met rusten
-            if (posInMeasureHalf > 0) {
-                let fillHalf = measureHalfBeats - posInMeasureHalf;
-                const validDurations = [8, 6, 4, 3, 2, 1];
-                while (fillHalf > 0) {
-                    const chosen = validDurations.find(d => d <= fillHalf) || 1;
-                    finalEvents.push({
-                        type: 'rest',
-                        midi: null,
-                        beats: chosen * 0.5
-                    });
-                    fillHalf -= chosen;
+                    idxInM += count;
                 }
             }
 
             return finalEvents;
-        }
-
-        function getNoiseGateThreshold() {
-            const level = parseInt(document.getElementById('audio-gate-slider').value, 10) || 2;
-            const map = { 1: 0.008, 2: 0.016, 3: 0.028, 4: 0.045, 5: 0.07 };
-            return map[level] || 0.016;
         }
 
         async function transcribeUploadedAudioFile() {
@@ -3259,6 +3373,7 @@
 
             const file = fileInput.files[0];
             const sourceOffset = parseInt(document.getElementById('upload-source-inst').value, 10) || 0;
+            const trimSilence = document.getElementById('chk-trim-silence').checked;
             const rmsGate = getNoiseGateThreshold();
 
             btn.disabled = true;
@@ -3269,7 +3384,6 @@
                 const arrayBuffer = await file.arrayBuffer();
                 const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
 
-                // Mix naar mono en analyseer maximaal de eerste 60 seconden voor snelheid
                 const sampleRate = audioBuffer.sampleRate;
                 const maxSamples = Math.min(audioBuffer.length, sampleRate * 60);
                 const mono = new Float32Array(maxSamples);
@@ -3284,16 +3398,26 @@
 
                 const frameSize = 2048;
                 const hopSize = 1024;
-                const frameDurationSec = hopSize / sampleRate;
-                const frames = [];
+                const timedSamples = [];
 
                 for (let pos = 0; pos + frameSize <= maxSamples; pos += hopSize) {
                     const slice = mono.subarray(pos, pos + frameSize);
                     const { freq } = detectPitchYIN(slice, sampleRate, rmsGate);
-                    frames.push(freqToConcertMidi(freq, sourceOffset));
+                    const timeMs = (pos / sampleRate) * 1000;
+                    timedSamples.push({
+                        timeMs,
+                        midi: freqToConcertMidi(freq, sourceOffset)
+                    });
                 }
 
-                const events = framesToQuantizedScore(frames, frameDurationSec, state.bpm, state.beatsPerMeasure);
+                const totalDurationMs = (maxSamples / sampleRate) * 1000;
+                const events = timedSamplesToQuantizedScore(
+                    timedSamples,
+                    totalDurationMs,
+                    state.bpm,
+                    state.beatsPerMeasure,
+                    trimSilence
+                );
 
                 if (events.length === 0 || !events.some(e => e.type === 'note')) {
                     statusEl.innerHTML =
@@ -3316,53 +3440,84 @@
                     `⚠️ Kon dit audiobestand niet decoderen. Probeer een standaard MP3-, WAV- of M4A-bestand.`;
             } finally {
                 btn.disabled = false;
-                btn.textContent = '🎼 Zet audiobestand om naar noten';
+                btn.textContent = '🎼 Zet bestand om naar noten';
             }
         }
 
         let micStream = null;
         let micProcessorTimer = null;
+        let micMetroTimer = null;
         let micAnalyser = null;
         let isMicListening = false;
-        let micRecordedFrames = [];
-        let micFrameIntervalSec = 0.03;
+        let isMicCountingIn = false;
+        let micRecordStartMs = 0;
+        let micTimedSamples = [];
 
-        async function toggleMicRecording() {
+        function stopMicRecordingAndTranscribe() {
+            if (!isMicListening) return;
+
+            const wasCountingIn = isMicCountingIn;
+            isMicListening = false;
+            isMicCountingIn = false;
+
+            if (micProcessorTimer) {
+                clearInterval(micProcessorTimer);
+                micProcessorTimer = null;
+            }
+            if (micMetroTimer) {
+                clearInterval(micMetroTimer);
+                micMetroTimer = null;
+            }
+            if (micStream) {
+                micStream.getTracks().forEach(t => t.stop());
+                micStream = null;
+            }
+
             const btn = document.getElementById('btn-mic-record');
-            const statusEl = document.getElementById('status-text');
             const meterFill = document.getElementById('mic-meter-fill');
             const noteLabel = document.getElementById('mic-detected-note');
+            const statusEl = document.getElementById('status-text');
 
-            if (isMicListening) {
-                // Stop microfoon en schrijf uit
-                isMicListening = false;
-                if (micProcessorTimer) {
-                    clearInterval(micProcessorTimer);
-                    micProcessorTimer = null;
-                }
-                if (micStream) {
-                    micStream.getTracks().forEach(t => t.stop());
-                    micStream = null;
-                }
-                btn.classList.remove('listening');
-                btn.textContent = '🎙️ Start Microfoon Opname';
-                meterFill.style.width = '0%';
-                noteLabel.textContent = '—';
+            btn.classList.remove('listening');
+            btn.textContent = '🎙️ Start Microfoon Opname';
+            meterFill.style.width = '0%';
+            noteLabel.textContent = '—';
+            updateBeatLamps(0);
 
-                const events = framesToQuantizedScore(micRecordedFrames, micFrameIntervalSec, state.bpm, state.beatsPerMeasure);
-                if (events.length > 0 && events.some(e => e.type === 'note')) {
-                    state.recordedEvents = events;
-                    document.getElementById('score-title-input').value = 'Microfoon Opname';
-                    renderFullScore();
-                    statusEl.innerHTML =
-                        `✨ <strong>Microfoonopname uitgeschreven!</strong> Je melodie staat klaar op alle notenbalken.`;
-                } else {
-                    statusEl.innerHTML =
-                        `ℹ️ Geen duidelijke toon gehoord via de microfoon. Speel of zing iets dichter bij de microfoon.`;
-                }
+            if (wasCountingIn) {
+                statusEl.innerHTML = `⏹ Microfoon-opname geannuleerd tijdens het aftellen.`;
                 return;
             }
 
+            const totalDurationMs = performance.now() - micRecordStartMs;
+            // trimLeadingSilence = false omdat de opname exact op tel 1 na de aftelmaat begon!
+            const events = timedSamplesToQuantizedScore(
+                micTimedSamples,
+                totalDurationMs,
+                state.bpm,
+                state.beatsPerMeasure,
+                false
+            );
+
+            if (events.length > 0 && events.some(e => e.type === 'note')) {
+                state.recordedEvents = events;
+                document.getElementById('score-title-input').value = 'Microfoon Opname';
+                renderFullScore();
+                statusEl.innerHTML =
+                    `✨ <strong>Microfoonopname uitgeschreven!</strong> Je melodie staat strak op de maat in alle notenbalken.`;
+            } else {
+                statusEl.innerHTML =
+                    `ℹ️ Geen duidelijke toon gehoord via de microfoon. Speel of zing iets dichter bij de microfoon.`;
+            }
+        }
+
+        async function toggleMicRecording() {
+            if (isMicListening) {
+                stopMicRecordingAndTranscribe();
+                return;
+            }
+
+            const statusEl = document.getElementById('status-text');
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
                 statusEl.innerHTML =
                     `⚠️ Microfoon wordt in deze browser niet ondersteund (vereist HTTPS, zoals op GitHub Pages).`;
@@ -3372,10 +3527,16 @@
             stopAllTransport();
             ensureAudio();
 
+            const btn = document.getElementById('btn-mic-record');
+            const meterFill = document.getElementById('mic-meter-fill');
+            const noteLabel = document.getElementById('mic-detected-note');
+            const useMetronome = document.getElementById('chk-mic-metronome').checked;
+            const useCountIn = document.getElementById('chk-mic-countin').checked;
+
             try {
                 micStream = await navigator.mediaDevices.getUserMedia({
                     audio: {
-                        echoCancellation: false,
+                        echoCancellation: true,
                         noiseSuppression: false,
                         autoGainControl: false
                     }
@@ -3390,13 +3551,50 @@
                 const sourceOffset = parseInt(document.getElementById('mic-source-inst').value, 10) || 0;
                 const rmsGate = getNoiseGateThreshold();
 
-                micRecordedFrames = [];
+                micTimedSamples = [];
                 isMicListening = true;
+                isMicCountingIn = useCountIn;
                 btn.classList.add('listening');
                 btn.textContent = '⏹ Stop Microfoon & Schrijf Uit';
-                statusEl.innerHTML =
-                    `🎤 <strong>Microfoon actief (${state.bpm} BPM):</strong> Speel of zing een melodie en klik daarna op <strong>Stop Microfoon</strong>.`;
 
+                const beatDurationMs = (60 / state.bpm) * 1000;
+                const totalCountInBeats = useCountIn ? state.beatsPerMeasure : 0;
+                let beatCounter = 0;
+
+                if (!useCountIn) {
+                    micRecordStartMs = performance.now();
+                }
+
+                function micMetroTick() {
+                    if (!isMicListening) return;
+
+                    const beatInMeasure = (beatCounter % state.beatsPerMeasure) + 1;
+                    if (useMetronome || beatCounter < totalCountInBeats) {
+                        playMetronomeClick(beatInMeasure === 1);
+                    }
+                    updateBeatLamps(beatInMeasure);
+
+                    if (beatCounter < totalCountInBeats) {
+                        const rem = totalCountInBeats - beatCounter;
+                        statusEl.innerHTML =
+                            `⏳ <strong>Aftellen voor microfoon:</strong> nog ${rem} tel${rem > 1 ? 'len' : ''}... Maak je klaar!`;
+                    } else {
+                        if (isMicCountingIn) {
+                            isMicCountingIn = false;
+                            micRecordStartMs = performance.now();
+                        }
+                        const recMeasure = Math.floor((beatCounter - totalCountInBeats) / state.beatsPerMeasure) + 1;
+                        statusEl.innerHTML =
+                            `🎤 <strong>Microfoon neemt op (Maat ${recMeasure} • ${state.bpm} BPM):</strong> Speel of zing strak op de tel en druk op <strong>Stop</strong>.`;
+                    }
+
+                    beatCounter++;
+                }
+
+                micMetroTick();
+                micMetroTimer = setInterval(micMetroTick, beatDurationMs);
+
+                // Analyseer microfoonsignaal elke 25ms en leg exact tijdstip sinds tel 1 vast
                 micProcessorTimer = setInterval(() => {
                     if (!isMicListening || !micAnalyser) return;
                     micAnalyser.getFloatTimeDomainData(timeData);
@@ -3406,16 +3604,20 @@
                     meterFill.style.width = `${pct}%`;
 
                     const concertMidi = freqToConcertMidi(freq, sourceOffset);
-                    micRecordedFrames.push(concertMidi);
+
+                    if (!isMicCountingIn) {
+                        const elapsedMs = performance.now() - micRecordStartMs;
+                        micTimedSamples.push({ timeMs: elapsedMs, midi: concertMidi });
+                    }
 
                     if (concertMidi !== null) {
                         const info = getNoteInfo(concertMidi, state.accidentalMode);
                         noteLabel.textContent = `${info.fullName} (${freq.toFixed(0)} Hz)`;
                         updateLiveMonitor(concertMidi);
                     } else {
-                        noteLabel.textContent = 'Stilte...';
+                        noteLabel.textContent = isMicCountingIn ? 'Aftellen...' : 'Stilte...';
                     }
-                }, micFrameIntervalSec * 1000);
+                }, 25);
             } catch (err) {
                 console.error('Microfoon toegang geweigerd:', err);
                 statusEl.innerHTML =
@@ -3492,7 +3694,6 @@
             const info = getNoteInfo(targetMidi, state.accidentalMode);
             const noteY = baseY - info.stepsFromE4 * (lineSpacing / 2);
 
-            // Hulplijntjes onder of boven de notenbalk
             ctx.save();
             ctx.strokeStyle = '#334155';
             ctx.lineWidth = 1.35;
@@ -3515,7 +3716,6 @@
             }
             ctx.restore();
 
-            // Kruis of Mol
             if (info.accidental) {
                 drawAccidentalCanvas(ctx, info.accidental, x - 15, noteY, 15, color);
             }
@@ -3525,7 +3725,6 @@
             const isEighth = ev.beats < 1;
             const isDotted = ev.beats === 1.5 || ev.beats === 3;
 
-            // Nootkop (open voor hele/halve noot, dicht voor kwart/achtste)
             ctx.save();
             ctx.translate(x, noteY);
             ctx.rotate(-0.28);
@@ -3543,7 +3742,6 @@
             }
             ctx.restore();
 
-            // Punt achter gepuncteerde noot
             if (isDotted) {
                 ctx.save();
                 ctx.fillStyle = color;
@@ -3553,7 +3751,6 @@
                 ctx.restore();
             }
 
-            // Nootstok & vlaggetje (voor achtste noten)
             if (!isWhole) {
                 ctx.save();
                 ctx.strokeStyle = color;
@@ -3595,7 +3792,6 @@
                 ctx.restore();
             }
 
-            // Trompet-ventielgreep onder de trompetnoot
             if (showTrumpetFingering && state.showValves) {
                 const fing = getTrumpetFingering(targetMidi);
                 ctx.save();
@@ -3643,7 +3839,6 @@
             ctx.save();
             ctx.scale(scaleFactor, scaleFactor);
 
-            // Crèmewit muziekpapier achtergrond
             ctx.fillStyle = '#fffdf9';
             ctx.fillRect(0, 0, logicalWidth, logicalHeight);
 
@@ -3660,7 +3855,6 @@
                 const measuresInThisSys = Math.min(measuresPerSystem, totalMeasures - firstMeasureInSys);
                 const sysEndX = leftMargin + headerWidth + measuresInThisSys * measureWidth;
 
-                // Linker systeemlijn + accolade
                 ctx.save();
                 ctx.strokeStyle = '#0f172a';
                 ctx.lineWidth = 3;
@@ -3676,7 +3870,6 @@
                 ctx.stroke();
                 ctx.restore();
 
-                // Instrumentlabels boven regel 1
                 ctx.save();
                 if (sys === 0) {
                     ctx.font = '800 11.5px -apple-system, BlinkMacSystemFont, sans-serif';
@@ -3700,7 +3893,6 @@
                 }
                 ctx.restore();
 
-                // 5 Notenbalklijnen per instrument
                 ctx.save();
                 ctx.strokeStyle = '#94a3b8';
                 ctx.lineWidth = 1.2;
@@ -3728,14 +3920,12 @@
                 }
                 ctx.restore();
 
-                // G-sleutels op elke balk
                 drawTrebleClefCanvas(ctx, leftMargin + 24, pianoE4Y, lineSpacing, '#0f172a');
                 drawTrebleClefCanvas(ctx, leftMargin + 24, trumpetE4Y, lineSpacing, '#0f172a');
                 if (state.showEbStaff) {
                     drawTrebleClefCanvas(ctx, leftMargin + 24, ebE4Y, lineSpacing, '#0f172a');
                 }
 
-                // Maatsoort (4/4 of 3/4) op de eerste regel
                 if (sys === 0) {
                     const meterX = leftMargin + 64;
                     const activeStaves = state.showEbStaff ? [pianoE4Y, trumpetE4Y, ebE4Y] : [pianoE4Y, trumpetE4Y];
@@ -3750,7 +3940,6 @@
                     ctx.restore();
                 }
 
-                // Maatstrepen, dubbele eindmaatstreep en maatnummers
                 const startNotesX = leftMargin + headerWidth;
                 for (let m = 0; m <= measuresInThisSys; m++) {
                     const barX = startNotesX + m * measureWidth;
@@ -3812,7 +4001,6 @@
                 }
             }
 
-            // Placeholder-tekst wanneer er nog niets is ingespeeld
             if (events.length === 0) {
                 const startNotesX = leftMargin + headerWidth;
                 const centerX = startNotesX + (measuresPerSystem * measureWidth) / 2;
@@ -3824,7 +4012,7 @@
                 ctx.textAlign = 'center';
                 ctx.font = '600 13px -apple-system, BlinkMacSystemFont, sans-serif';
                 ctx.fillStyle = '#64748b';
-                ctx.fillText('Druk op "Start Opname" of "Voorbeeld melodie"...', centerX, firstPianoE4Y - 18);
+                ctx.fillText('Druk op "Opnemen", "Start Microfoon Opname" of "Laat voorbeeld horen"...', centerX, firstPianoE4Y - 18);
 
                 ctx.font = '600 12.5px -apple-system, BlinkMacSystemFont, sans-serif';
                 ctx.fillStyle = '#92400e';
@@ -3842,7 +4030,6 @@
                 return { logicalWidth, logicalHeight };
             }
 
-            // Noten en rusten tekenen
             const beatsPerSystem = measuresPerSystem * state.beatsPerMeasure;
             const startNotesX = leftMargin + headerWidth;
             let currentBeatPos = 0;
@@ -3861,7 +4048,6 @@
 
                 const noteX = startNotesX + beatInSystem * pxPerBeat + 22;
 
-                // Gele afspeel-cursor
                 if (showCursor && state.isPlayingBack && state.playbackIndex === idx) {
                     ctx.save();
                     ctx.fillStyle = 'rgba(253, 224, 71, 0.55)';
@@ -4030,7 +4216,6 @@
                     .replace(/[^a-z0-9\-]+/g, '-')
                     .replace(/^-+|-+$/g, '') || 'benzies-trompose-partituur';
 
-                // Render een hoge resolutie offscreen canvas met altijd 4 maten per regel
                 const scale = 2.0;
                 const offCanvas = document.createElement('canvas');
                 const { logicalWidth, logicalHeight } = renderScoreToCanvas(offCanvas, {
@@ -4159,7 +4344,7 @@
         }
 
         function updateBpm(newBpm) {
-            state.bpm = Math.max(60, Math.min(160, newBpm));
+            state.bpm = Math.max(50, Math.min(180, newBpm));
             document.getElementById('tempo-slider').value = state.bpm;
             document.getElementById('bpm-display').textContent = `${state.bpm} BPM`;
         }
@@ -4182,7 +4367,7 @@
                 }
             });
 
-            // Klankkeuze
+            // Klankkeuze & Panic/Dempen knop
             const soundIds = ['btn-sound-piano', 'btn-sound-trumpet', 'btn-sound-sax'];
             document.getElementById('btn-sound-piano').addEventListener('click', () => {
                 state.soundType = 'piano';
@@ -4195,6 +4380,11 @@
             document.getElementById('btn-sound-sax').addEventListener('click', () => {
                 state.soundType = 'sax';
                 setActiveButtonInGroup(soundIds, 'btn-sound-sax');
+            });
+
+            document.getElementById('btn-panic').addEventListener('click', () => {
+                stopAllSoundsPanic();
+                document.getElementById('status-text').innerHTML = `🔇 Alle klanken gedempt.`;
             });
 
             // Kruisen / Mollen
@@ -4234,7 +4424,7 @@
                 buildKeyboard();
             });
 
-            // Tempo slider & +/- knoppen
+            // Tempo slider & +/- knoppen (50 - 180 BPM)
             document.getElementById('tempo-slider').addEventListener('input', (e) => {
                 updateBpm(parseInt(e.target.value, 10));
             });
@@ -4274,6 +4464,48 @@
                 document.getElementById('status-text').innerHTML = `🗑 Partituur gewist. Klaar voor een nieuwe opname!`;
             });
 
+            // Audio-naar-Noten Tabs
+            const tabMicBtn = document.getElementById('tab-btn-mic');
+            const tabFileBtn = document.getElementById('tab-btn-file');
+            const panelMic = document.getElementById('panel-mic');
+            const panelFile = document.getElementById('panel-file');
+
+            tabMicBtn.addEventListener('click', () => {
+                tabMicBtn.classList.add('active');
+                tabMicBtn.setAttribute('aria-selected', 'true');
+                tabFileBtn.classList.remove('active');
+                tabFileBtn.setAttribute('aria-selected', 'false');
+                panelMic.classList.remove('hidden');
+                panelFile.classList.add('hidden');
+            });
+
+            tabFileBtn.addEventListener('click', () => {
+                tabFileBtn.classList.add('active');
+                tabFileBtn.setAttribute('aria-selected', 'true');
+                tabMicBtn.classList.remove('active');
+                tabMicBtn.setAttribute('aria-selected', 'false');
+                panelFile.classList.remove('hidden');
+                panelMic.classList.add('hidden');
+            });
+
+            // Audio-naar-Noten listeners (File Upload & Live Microfoon)
+            const audioFileInput = document.getElementById('audio-file-input');
+            const btnTranscribeFile = document.getElementById('btn-transcribe-file');
+            audioFileInput.addEventListener('change', () => {
+                btnTranscribeFile.disabled = !(audioFileInput.files && audioFileInput.files.length > 0);
+            });
+            btnTranscribeFile.addEventListener('click', transcribeUploadedAudioFile);
+
+            const gateSlider = document.getElementById('audio-gate-slider');
+            const gateValLabel = document.getElementById('audio-gate-val');
+            const gateLabels = { 1: 'Zeer gevoelig', 2: 'Normaal', 3: 'Gemiddeld', 4: 'Hoog', 5: 'Alleen luid' };
+            gateSlider.addEventListener('input', () => {
+                gateValLabel.textContent = gateLabels[gateSlider.value] || 'Normaal';
+            });
+
+            document.getElementById('btn-mic-record').addEventListener('click', toggleMicRecording);
+
+            // Partituur weergave-opties & PDF export
             document.getElementById('chk-show-valves').addEventListener('change', (e) => {
                 state.showValves = e.target.checked;
                 renderFullScore();
@@ -4300,23 +4532,6 @@
             });
 
             document.getElementById('btn-export-pdf').addEventListener('click', exportScoreToPDF);
-
-            // Audio-naar-Noten listeners (File Upload & Live Microfoon)
-            const audioFileInput = document.getElementById('audio-file-input');
-            const btnTranscribeFile = document.getElementById('btn-transcribe-file');
-            audioFileInput.addEventListener('change', () => {
-                btnTranscribeFile.disabled = !(audioFileInput.files && audioFileInput.files.length > 0);
-            });
-            btnTranscribeFile.addEventListener('click', transcribeUploadedAudioFile);
-
-            const gateSlider = document.getElementById('audio-gate-slider');
-            const gateValLabel = document.getElementById('audio-gate-val');
-            const gateLabels = { 1: 'Zeer gevoelig', 2: 'Normaal', 3: 'Gemiddeld', 4: 'Hoog', 5: 'Alleen luid' };
-            gateSlider.addEventListener('input', () => {
-                gateValLabel.textContent = gateLabels[gateSlider.value] || 'Normaal';
-            });
-
-            document.getElementById('btn-mic-record').addEventListener('click', toggleMicRecording);
 
             // Herteken alle canvassen bij schermrotatie of resize
             window.addEventListener('resize', () => {
