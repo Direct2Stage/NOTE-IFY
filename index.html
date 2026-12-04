@@ -138,6 +138,7 @@
       padding: 7px 12px;
       cursor: pointer;
       transition: all 0.15s ease;
+      touch-action: manipulation;
     }
 
     button:hover:not(:disabled) {
@@ -605,12 +606,15 @@
       padding: 10px;
       overflow-x: auto;
       border: 2px solid #cbd5e1;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     canvas#scoreCanvas {
       display: block;
       width: 100%;
       cursor: pointer;
+      touch-action: pan-x;
     }
 
     /* Interactive Score Note Editor Toolbar */
@@ -640,10 +644,11 @@
     }
 
     .editor-btns button {
-      padding: 5px 9px;
-      font-size: 0.78rem;
-      min-height: 30px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      min-height: 36px;
       font-weight: 700;
+      touch-action: manipulation;
     }
 
     /* Audio Level Bar */
@@ -802,7 +807,7 @@
     <div class="brand" onclick="openStudioMode('start')" title="Back to Start Menu">
       <div class="brand-icon">🎺</div>
       <div>
-        <h1>NOTE-IFY STUDIO <span class="badge">v28.2</span></h1>
+        <h1>NOTE-IFY STUDIO <span class="badge">v28.3</span></h1>
         <small data-i18n="brandSubtitle">Piano (C) • Trumpet B♭ • E♭ Instrument — Offline & Live</small>
       </div>
     </div>
@@ -874,8 +879,8 @@
         </div>
       </div>
 
-      <!-- 3-Instrument Live Readout Cards -->
-      <section class="live-grid">
+      <!-- 3-Instrument Live Readout Cards (shown only in Play on Keys mode) -->
+      <section id="liveGridSection" class="live-grid">
         <!-- Concert C Card -->
         <div class="inst-card">
           <div class="inst-header">
@@ -1192,7 +1197,7 @@
 
         <!-- Click-to-Edit Interactive Note Toolbar -->
         <div class="score-editor-bar">
-          <span class="editor-status" id="selectedNoteInfo" data-i18n="editorHint">✏️ Click any note in the score to edit pitch or duration</span>
+          <span class="editor-status" id="selectedNoteInfo" data-i18n="editorHint">✏️ Tap any note in the score to edit pitch or duration</span>
           <div class="editor-btns">
             <button type="button" id="editOctUpBtn" disabled title="Octave Up (Shift+Up)">+8va</button>
             <button type="button" id="editSemiUpBtn" disabled title="Semitone Up (Arrow Up)">▲ +1</button>
@@ -1228,17 +1233,18 @@
       </div>
 
       <div class="release-box">
-        <h4 data-i18n="v282Title">Version 28.2 — Last updated: December 4, 2026 at 08:08</h4>
+        <h4 data-i18n="v283Title">Version 28.3 — Last updated: December 4, 2026 at 10:57</h4>
         <ul>
+          <li data-i18n-html="v283Item1"><strong>Mobile Touch Note Editing &amp; Cleaner Sing/Upload Views:</strong> Enlarged touch hitboxes with instant pointer response and vertical swipe-to-transpose on mobile screens, and hid the 3 top mini-staves during <strong>Sing / Play Live</strong> and <strong>Upload Audio</strong>.</li>
           <li data-i18n-html="v282Item1"><strong>Selectable Staves &amp; Filtered Export (MIDI + A4 PDF):</strong> Choose individually which staves are visible (<strong>Piano C</strong>, <strong>Trumpet B♭</strong>, <strong>E♭ Instrument</strong>). Only the visible staves are exported to your multi-track <code>.mid</code> file and A4 PDF sheet music.</li>
-          <li data-i18n-html="v280Item1"><strong>Click-to-Edit Score Editor:</strong> Click any note or rest on the staff to change pitch (<code>±1</code> semitone or <code>±8va</code>), adjust note length (<code>±1/2</code> beat), toggle rest, or add/delete notes.</li>
-          <li data-i18n-html="v280Item2"><strong>YIN Pitch Detector + Vocal Range Filter:</strong> Upgraded live microphone and audio file analysis to the <strong>YIN</strong> fundamental frequency algorithm with selectable vocal/instrument range filters to eliminate octave jumps.</li>
+          <li data-i18n-html="v280Item1"><strong>Click-to-Edit Score Editor:</strong> Click or tap any note or rest on the staff to change pitch (<code>±1</code> semitone or <code>±8va</code>), adjust note length (<code>±1/2</code> beat), toggle rest, or add/delete notes.</li>
         </ul>
 
         <details class="prev-releases">
           <summary data-i18n="prevReleasesSummary">View previous releases (v26.0 – v28.1)</summary>
           <ul style="margin-top:6px;">
             <li><strong>v28.1:</strong> Added transposed key signatures at the start of every staff row, eighth-note beam grouping per beat, and tie arcs across barlines.</li>
+            <li><strong>v28.0:</strong> Upgraded live microphone and audio file analysis to the YIN fundamental frequency algorithm with selectable vocal/instrument range filters.</li>
             <li><strong>v27.1:</strong> Added Chromatic &amp; Major/Minor Scale Auto-Tune Lock and Pitch Stability hysteresis slider for live microphone &amp; uploaded audio.</li>
             <li><strong>v27.0:</strong> Added "Start Making Music" landing screen with 3 dedicated choice cards (Sing / Play Live, Upload Audio, Play on Keys).</li>
             <li><strong>v26.0:</strong> Added 10 playable instrument sounds, full multi-language support (EN, NL, FR, ES, DE), and transposed audio file / mic input.</li>
@@ -1370,7 +1376,7 @@
         valvesScoreLabel: 'Valves',
         exportMidiBtn: '🎹 Export MIDI',
         exportPdfBtn: '📄 Export PDF (A4)',
-        editorHint: '✏️ Click any note in the score to edit pitch or duration',
+        editorHint: '✏️ Tap any note in the score to edit pitch or duration (or drag up/down)',
         editorSelectedNote: 'Selected #{idx}: {note} ({dur})',
         editorSelectedRest: 'Selected #{idx}: Rest ({dur})',
         durEighth: 'eighth note',
@@ -1391,10 +1397,10 @@
         contactLabel: 'Contact:',
         voluntaryNote: 'Voluntarily made to make things easier',
         notSatisfied: 'Not satisfied? Try',
-        v282Title: 'Version 28.2 — Last updated: December 4, 2026 at 08:08',
+        v283Title: 'Version 28.3 — Last updated: December 4, 2026 at 10:57',
+        v283Item1: '<strong>Mobile Touch Note Editing &amp; Cleaner Sing/Upload Views:</strong> Enlarged touch hitboxes with instant pointer response and vertical swipe-to-transpose on mobile screens, and hid the 3 top mini-staves during <strong>Sing / Play Live</strong> and <strong>Upload Audio</strong>.',
         v282Item1: '<strong>Selectable Staves &amp; Filtered Export (MIDI + A4 PDF):</strong> Choose individually which staves are visible (<strong>Piano C</strong>, <strong>Trumpet B♭</strong>, <strong>E♭ Instrument</strong>). Only the visible staves are exported to your multi-track <code>.mid</code> file and A4 PDF sheet music.',
-        v280Item1: '<strong>Click-to-Edit Score Editor:</strong> Click any note or rest on the staff to change pitch (<code>±1</code> semitone or <code>±8va</code>), adjust note length (<code>±1/2</code> beat), toggle rest, or add/delete notes.',
-        v280Item2: '<strong>YIN Pitch Detector + Vocal Range Filter:</strong> Upgraded live microphone and audio file analysis to the <strong>YIN</strong> fundamental frequency algorithm with selectable vocal/instrument range filters to eliminate octave jumps.',
+        v280Item1: '<strong>Click-to-Edit Score Editor:</strong> Click or tap any note or rest on the staff to change pitch (<code>±1</code> semitone or <code>±8va</code>), adjust note length (<code>±1/2</code> beat), toggle rest, or add/delete notes.',
         prevReleasesSummary: 'View previous releases (v26.0 – v28.1)',
         modalTitle: '📲 NOTE-IFY STUDIO as an App',
         modalIntro: 'Use the studio full-screen and 100% offline on your phone or tablet:',
@@ -1504,7 +1510,7 @@
         valvesScoreLabel: 'Ventielen',
         exportMidiBtn: '🎹 Exporteer MIDI',
         exportPdfBtn: '📄 Exporteer PDF (A4)',
-        editorHint: '✏️ Klik op een noot in de bladmuziek om toonhoogte of duur aan te passen',
+        editorHint: '✏️ Tik op een noot in de bladmuziek om toonhoogte of duur aan te passen (of sleep omhoog/omlaag)',
         editorSelectedNote: 'Geselecteerd #{idx}: {note} ({dur})',
         editorSelectedRest: 'Geselecteerd #{idx}: Rust ({dur})',
         durEighth: '1/8 noot',
@@ -1525,10 +1531,10 @@
         contactLabel: 'Contact:',
         voluntaryNote: 'Vrijwillig gemaakt om het makkelijker te maken',
         notSatisfied: 'Niet tevreden? Probeer',
-        v282Title: 'Versie 28.2 — Laatst bijgewerkt: 4 december 2026 om 08:08',
+        v283Title: 'Versie 28.3 — Laatst bijgewerkt: 4 december 2026 om 10:57',
+        v283Item1: '<strong>Noten aanpassen op telefoon &amp; overzichtelijker Inzingen/Uploaden:</strong> Grotere tikzones met directe touch-respons en verticaal slepen om noten op mobiel te verplaatsen, en de 3 kleine notenbalken bovenaan weggehaald bij <strong>Inzingen / Live</strong> en <strong>Audio Uploaden</strong>.',
         v282Item1: '<strong>Kiesbare Notenbalken &amp; Gefilterde Export (MIDI + A4 PDF):</strong> Vink per partij aan welke notenbalk zichtbaar is (<strong>Piano C</strong>, <strong>Trompet B♭</strong>, <strong>Es-Instrument E♭</strong>). Alleen de aangevinkte balken worden geëxporteerd naar het multi-track <code>.mid</code>-bestand en de A4 PDF.',
-        v280Item1: '<strong>Bladmuziek-Editor (Klik &amp; Bewerk):</strong> Klik op een noot of rust in de partituur om de toonhoogte (<code>±1</code> halve toon of <code>±8va</code> octaaf) en nootduur (<code>±1/2</code> tel) te wijzigen, om te zetten naar een rust, te verwijderen of noten toe te voegen.',
-        v280Item2: '<strong>YIN-Pitchdetector + Stembereik-filter:</strong> Live microfoon- en audiobestandsanalyse geüpgraded naar het <strong>YIN</strong>-algoritme met instelbaar stembereik/instrumentfilter tegen octaafsprongen.',
+        v280Item1: '<strong>Bladmuziek-Editor (Tik &amp; Bewerk):</strong> Tik op een noot of rust in de partituur om de toonhoogte (<code>±1</code> halve toon of <code>±8va</code> octaaf) en nootduur (<code>±1/2</code> tel) te wijzigen, om te zetten naar een rust, te verwijderen of noten toe te voegen.',
         prevReleasesSummary: 'Bekijk eerdere versies (v26.0 – v28.1)',
         modalTitle: '📲 NOTE-IFY STUDIO als App',
         modalIntro: 'Gebruik de studio schermvullend en 100% offline op je telefoon of tablet:',
@@ -1638,7 +1644,7 @@
         valvesScoreLabel: 'Pistons',
         exportMidiBtn: '🎹 Exporter MIDI',
         exportPdfBtn: '📄 Exporter PDF (A4)',
-        editorHint: '✏️ Cliquez sur une note de la partition pour modifier sa hauteur ou sa durée',
+        editorHint: '✏️ Touchez une note de la partition pour modifier sa hauteur ou sa durée',
         editorSelectedNote: 'Sélection #{idx} : {note} ({dur})',
         editorSelectedRest: 'Sélection #{idx} : Silence ({dur})',
         durEighth: 'croche',
@@ -1659,10 +1665,10 @@
         contactLabel: 'Contact :',
         voluntaryNote: 'Créé bénévolement pour simplifier les choses',
         notSatisfied: 'Pas satisfait ? Essayez',
-        v282Title: 'Version 28.2 — Dernière mise à jour : 4 décembre 2026 à 08:08',
+        v283Title: 'Version 28.3 — Dernière mise à jour : 4 décembre 2026 à 10:57',
+        v283Item1: '<strong>Édition tactile améliorée sur mobile &amp; vue épurée :</strong> Zones tactiles agrandies avec réponse immédiate et glissement vertical sur mobile, et masquage des 3 mini-portées dans les modes <strong>Chanter / En direct</strong> et <strong>Importer Audio</strong>.',
         v282Item1: '<strong>Portées Sélectionnables &amp; Export Filtré (MIDI + PDF A4) :</strong> Choisissez individuellement les portées visibles (<strong>Piano Ut</strong>, <strong>Trompette B♭</strong>, <strong>Instrument Mi♭</strong>). Seules les portées visibles sont exportées vers votre fichier <code>.mid</code> multipiste et votre PDF A4.',
-        v280Item1: '<strong>Éditeur de Partition Interactif :</strong> Cliquez sur n’importe quelle note ou silence pour modifier sa hauteur (<code>±1</code> demi-ton ou <code>±8va</code>), sa durée (<code>±1/2</code> temps), basculer en silence ou ajouter/supprimer des notes.',
-        v280Item2: '<strong>Moteur YIN + Filtre de Tessiture :</strong> Analyse vocale et instrumentale améliorée avec l’algorithme <strong>YIN</strong> et un filtre de tessiture anti-sauts d’octave.',
+        v280Item1: '<strong>Éditeur de Partition Interactif :</strong> Cliquez ou touchez n’importe quelle note ou silence pour modifier sa hauteur (<code>±1</code> demi-ton ou <code>±8va</code>), sa durée (<code>±1/2</code> temps), basculer en silence ou ajouter/supprimer des notes.',
         prevReleasesSummary: 'Voir les versions précédentes (v26.0 – v28.1)',
         modalTitle: '📲 NOTE-IFY STUDIO en tant qu’App',
         modalIntro: 'Utilisez le studio en plein écran et 100 % hors ligne sur votre téléphone ou tablette :',
@@ -1772,7 +1778,7 @@
         valvesScoreLabel: 'Pistones',
         exportMidiBtn: '🎹 Exportar MIDI',
         exportPdfBtn: '📄 Exportar PDF (A4)',
-        editorHint: '✏️ Haz clic en cualquier nota de la partitura para editar su altura o duración',
+        editorHint: '✏️ Toca cualquier nota de la partitura para editar su altura o duración',
         editorSelectedNote: 'Seleccionada #{idx}: {note} ({dur})',
         editorSelectedRest: 'Seleccionado #{idx}: Silencio ({dur})',
         durEighth: 'corchea',
@@ -1793,10 +1799,10 @@
         contactLabel: 'Contacto:',
         voluntaryNote: 'Hecho voluntariamente para simplificar las cosas',
         notSatisfied: '¿No estás satisfecho? Prueba',
-        v282Title: 'Versión 28.2 — Última actualización: 4 de diciembre de 2026 a las 08:08',
+        v283Title: 'Versión 28.3 — Última actualización: 4 de diciembre de 2026 a las 10:57',
+        v283Item1: '<strong>Edición táctil en móviles y vista más limpia:</strong> Áreas táctiles ampliadas con respuesta inmediata y deslizamiento vertical en pantalla, y ocultación de los 3 pentagramas superiores en <strong>Cantar / En vivo</strong> y <strong>Subir Audio</strong>.',
         v282Item1: '<strong>Pentagramas Seleccionables y Exportación Filtrada (MIDI + PDF A4):</strong> Elige individualmente qué pentagramas son visibles (<strong>Piano Do</strong>, <strong>Trompeta B♭</strong>, <strong>Instrumento Mi♭</strong>). Solo los pentagramas visibles se exportan a tu archivo <code>.mid</code> multipista y al PDF A4.',
-        v280Item1: '<strong>Editor Interactivo de Partitura:</strong> Haz clic en cualquier nota o silencio para cambiar su altura (<code>±1</code> semitono o <code>±8va</code>), su duración (<code>±1/2</code> tiempo), alternar silencio o añadir/eliminar notas.',
-        v280Item2: '<strong>Motor YIN + Filtro de Rango Vocal:</strong> Análisis de voz e instrumentos actualizado al algoritmo <strong>YIN</strong> con filtro de rango para evitar saltos de octava.',
+        v280Item1: '<strong>Editor Interactivo de Partitura:</strong> Haz clic o toca cualquier nota o silencio para cambiar su altura (<code>±1</code> semitono o <code>±8va</code>), su duración (<code>±1/2</code> tiempo), alternar silencio o añadir/eliminar notas.',
         prevReleasesSummary: 'Ver versiones anteriores (v26.0 – v28.1)',
         modalTitle: '📲 NOTE-IFY STUDIO como App',
         modalIntro: 'Usa el estudio a pantalla completa y 100% sin conexión en tu teléfono o tableta:',
@@ -1906,7 +1912,7 @@
         valvesScoreLabel: 'Ventile',
         exportMidiBtn: '🎹 MIDI exportieren',
         exportPdfBtn: '📄 PDF exportieren (A4)',
-        editorHint: '✏️ Klicke auf eine Note im Notenblatt, um Tonhöhe oder Dauer zu bearbeiten',
+        editorHint: '✏️ Tippe auf eine Note im Notenblatt, um Tonhöhe oder Dauer zu bearbeiten',
         editorSelectedNote: 'Ausgewählt #{idx}: {note} ({dur})',
         editorSelectedRest: 'Ausgewählt #{idx}: Pause ({dur})',
         durEighth: 'Achtelnote',
@@ -1927,10 +1933,10 @@
         contactLabel: 'Kontakt:',
         voluntaryNote: 'Ehrenamtlich erstellt, um Dinge zu vereinfachen',
         notSatisfied: 'Nicht zufrieden? Probiere',
-        v282Title: 'Version 28.2 — Zuletzt aktualisiert: 4. Dezember 2026 um 08:08',
+        v283Title: 'Version 28.3 — Zuletzt aktualisiert: 4. Dezember 2026 um 10:57',
+        v283Item1: '<strong>Touch-Notenbearbeitung auf dem Handy &amp; aufgeräumte Ansicht:</strong> Vergrößerte Tippflächen mit direkter Reaktion und vertikalem Wischen zum Transponieren sowie Ausblenden der 3 kleinen oberen Notensysteme bei <strong>Live Singen</strong> und <strong>Audio Hochladen</strong>.',
         v282Item1: '<strong>Wählbare Notensysteme &amp; Gefilterter Export (MIDI + A4 PDF):</strong> Wähle einzeln aus, welche Systeme sichtbar sind (<strong>Klavier C</strong>, <strong>Trompete B♭</strong>, <strong>Es-Instrument E♭</strong>). Nur die sichtbaren Systeme werden in die Mehrspur-<code>.mid</code>-Datei und das A4-PDF exportiert.',
-        v280Item1: '<strong>Klick-Noteneditor in der Partitur:</strong> Klicke auf eine beliebige Note oder Pause, um Tonhöhe (<code>±1</code> Halbton oder <code>±8va</code>) und Notendauer (<code>±1/2</code> Schlag) zu ändern, in eine Pause umzuwandeln oder Noten hinzuzufügen/zu löschen.',
-        v280Item2: '<strong>YIN-Pitch-Engine + Stimmumfang-Filter:</strong> Live-Mikrofon- und Audiodatei-Analyse auf den <strong>YIN</strong>-Algorithmus mit wählbarem Stimmumfang-Filter gegen Oktavsprünge umgestellt.',
+        v280Item1: '<strong>Klick-Noteneditor in der Partitur:</strong> Klicke oder tippe auf eine beliebige Note oder Pause, um Tonhöhe (<code>±1</code> Halbton oder <code>±8va</code>) und Notendauer (<code>±1/2</code> Schlag) zu ändern, in eine Pause umzuwandeln oder Noten hinzuzufügen/zu löschen.',
         prevReleasesSummary: 'Frühere Versionen anzeigen (v26.0 – v28.1)',
         modalTitle: '📲 NOTE-IFY STUDIO als App',
         modalIntro: 'Nutze das Studio im Vollbildmodus und 100 % offline auf deinem Smartphone oder Tablet:',
@@ -2205,7 +2211,7 @@
           id: 'C',
           label: t('scoreLabelPiano'),
           midiTrackName: 'Piano (C)',
-          gmProgram: 0, // Acoustic Grand Piano
+          gmProgram: 0,
           shift: 0,
           isBb: false
         });
@@ -2215,7 +2221,7 @@
           id: 'Bb',
           label: t('scoreLabelBb'),
           midiTrackName: 'Trumpet (Bb)',
-          gmProgram: 56, // Trumpet
+          gmProgram: 56,
           shift: 2,
           isBb: true
         });
@@ -2225,7 +2231,7 @@
           id: 'Eb',
           label: state.esOctaveLower ? t('scoreLabelEb8va') : t('scoreLabelEbStd'),
           midiTrackName: state.esOctaveLower ? 'Eb Instrument (-8va)' : 'Eb Instrument',
-          gmProgram: 65, // Alto Sax
+          gmProgram: 65,
           shift: state.esOctaveLower ? -3 : 9,
           isBb: false
         });
@@ -2259,6 +2265,12 @@
       startScreen.classList.add('hidden');
       workspace.classList.remove('hidden');
 
+      // Hide the 3 small live staves in Sing and Upload Audio modes; show only in Play on Keys mode
+      const liveGridSection = document.getElementById('liveGridSection');
+      if (liveGridSection) {
+        liveGridSection.classList.toggle('hidden', mode === 'sing' || mode === 'upload');
+      }
+
       document.getElementById('panelSing').classList.toggle('hidden', mode !== 'sing');
       document.getElementById('panelUpload').classList.toggle('hidden', mode !== 'upload');
       document.getElementById('panelKeys').classList.toggle('hidden', mode !== 'keys');
@@ -2268,7 +2280,9 @@
       });
 
       requestAnimationFrame(() => {
-        updateLiveCards(state.activeMidi);
+        if (mode === 'keys') {
+          updateLiveCards(state.activeMidi);
+        }
         refreshScore();
       });
     };
@@ -2679,7 +2693,7 @@
       if (isSelected) {
         ctx.fillStyle = 'rgba(245, 158, 11, 0.28)';
         ctx.beginPath();
-        ctx.arc(noteX, y, 12, 0, Math.PI * 2);
+        ctx.arc(noteX, y, 13, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -2843,7 +2857,7 @@
       if (isSelected) {
         ctx.fillStyle = 'rgba(245, 158, 11, 0.28)';
         ctx.beginPath();
-        ctx.arc(x, midY, 12, 0, Math.PI * 2);
+        ctx.arc(x, midY, 13, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.fillStyle = isSelected ? '#d97706' : '#64748b';
@@ -2876,6 +2890,7 @@
       const canvas = document.getElementById(canvasId);
       if (!canvas || !canvas.parentElement) return;
       const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width <= 0) return;
       const w = Math.max(220, Math.floor(rect.width - 8));
       const h = 118;
       const ctx = setupHiDPICanvas(canvas, w, h);
@@ -2899,6 +2914,7 @@
     }
 
     function updateLiveCards(concertMidi) {
+      if (state.currentMode === 'sing' || state.currentMode === 'upload') return;
       const ebShift = state.esOctaveLower ? -3 : 9;
       if (concertMidi === null || concertMidi === undefined) {
         document.getElementById('liveNoteC').textContent = '—';
@@ -2937,7 +2953,7 @@
     }
 
     /* ==========================================================================
-       5. SCORE LAYOUT, BEAMING, TIES & INTERACTIVE CLICK HITBOXES
+       5. SCORE LAYOUT, BEAMING, TIES & INTERACTIVE TOUCH/CLICK HITBOXES
     ========================================================================== */
     let scoreHitboxes = [];
 
@@ -3112,12 +3128,15 @@
               }
 
               if (isInteractiveCanvas && item.eventIdx !== -1) {
+                const slotW = Math.max(34, (item.eighths / totalEighths) * innerW);
                 scoreHitboxes.push({
                   eventIdx: item.eventIdx,
-                  x: noteX - 16,
-                  y: yBottom - lineSpacing * 5.5,
-                  w: Math.max(28, (item.eighths / totalEighths) * innerW),
-                  h: lineSpacing * 7.5
+                  centerX: noteX,
+                  centerY: yBottom - lineSpacing * 2,
+                  x: noteX - Math.max(20, slotW * 0.45),
+                  y: yBottom - lineSpacing * 6.5,
+                  w: Math.max(40, slotW),
+                  h: lineSpacing * 9.5
                 });
               }
 
@@ -3179,6 +3198,39 @@
       updateEditorBarUI();
       const canvas = document.getElementById('scoreCanvas');
       renderScore(canvas, null, null, true);
+    }
+
+    function findHitEventIndex(clientX, clientY, canvas) {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return -1;
+      const cssW = parseFloat(canvas.style.width) || rect.width;
+      const cssH = parseFloat(canvas.style.height) || rect.height;
+      const x = (clientX - rect.left) * (cssW / rect.width);
+      const y = (clientY - rect.top) * (cssH / rect.height);
+
+      // 1. Direct bounding-box check (pick closest center if overlapping)
+      let bestIdx = -1;
+      let bestDist = Infinity;
+      for (const box of scoreHitboxes) {
+        if (x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h) {
+          const dist = Math.hypot(x - box.centerX, y - box.centerY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = box.eventIdx;
+          }
+        }
+      }
+      if (bestIdx !== -1) return bestIdx;
+
+      // 2. Generous touch fallback: find nearest note within 44px radius
+      for (const box of scoreHitboxes) {
+        const dist = Math.hypot(x - box.centerX, y - box.centerY);
+        if (dist <= 44 && dist < bestDist) {
+          bestDist = dist;
+          bestIdx = box.eventIdx;
+        }
+      }
+      return bestIdx;
     }
 
     /* ==========================================================================
@@ -3875,7 +3927,7 @@
     function buildMidiTrackChunk(eventsBytes) {
       const len = eventsBytes.length;
       return [
-        0x4D, 0x54, 0x72, 0x6B, // "MTrk"
+        0x4D, 0x54, 0x72, 0x6B,
         (len >> 24) & 0xFF,
         (len >> 16) & 0xFF,
         (len >> 8) & 0xFF,
@@ -3890,7 +3942,6 @@
       const ticksPerEighth = ppq / 2;
       const allChunks = [];
 
-      // Track 0: Conductor / Tempo & Time Signature Track
       const conductorEvents = [];
       const mpqn = Math.round(60000000 / state.bpm);
       conductorEvents.push(0x00, 0xFF, 0x51, 0x03, (mpqn >> 16) & 0xFF, (mpqn >> 8) & 0xFF, mpqn & 0xFF);
@@ -3898,18 +3949,14 @@
       conductorEvents.push(0x00, 0xFF, 0x2F, 0x00);
       allChunks.push(...buildMidiTrackChunk(conductorEvents));
 
-      // One track per visible/checked staff
       const list = state.scoreEvents.length ? state.scoreEvents : [{ midi: null, eighths: state.beatsPerBar * 2 }];
 
       staves.forEach((st, idx) => {
         const channel = idx % 16;
         const trackEvents = [];
 
-        // Track Name Meta Event (0x03)
         const nameBytes = Array.from(new TextEncoder().encode(st.midiTrackName));
         trackEvents.push(...encodeMidiVarLen(0), 0xFF, 0x03, ...encodeMidiVarLen(nameBytes.length), ...nameBytes);
-
-        // Program Change (General MIDI instrument patch)
         trackEvents.push(0x00, 0xC0 | channel, st.gmProgram & 0x7F);
 
         let pendingDelta = 0;
@@ -3925,16 +3972,15 @@
           }
         }
 
-        // End of Track
         trackEvents.push(...encodeMidiVarLen(pendingDelta), 0xFF, 0x2F, 0x00);
         allChunks.push(...buildMidiTrackChunk(trackEvents));
       });
 
       const totalTracks = 1 + staves.length;
       const headerChunk = [
-        0x4D, 0x54, 0x68, 0x64, // "MThd"
+        0x4D, 0x54, 0x68, 0x64,
         0x00, 0x00, 0x00, 0x06,
-        0x00, 0x01,             // Format 1 (multi-track)
+        0x00, 0x01,
         (totalTracks >> 8) & 0xFF, totalTracks & 0xFF,
         (ppq >> 8) & 0xFF, ppq & 0xFF
       ];
@@ -4017,7 +4063,7 @@
         `BT /F1 16 Tf ${margin} ${pageH - 48} Td (${headerTitle}) Tj ET\n` +
         `BT /F1 9 Tf ${margin} ${pageH - 64} Td (${metaLine}) Tj ET\n` +
         `q ${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${margin} ${drawY.toFixed(2)} cm /Im1 Do Q\n` +
-        `BT /F1 8 Tf ${margin} 24 Td (NOTE-IFY STUDIO v28.2 | direct2stage@gmail.com) Tj ET\n`;
+        `BT /F1 8 Tf ${margin} 24 Td (NOTE-IFY STUDIO v28.3 | direct2stage@gmail.com) Tj ET\n`;
 
       offsets.push(offset);
       pushStr(`6 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
@@ -4089,7 +4135,6 @@
 
     function handleStaffToggle(staffKey, checkboxEl) {
       state[staffKey] = checkboxEl.checked;
-      // Ensure at least one staff remains checked
       if (!state.showCStaff && !state.showBbStaff && !state.showEbStaff) {
         state[staffKey] = true;
         checkboxEl.checked = true;
@@ -4249,29 +4294,50 @@
       document.getElementById('exportMidiBtn').addEventListener('click', exportVisibleStavesMidi);
       document.getElementById('exportPdfBtn').addEventListener('click', exportScoreAsPDF);
 
-      document.getElementById('scoreCanvas').addEventListener('click', e => {
-        const canvas = e.currentTarget;
-        const rect = canvas.getBoundingClientRect();
-        const clickX = e.clientX - rect.left;
-        const clickY = e.clientY - rect.top;
+      // Mobile & Desktop Touch/Pointer Note Selection + Vertical Drag-to-Transpose
+      const scoreCanvas = document.getElementById('scoreCanvas');
+      let dragState = { active: false, pointerId: null, startY: 0, accumulatedSteps: 0 };
 
-        let hitIndex = -1;
-        for (const box of scoreHitboxes) {
-          if (
-            clickX >= box.x && clickX <= box.x + box.w &&
-            clickY >= box.y && clickY <= box.y + box.h
-          ) {
-            hitIndex = box.eventIdx;
-            break;
-          }
-        }
-
+      scoreCanvas.addEventListener('pointerdown', e => {
+        const hitIndex = findHitEventIndex(e.clientX, e.clientY, scoreCanvas);
         state.selectedEventIndex = hitIndex;
-        if (hitIndex !== -1 && state.scoreEvents[hitIndex] && state.scoreEvents[hitIndex].midi !== null) {
-          previewEditedNote(state.scoreEvents[hitIndex].midi);
+
+        if (hitIndex !== -1 && state.scoreEvents[hitIndex]) {
+          if (state.scoreEvents[hitIndex].midi !== null) {
+            previewEditedNote(state.scoreEvents[hitIndex].midi);
+          }
+          dragState = {
+            active: true,
+            pointerId: e.pointerId,
+            startY: e.clientY,
+            accumulatedSteps: 0
+          };
+          try { scoreCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+        } else {
+          dragState.active = false;
         }
         refreshScore();
       });
+
+      scoreCanvas.addEventListener('pointermove', e => {
+        if (!dragState.active || e.pointerId !== dragState.pointerId) return;
+        const deltaY = dragState.startY - e.clientY; // positive = dragged up
+        const steps = Math.trunc(deltaY / 14);
+        if (steps !== dragState.accumulatedSteps) {
+          const diff = steps - dragState.accumulatedSteps;
+          dragState.accumulatedSteps = steps;
+          shiftSelectedNotePitch(diff);
+        }
+      });
+
+      const endScoreDrag = e => {
+        if (dragState.active && e.pointerId === dragState.pointerId) {
+          dragState.active = false;
+          try { scoreCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+      };
+      scoreCanvas.addEventListener('pointerup', endScoreDrag);
+      scoreCanvas.addEventListener('pointercancel', endScoreDrag);
 
       document.getElementById('editOctUpBtn').addEventListener('click', () => shiftSelectedNotePitch(12));
       document.getElementById('editSemiUpBtn').addEventListener('click', () => shiftSelectedNotePitch(1));
