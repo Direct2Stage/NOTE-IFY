@@ -244,7 +244,7 @@
 
     .start-choices-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
       text-align: left;
     }
@@ -353,6 +353,7 @@
       border-radius: 14px;
       padding: 14px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      min-width: 0;
     }
 
     .panel-title {
@@ -404,11 +405,31 @@
       font-weight: 600;
     }
 
-    /* 3-Instrument Live Cards */
+    /* Live Mini-Staves Section (Play on Keys) */
+    .live-section-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .live-selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
     .live-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
+      width: 100%;
     }
 
     .inst-card {
@@ -419,6 +440,8 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      min-width: 0;
+      overflow: hidden;
     }
 
     .inst-header {
@@ -426,6 +449,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
+      min-width: 0;
     }
 
     .inst-name {
@@ -440,6 +464,7 @@
       background: var(--bg-dark);
       padding: 8px 12px;
       border-radius: 8px;
+      min-width: 0;
     }
 
     .note-big {
@@ -456,13 +481,17 @@
       border-radius: 8px;
       padding: 4px;
       height: 126px;
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     canvas.mini-staff {
-      width: 100%;
+      width: 100% !important;
+      max-width: 100%;
       height: 118px;
       display: block;
     }
@@ -774,7 +803,7 @@
         grid-template-columns: 1fr;
       }
       .live-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr !important;
       }
     }
 
@@ -807,7 +836,7 @@
     <div class="brand" onclick="openStudioMode('start')" title="Back to Start Menu">
       <div class="brand-icon">🎺</div>
       <div>
-        <h1>NOTE-IFY STUDIO <span class="badge">v28.3</span></h1>
+        <h1>NOTE-IFY STUDIO <span class="badge">v28.5</span></h1>
         <small data-i18n="brandSubtitle">Piano (C) • Trumpet B♭ • E♭ Instrument — Offline & Live</small>
       </div>
     </div>
@@ -879,61 +908,81 @@
         </div>
       </div>
 
-      <!-- 3-Instrument Live Readout Cards (shown only in Play on Keys mode) -->
-      <section id="liveGridSection" class="live-grid">
-        <!-- Concert C Card -->
-        <div class="inst-card">
-          <div class="inst-header">
-            <span class="inst-name" data-i18n="staffPiano">🎹 Piano (C)</span>
-            <span class="badge" data-i18n="concertPitch">Concert Pitch</span>
-          </div>
-          <div class="note-readout">
-            <span class="note-big" id="liveNoteC">—</span>
-            <span class="status-text" id="liveHz">0 Hz</span>
-          </div>
-          <div class="mini-staff-wrap">
-            <canvas id="liveCanvasC" class="mini-staff"></canvas>
+      <!-- 3-Instrument Live Readout Cards with Individual Visibility Selector (Play on Keys mode) -->
+      <section id="liveGridSection" class="live-section-wrap">
+        <div class="live-selector-bar">
+          <span style="font-size:0.84rem;font-weight:700;color:var(--text-main);" data-i18n="liveCardsBarTitle">🎼 Live Mini-Staves (Choose which to show):</span>
+          <div class="staff-visibility-group">
+            <label>
+              <input type="checkbox" id="showLiveCChk" checked />
+              <span data-i18n="chkPianoLabel">Piano (C)</span>
+            </label>
+            <label>
+              <input type="checkbox" id="showLiveBbChk" checked />
+              <span data-i18n="chkBbLabel">Trumpet (B♭)</span>
+            </label>
+            <label>
+              <input type="checkbox" id="showLiveEbChk" checked />
+              <span data-i18n="chkEbLabel">E♭</span>
+            </label>
           </div>
         </div>
 
-        <!-- B-flat Trumpet Card -->
-        <div class="inst-card bb">
-          <div class="inst-header">
-            <span class="inst-name" data-i18n="staffBb">🎺 Trumpet (B♭)</span>
-            <span class="badge" style="color:var(--accent-amber);border-color:rgba(245,158,11,0.4)">+2 st (M2)</span>
+        <div class="live-grid" id="liveCardsGrid">
+          <!-- Concert C Card -->
+          <div class="inst-card" id="liveCardC">
+            <div class="inst-header">
+              <span class="inst-name" data-i18n="staffPiano">🎹 Piano (C)</span>
+              <span class="badge" data-i18n="concertPitch">Concert Pitch</span>
+            </div>
+            <div class="note-readout">
+              <span class="note-big" id="liveNoteC">—</span>
+              <span class="status-text" id="liveHz">0 Hz</span>
+            </div>
+            <div class="mini-staff-wrap">
+              <canvas id="liveCanvasC" class="mini-staff"></canvas>
+            </div>
           </div>
-          <div class="note-readout">
-            <span class="note-big" id="liveNoteBb">—</span>
-            <div class="valves-row" style="padding:3px 8px;">
-              <span data-i18n="valvesLabel">Valves:</span>
-              <div class="valve-circles">
-                <span class="valve" id="v1">1</span>
-                <span class="valve" id="v2">2</span>
-                <span class="valve" id="v3">3</span>
+
+          <!-- B-flat Trumpet Card -->
+          <div class="inst-card bb" id="liveCardBb">
+            <div class="inst-header">
+              <span class="inst-name" data-i18n="staffBb">🎺 Trumpet (B♭)</span>
+              <span class="badge" style="color:var(--accent-amber);border-color:rgba(245,158,11,0.4)">+2 st (M2)</span>
+            </div>
+            <div class="note-readout">
+              <span class="note-big" id="liveNoteBb">—</span>
+              <div class="valves-row" style="padding:3px 8px;">
+                <span data-i18n="valvesLabel">Valves:</span>
+                <div class="valve-circles">
+                  <span class="valve" id="v1">1</span>
+                  <span class="valve" id="v2">2</span>
+                  <span class="valve" id="v3">3</span>
+                </div>
+                <strong id="valveText" style="color:var(--accent-amber);min-width:44px;text-align:right;" data-i18n="valveOpen">Open (0)</strong>
               </div>
-              <strong id="valveText" style="color:var(--accent-amber);min-width:44px;text-align:right;" data-i18n="valveOpen">Open (0)</strong>
+            </div>
+            <div class="mini-staff-wrap">
+              <canvas id="liveCanvasBb" class="mini-staff"></canvas>
             </div>
           </div>
-          <div class="mini-staff-wrap">
-            <canvas id="liveCanvasBb" class="mini-staff"></canvas>
-          </div>
-        </div>
 
-        <!-- E-flat Instrument Card -->
-        <div class="inst-card eb">
-          <div class="inst-header">
-            <div>
-              <span class="inst-name" data-i18n="staffEb">🎷 E♭ Instrument</span>
-              <div class="status-text" style="font-size:0.72rem;" data-i18n="ebSubLabel">Alto Sax / Bari Sax / E♭ Clarinet</div>
+          <!-- E-flat Instrument Card -->
+          <div class="inst-card eb" id="liveCardEb">
+            <div class="inst-header">
+              <div>
+                <span class="inst-name" data-i18n="staffEb">🎷 E♭ Instrument</span>
+                <div class="status-text" style="font-size:0.72rem;" data-i18n="ebSubLabel">Alto Sax / Bari Sax / E♭ Clarinet</div>
+              </div>
+              <button id="esOctaveCardBtn" class="btn-active" style="padding:4px 8px;font-size:0.74rem;" data-i18n="esOctaveOn">-8va ON</button>
             </div>
-            <button id="esOctaveCardBtn" class="btn-active" style="padding:4px 8px;font-size:0.74rem;" data-i18n="esOctaveOn">-8va ON</button>
-          </div>
-          <div class="note-readout">
-            <span class="note-big" id="liveNoteEb">—</span>
-            <span class="status-text" id="esShiftLabel" data-i18n="esShiftOn">-3 st (-8va)</span>
-          </div>
-          <div class="mini-staff-wrap">
-            <canvas id="liveCanvasEb" class="mini-staff"></canvas>
+            <div class="note-readout">
+              <span class="note-big" id="liveNoteEb">—</span>
+              <span class="status-text" id="esShiftLabel" data-i18n="esShiftOn">-3 st (-8va)</span>
+            </div>
+            <div class="mini-staff-wrap">
+              <canvas id="liveCanvasEb" class="mini-staff"></canvas>
+            </div>
           </div>
         </div>
       </section>
@@ -1197,7 +1246,7 @@
 
         <!-- Click-to-Edit Interactive Note Toolbar -->
         <div class="score-editor-bar">
-          <span class="editor-status" id="selectedNoteInfo" data-i18n="editorHint">✏️ Tap any note in the score to edit pitch or duration</span>
+          <span class="editor-status" id="selectedNoteInfo" data-i18n="editorHint">✏️ Tap any note in the score to edit pitch or duration (or drag up/down)</span>
           <div class="editor-btns">
             <button type="button" id="editOctUpBtn" disabled title="Octave Up (Shift+Up)">+8va</button>
             <button type="button" id="editSemiUpBtn" disabled title="Semitone Up (Arrow Up)">▲ +1</button>
@@ -1233,16 +1282,17 @@
       </div>
 
       <div class="release-box">
-        <h4 data-i18n="v283Title">Version 28.3 — Last updated: December 4, 2026 at 10:57</h4>
+        <h4 data-i18n="v285Title">Version 28.5 — Last updated: December 4, 2026 at 11:21</h4>
         <ul>
+          <li data-i18n-html="v285Item1"><strong>Fixed Desktop Grid Overflow on Live Mini-Staves:</strong> Toggling mini-stave cards off and back on now keeps all cards strictly within the screen width on desktop by preserving responsive 100% canvas scaling and recalculating newly shown cards immediately.</li>
+          <li data-i18n-html="v284Item1"><strong>Selectable Top Live Mini-Staves (Play on Keys):</strong> Choose individually which of the 3 live mini-stave cards (<strong>Piano C</strong>, <strong>Trumpet B♭</strong>, <strong>E♭ Instrument</strong>) are shown above the keyboard, with automatic width resizing.</li>
           <li data-i18n-html="v283Item1"><strong>Mobile Touch Note Editing &amp; Cleaner Sing/Upload Views:</strong> Enlarged touch hitboxes with instant pointer response and vertical swipe-to-transpose on mobile screens, and hid the 3 top mini-staves during <strong>Sing / Play Live</strong> and <strong>Upload Audio</strong>.</li>
-          <li data-i18n-html="v282Item1"><strong>Selectable Staves &amp; Filtered Export (MIDI + A4 PDF):</strong> Choose individually which staves are visible (<strong>Piano C</strong>, <strong>Trumpet B♭</strong>, <strong>E♭ Instrument</strong>). Only the visible staves are exported to your multi-track <code>.mid</code> file and A4 PDF sheet music.</li>
-          <li data-i18n-html="v280Item1"><strong>Click-to-Edit Score Editor:</strong> Click or tap any note or rest on the staff to change pitch (<code>±1</code> semitone or <code>±8va</code>), adjust note length (<code>±1/2</code> beat), toggle rest, or add/delete notes.</li>
         </ul>
 
         <details class="prev-releases">
-          <summary data-i18n="prevReleasesSummary">View previous releases (v26.0 – v28.1)</summary>
+          <summary data-i18n="prevReleasesSummary">View previous releases (v26.0 – v28.2)</summary>
           <ul style="margin-top:6px;">
+            <li><strong>v28.2:</strong> Selectable score staves with filtered multi-track MIDI &amp; A4 PDF export.</li>
             <li><strong>v28.1:</strong> Added transposed key signatures at the start of every staff row, eighth-note beam grouping per beat, and tie arcs across barlines.</li>
             <li><strong>v28.0:</strong> Upgraded live microphone and audio file analysis to the YIN fundamental frequency algorithm with selectable vocal/instrument range filters.</li>
             <li><strong>v27.1:</strong> Added Chromatic &amp; Major/Minor Scale Auto-Tune Lock and Pitch Stability hysteresis slider for live microphone &amp; uploaded audio.</li>
@@ -1296,6 +1346,7 @@
         tabSing: '🎤 Sing / Live',
         tabUpload: '📁 Upload Audio',
         tabKeys: '🎹 Play on Keys',
+        liveCardsBarTitle: '🎼 Live Mini-Staves (Choose which to show):',
         staffPiano: '🎹 Piano (C)',
         concertPitch: 'Concert Pitch',
         staffBb: '🎺 Trumpet (B♭)',
@@ -1397,11 +1448,11 @@
         contactLabel: 'Contact:',
         voluntaryNote: 'Voluntarily made to make things easier',
         notSatisfied: 'Not satisfied? Try',
-        v283Title: 'Version 28.3 — Last updated: December 4, 2026 at 10:57',
+        v285Title: 'Version 28.5 — Last updated: December 4, 2026 at 11:21',
+        v285Item1: '<strong>Fixed Desktop Grid Overflow on Live Mini-Staves:</strong> Toggling mini-stave cards off and back on now keeps all cards strictly within the screen width on desktop by preserving responsive 100% canvas scaling and recalculating newly shown cards immediately.',
+        v284Item1: '<strong>Selectable Top Live Mini-Staves (Play on Keys):</strong> Choose individually which of the 3 live mini-stave cards (<strong>Piano C</strong>, <strong>Trumpet B♭</strong>, <strong>E♭ Instrument</strong>) are shown above the keyboard, with automatic width resizing.',
         v283Item1: '<strong>Mobile Touch Note Editing &amp; Cleaner Sing/Upload Views:</strong> Enlarged touch hitboxes with instant pointer response and vertical swipe-to-transpose on mobile screens, and hid the 3 top mini-staves during <strong>Sing / Play Live</strong> and <strong>Upload Audio</strong>.',
-        v282Item1: '<strong>Selectable Staves &amp; Filtered Export (MIDI + A4 PDF):</strong> Choose individually which staves are visible (<strong>Piano C</strong>, <strong>Trumpet B♭</strong>, <strong>E♭ Instrument</strong>). Only the visible staves are exported to your multi-track <code>.mid</code> file and A4 PDF sheet music.',
-        v280Item1: '<strong>Click-to-Edit Score Editor:</strong> Click or tap any note or rest on the staff to change pitch (<code>±1</code> semitone or <code>±8va</code>), adjust note length (<code>±1/2</code> beat), toggle rest, or add/delete notes.',
-        prevReleasesSummary: 'View previous releases (v26.0 – v28.1)',
+        prevReleasesSummary: 'View previous releases (v26.0 – v28.2)',
         modalTitle: '📲 NOTE-IFY STUDIO as an App',
         modalIntro: 'Use the studio full-screen and 100% offline on your phone or tablet:',
         modalIos: '<strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share icon</strong> at the bottom (square with arrow pointing up) and choose <strong>Add to Home Screen</strong>.',
@@ -1430,6 +1481,7 @@
         tabSing: '🎤 Inzingen / Live',
         tabUpload: '📁 Audio Uploaden',
         tabKeys: '🎹 Op Toetsen Spelen',
+        liveCardsBarTitle: '🎼 Live Notenbalken (Kies welke je wilt zien):',
         staffPiano: '🎹 Piano (C)',
         concertPitch: 'Klinkend (C)',
         staffBb: '🎺 Trompet (B♭)',
@@ -1531,11 +1583,11 @@
         contactLabel: 'Contact:',
         voluntaryNote: 'Vrijwillig gemaakt om het makkelijker te maken',
         notSatisfied: 'Niet tevreden? Probeer',
-        v283Title: 'Versie 28.3 — Laatst bijgewerkt: 4 december 2026 om 10:57',
+        v285Title: 'Versie 28.5 — Laatst bijgewerkt: 4 december 2026 om 11:21',
+        v285Item1: '<strong>Desktop-breedte bij live-notenbalken opgelost:</strong> Als je bovenin een notenbalk weghaalt en weer terugzet, schalen alle kaartjes nu netjes terug binnen het scherm doordat de canvas-breedte altijd responsief op 100% blijft.',
+        v284Item1: '<strong>Kiesbare kleine live-notenbalken bovenaan (Play on Keys):</strong> Vink per partij aan welke van de 3 live-notenbalken (<strong>Piano C</strong>, <strong>Trompet B♭</strong>, <strong>Es-Instrument E♭</strong>) bovenaan getoond worden, met automatische breedte-aanpassing.',
         v283Item1: '<strong>Noten aanpassen op telefoon &amp; overzichtelijker Inzingen/Uploaden:</strong> Grotere tikzones met directe touch-respons en verticaal slepen om noten op mobiel te verplaatsen, en de 3 kleine notenbalken bovenaan weggehaald bij <strong>Inzingen / Live</strong> en <strong>Audio Uploaden</strong>.',
-        v282Item1: '<strong>Kiesbare Notenbalken &amp; Gefilterde Export (MIDI + A4 PDF):</strong> Vink per partij aan welke notenbalk zichtbaar is (<strong>Piano C</strong>, <strong>Trompet B♭</strong>, <strong>Es-Instrument E♭</strong>). Alleen de aangevinkte balken worden geëxporteerd naar het multi-track <code>.mid</code>-bestand en de A4 PDF.',
-        v280Item1: '<strong>Bladmuziek-Editor (Tik &amp; Bewerk):</strong> Tik op een noot of rust in de partituur om de toonhoogte (<code>±1</code> halve toon of <code>±8va</code> octaaf) en nootduur (<code>±1/2</code> tel) te wijzigen, om te zetten naar een rust, te verwijderen of noten toe te voegen.',
-        prevReleasesSummary: 'Bekijk eerdere versies (v26.0 – v28.1)',
+        prevReleasesSummary: 'Bekijk eerdere versies (v26.0 – v28.2)',
         modalTitle: '📲 NOTE-IFY STUDIO als App',
         modalIntro: 'Gebruik de studio schermvullend en 100% offline op je telefoon of tablet:',
         modalIos: '<strong>iPhone / iPad (Safari):</strong> Tik onderaan op het <strong>Deel-icoon</strong> (vierkantje met pijl omhoog) en kies <strong>Zet op beginscherm</strong>.',
@@ -1564,6 +1616,7 @@
         tabSing: '🎤 Chanter / En direct',
         tabUpload: '📁 Importer Audio',
         tabKeys: '🎹 Jouer au Clavier',
+        liveCardsBarTitle: '🎼 Mini-portées en direct (Choisir les parties affichées) :',
         staffPiano: '🎹 Piano (Ut)',
         concertPitch: 'Son réel (Ut)',
         staffBb: '🎺 Trompette Si♭ (B♭)',
@@ -1665,11 +1718,11 @@
         contactLabel: 'Contact :',
         voluntaryNote: 'Créé bénévolement pour simplifier les choses',
         notSatisfied: 'Pas satisfait ? Essayez',
-        v283Title: 'Version 28.3 — Dernière mise à jour : 4 décembre 2026 à 10:57',
+        v285Title: 'Version 28.5 — Dernière mise à jour : 4 décembre 2026 à 11:21',
+        v285Item1: '<strong>Correction du débordement sur ordinateur :</strong> Masquer puis réafficher les mini-portées supérieures conserve désormais une mise à l’échelle fluide à 100 % dans la largeur de l’écran.',
+        v284Item1: '<strong>Mini-portées supérieures sélectionnables (Jouer au Clavier) :</strong> Choisissez individuellement quelles mini-portées en direct (<strong>Piano Ut</strong>, <strong>Trompette B♭</strong>, <strong>Instrument Mi♭</strong>) sont affichées au-dessus du clavier, avec redimensionnement automatique.',
         v283Item1: '<strong>Édition tactile améliorée sur mobile &amp; vue épurée :</strong> Zones tactiles agrandies avec réponse immédiate et glissement vertical sur mobile, et masquage des 3 mini-portées dans les modes <strong>Chanter / En direct</strong> et <strong>Importer Audio</strong>.',
-        v282Item1: '<strong>Portées Sélectionnables &amp; Export Filtré (MIDI + PDF A4) :</strong> Choisissez individuellement les portées visibles (<strong>Piano Ut</strong>, <strong>Trompette B♭</strong>, <strong>Instrument Mi♭</strong>). Seules les portées visibles sont exportées vers votre fichier <code>.mid</code> multipiste et votre PDF A4.',
-        v280Item1: '<strong>Éditeur de Partition Interactif :</strong> Cliquez ou touchez n’importe quelle note ou silence pour modifier sa hauteur (<code>±1</code> demi-ton ou <code>±8va</code>), sa durée (<code>±1/2</code> temps), basculer en silence ou ajouter/supprimer des notes.',
-        prevReleasesSummary: 'Voir les versions précédentes (v26.0 – v28.1)',
+        prevReleasesSummary: 'Voir les versions précédentes (v26.0 – v28.2)',
         modalTitle: '📲 NOTE-IFY STUDIO en tant qu’App',
         modalIntro: 'Utilisez le studio en plein écran et 100 % hors ligne sur votre téléphone ou tablette :',
         modalIos: '<strong>iPhone / iPad (Safari) :</strong> Appuyez sur l’<strong>icône Partager</strong> en bas (carré avec flèche vers le haut) et choisissez <strong>Sur l’écran d’accueil</strong>.',
@@ -1698,6 +1751,7 @@
         tabSing: '🎤 Cantar / En vivo',
         tabUpload: '📁 Subir Audio',
         tabKeys: '🎹 Tocar en Teclado',
+        liveCardsBarTitle: '🎼 Mini-pentagramas en vivo (Elige cuáles mostrar):',
         staffPiano: '🎹 Piano (Do)',
         concertPitch: 'Tono de concierto',
         staffBb: '🎺 Trompeta Si♭ (B♭)',
@@ -1799,11 +1853,11 @@
         contactLabel: 'Contacto:',
         voluntaryNote: 'Hecho voluntariamente para simplificar las cosas',
         notSatisfied: '¿No estás satisfecho? Prueba',
-        v283Title: 'Versión 28.3 — Última actualización: 4 de diciembre de 2026 a las 10:57',
+        v285Title: 'Versión 28.5 — Última actualización: 4 de diciembre de 2026 a las 11:21',
+        v285Item1: '<strong>Corregido el desbordamiento en escritorio:</strong> Al ocultar y volver a activar los mini-pentagramas superiores, las tarjetas mantienen un escalado fluido al 100 % dentro del ancho de la pantalla.',
+        v284Item1: '<strong>Mini-pentagramas superiores seleccionables (Tocar en el Teclado):</strong> Elige individualmente cuáles de las 3 tarjetas superiores (<strong>Piano Do</strong>, <strong>Trompeta B♭</strong>, <strong>Instrumento Mi♭</strong>) se muestran sobre el teclado, con ajuste automático de ancho.',
         v283Item1: '<strong>Edición táctil en móviles y vista más limpia:</strong> Áreas táctiles ampliadas con respuesta inmediata y deslizamiento vertical en pantalla, y ocultación de los 3 pentagramas superiores en <strong>Cantar / En vivo</strong> y <strong>Subir Audio</strong>.',
-        v282Item1: '<strong>Pentagramas Seleccionables y Exportación Filtrada (MIDI + PDF A4):</strong> Elige individualmente qué pentagramas son visibles (<strong>Piano Do</strong>, <strong>Trompeta B♭</strong>, <strong>Instrumento Mi♭</strong>). Solo los pentagramas visibles se exportan a tu archivo <code>.mid</code> multipista y al PDF A4.',
-        v280Item1: '<strong>Editor Interactivo de Partitura:</strong> Haz clic o toca cualquier nota o silencio para cambiar su altura (<code>±1</code> semitono o <code>±8va</code>), su duración (<code>±1/2</code> tiempo), alternar silencio o añadir/eliminar notas.',
-        prevReleasesSummary: 'Ver versiones anteriores (v26.0 – v28.1)',
+        prevReleasesSummary: 'Ver versiones anteriores (v26.0 – v28.2)',
         modalTitle: '📲 NOTE-IFY STUDIO como App',
         modalIntro: 'Usa el estudio a pantalla completa y 100% sin conexión en tu teléfono o tableta:',
         modalIos: '<strong>iPhone / iPad (Safari):</strong> Toca el <strong>icono Compartir</strong> abajo (cuadrado con flecha hacia arriba) y elige <strong>Añadir a pantalla de inicio</strong>.',
@@ -1832,6 +1886,7 @@
         tabSing: '🎤 Live Singen / Spielen',
         tabUpload: '📁 Audio Hochladen',
         tabKeys: '🎹 Auf Tastatur Spielen',
+        liveCardsBarTitle: '🎼 Live-Notensysteme (Wähle aus, welche angezeigt werden):',
         staffPiano: '🎹 Klavier (C)',
         concertPitch: 'Klingend (C)',
         staffBb: '🎺 B-Trompete (B♭)',
@@ -1933,11 +1988,11 @@
         contactLabel: 'Kontakt:',
         voluntaryNote: 'Ehrenamtlich erstellt, um Dinge zu vereinfachen',
         notSatisfied: 'Nicht zufrieden? Probiere',
-        v283Title: 'Version 28.3 — Zuletzt aktualisiert: 4. Dezember 2026 um 10:57',
+        v285Title: 'Version 28.5 — Zuletzt aktualisiert: 4. Dezember 2026 um 11:21',
+        v285Item1: '<strong>Desktop-Überlauf bei Live-Notensystemen behoben:</strong> Beim Aus- und Wiedereinblenden der oberen Mini-Notensysteme bleiben alle Karten dank responsiver 100-%-Skalierung stets innerhalb der Bildschirmbreite.',
+        v284Item1: '<strong>Wählbare obere Live-Notensysteme (Auf Tastatur Spielen):</strong> Wähle einzeln aus, welche der 3 Live-Notensysteme (<strong>Klavier C</strong>, <strong>Trompete B♭</strong>, <strong>Es-Instrument E♭</strong>) über der Tastatur angezeigt werden, inklusive automatischer Breitenanpassung.',
         v283Item1: '<strong>Touch-Notenbearbeitung auf dem Handy &amp; aufgeräumte Ansicht:</strong> Vergrößerte Tippflächen mit direkter Reaktion und vertikalem Wischen zum Transponieren sowie Ausblenden der 3 kleinen oberen Notensysteme bei <strong>Live Singen</strong> und <strong>Audio Hochladen</strong>.',
-        v282Item1: '<strong>Wählbare Notensysteme &amp; Gefilterter Export (MIDI + A4 PDF):</strong> Wähle einzeln aus, welche Systeme sichtbar sind (<strong>Klavier C</strong>, <strong>Trompete B♭</strong>, <strong>Es-Instrument E♭</strong>). Nur die sichtbaren Systeme werden in die Mehrspur-<code>.mid</code>-Datei und das A4-PDF exportiert.',
-        v280Item1: '<strong>Klick-Noteneditor in der Partitur:</strong> Klicke oder tippe auf eine beliebige Note oder Pause, um Tonhöhe (<code>±1</code> Halbton oder <code>±8va</code>) und Notendauer (<code>±1/2</code> Schlag) zu ändern, in eine Pause umzuwandeln oder Noten hinzuzufügen/zu löschen.',
-        prevReleasesSummary: 'Frühere Versionen anzeigen (v26.0 – v28.1)',
+        prevReleasesSummary: 'Frühere Versionen anzeigen (v26.0 – v28.2)',
         modalTitle: '📲 NOTE-IFY STUDIO als App',
         modalIntro: 'Nutze das Studio im Vollbildmodus und 100 % offline auf deinem Smartphone oder Tablet:',
         modalIos: '<strong>iPhone / iPad (Safari):</strong> Tippe unten auf das <strong>Teilen-Symbol</strong> (Quadrat mit Pfeil nach oben) und wähle <strong>Zum Home-Bildschirm</strong>.',
@@ -2186,6 +2241,9 @@
       useFlats: false,
       keyRange: window.innerWidth < 700 ? 'low' : 'all',
       esOctaveLower: true,
+      showLiveC: true,
+      showLiveBb: true,
+      showLiveEb: true,
       showCStaff: true,
       showBbStaff: true,
       showEbStaff: true,
@@ -2246,6 +2304,35 @@
       if (valveOpt) valveOpt.classList.toggle('hidden', !state.showBbStaff);
     }
 
+    function applyLiveCardsVisibility() {
+      const cardC = document.getElementById('liveCardC');
+      const cardBb = document.getElementById('liveCardBb');
+      const cardEb = document.getElementById('liveCardEb');
+      const grid = document.getElementById('liveCardsGrid');
+      if (!cardC || !cardBb || !cardEb || !grid) return;
+
+      cardC.classList.toggle('hidden', !state.showLiveC);
+      cardBb.classList.toggle('hidden', !state.showLiveBb);
+      cardEb.classList.toggle('hidden', !state.showLiveEb);
+
+      const visibleCount = (state.showLiveC ? 1 : 0) + (state.showLiveBb ? 1 : 0) + (state.showLiveEb ? 1 : 0);
+      grid.style.gridTemplateColumns = `repeat(${Math.max(1, visibleCount)}, minmax(0, 1fr))`;
+
+      if (state.currentMode === 'keys') {
+        requestAnimationFrame(() => updateLiveCards(state.activeMidi));
+      }
+    }
+
+    function handleLiveCardToggle(liveKey, checkboxEl) {
+      state[liveKey] = checkboxEl.checked;
+      if (!state.showLiveC && !state.showLiveBb && !state.showLiveEb) {
+        state[liveKey] = true;
+        checkboxEl.checked = true;
+        return;
+      }
+      applyLiveCardsVisibility();
+    }
+
     window.openStudioMode = function(mode) {
       stopAllNotes();
       stopMetronome();
@@ -2265,10 +2352,9 @@
       startScreen.classList.add('hidden');
       workspace.classList.remove('hidden');
 
-      // Hide the 3 small live staves in Sing and Upload Audio modes; show only in Play on Keys mode
       const liveGridSection = document.getElementById('liveGridSection');
       if (liveGridSection) {
-        liveGridSection.classList.toggle('hidden', mode === 'sing' || mode === 'upload');
+        liveGridSection.classList.toggle('hidden', mode !== 'keys');
       }
 
       document.getElementById('panelSing').classList.toggle('hidden', mode !== 'sing');
@@ -2281,7 +2367,7 @@
 
       requestAnimationFrame(() => {
         if (mode === 'keys') {
-          updateLiveCards(state.activeMidi);
+          applyLiveCardsVisibility();
         }
         refreshScore();
       });
@@ -2614,11 +2700,11 @@
     /* ==========================================================================
        4. ENGRAVED MUSIC NOTATION: TREBLE CLEF, KEY SIGNATURES, BEAMS & TIES
     ========================================================================== */
-    function setupHiDPICanvas(canvas, cssW, cssH) {
+    function setupHiDPICanvas(canvas, cssW, cssH, responsiveWidth = false) {
       const dpr = window.devicePixelRatio || 1;
       canvas.width = Math.round(cssW * dpr);
       canvas.height = Math.round(cssH * dpr);
-      canvas.style.width = cssW + 'px';
+      canvas.style.width = responsiveWidth ? '100%' : (cssW + 'px');
       canvas.style.height = cssH + 'px';
       const ctx = canvas.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2889,11 +2975,12 @@
     function renderSingleLiveStaff(canvasId, midi, shift = 0) {
       const canvas = document.getElementById(canvasId);
       if (!canvas || !canvas.parentElement) return;
-      const rect = canvas.parentElement.getBoundingClientRect();
+      const wrap = canvas.parentElement;
+      const rect = wrap.getBoundingClientRect();
       if (rect.width <= 0) return;
-      const w = Math.max(220, Math.floor(rect.width - 8));
+      const w = Math.max(180, Math.floor(rect.width - 8));
       const h = 118;
-      const ctx = setupHiDPICanvas(canvas, w, h);
+      const ctx = setupHiDPICanvas(canvas, w, h, true);
 
       ctx.clearRect(0, 0, w, h);
       const lineSpacing = 9;
@@ -2914,7 +3001,7 @@
     }
 
     function updateLiveCards(concertMidi) {
-      if (state.currentMode === 'sing' || state.currentMode === 'upload') return;
+      if (state.currentMode !== 'keys') return;
       const ebShift = state.esOctaveLower ? -3 : 9;
       if (concertMidi === null || concertMidi === undefined) {
         document.getElementById('liveNoteC').textContent = '—';
@@ -2923,9 +3010,9 @@
         document.getElementById('liveHz').textContent = '0 Hz';
         document.getElementById('valveText').textContent = t('valveOpen');
         ['v1', 'v2', 'v3'].forEach(id => document.getElementById(id).classList.remove('pressed'));
-        renderSingleLiveStaff('liveCanvasC', null, 0);
-        renderSingleLiveStaff('liveCanvasBb', null, 2);
-        renderSingleLiveStaff('liveCanvasEb', null, ebShift);
+        if (state.showLiveC) renderSingleLiveStaff('liveCanvasC', null, 0);
+        if (state.showLiveBb) renderSingleLiveStaff('liveCanvasBb', null, 2);
+        if (state.showLiveEb) renderSingleLiveStaff('liveCanvasEb', null, ebShift);
         return;
       }
 
@@ -2947,9 +3034,9 @@
       document.getElementById('v2').classList.toggle('pressed', valveStr.includes('2'));
       document.getElementById('v3').classList.toggle('pressed', valveStr.includes('3'));
 
-      renderSingleLiveStaff('liveCanvasC', concertMidi, 0);
-      renderSingleLiveStaff('liveCanvasBb', bbMidi, 2);
-      renderSingleLiveStaff('liveCanvasEb', ebMidi, ebShift);
+      if (state.showLiveC) renderSingleLiveStaff('liveCanvasC', concertMidi, 0);
+      if (state.showLiveBb) renderSingleLiveStaff('liveCanvasBb', bbMidi, 2);
+      if (state.showLiveEb) renderSingleLiveStaff('liveCanvasEb', ebMidi, ebShift);
     }
 
     /* ==========================================================================
@@ -3031,7 +3118,7 @@
       const topMargin = 34;
       const totalHeight = Math.max(150, topMargin + totalRows * rowHeight + 16);
 
-      const ctx = setupHiDPICanvas(targetCanvas, parentW, totalHeight);
+      const ctx = setupHiDPICanvas(targetCanvas, parentW, totalHeight, false);
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, parentW, totalHeight);
 
@@ -3208,7 +3295,6 @@
       const x = (clientX - rect.left) * (cssW / rect.width);
       const y = (clientY - rect.top) * (cssH / rect.height);
 
-      // 1. Direct bounding-box check (pick closest center if overlapping)
       let bestIdx = -1;
       let bestDist = Infinity;
       for (const box of scoreHitboxes) {
@@ -3222,7 +3308,6 @@
       }
       if (bestIdx !== -1) return bestIdx;
 
-      // 2. Generous touch fallback: find nearest note within 44px radius
       for (const box of scoreHitboxes) {
         const dist = Math.hypot(x - box.centerX, y - box.centerY);
         if (dist <= 44 && dist < bestDist) {
@@ -4063,7 +4148,7 @@
         `BT /F1 16 Tf ${margin} ${pageH - 48} Td (${headerTitle}) Tj ET\n` +
         `BT /F1 9 Tf ${margin} ${pageH - 64} Td (${metaLine}) Tj ET\n` +
         `q ${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${margin} ${drawY.toFixed(2)} cm /Im1 Do Q\n` +
-        `BT /F1 8 Tf ${margin} 24 Td (NOTE-IFY STUDIO v28.3 | direct2stage@gmail.com) Tj ET\n`;
+        `BT /F1 8 Tf ${margin} 24 Td (NOTE-IFY STUDIO v28.5 | direct2stage@gmail.com) Tj ET\n`;
 
       offsets.push(offset);
       pushStr(`6 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
@@ -4155,6 +4240,11 @@
       renderKeyboard();
       loadDemoMelody();
       setLanguage(savedLang);
+
+      // Individual Live Mini-Staves Toggles (Play on Keys)
+      document.getElementById('showLiveCChk').addEventListener('change', e => handleLiveCardToggle('showLiveC', e.target));
+      document.getElementById('showLiveBbChk').addEventListener('change', e => handleLiveCardToggle('showLiveBb', e.target));
+      document.getElementById('showLiveEbChk').addEventListener('change', e => handleLiveCardToggle('showLiveEb', e.target));
 
       document.querySelectorAll('.source-inst-sync').forEach(sel => {
         sel.addEventListener('change', e => {
@@ -4282,7 +4372,7 @@
         refreshScore();
       });
 
-      // Individual Staff Visibility Toggles
+      // Individual Score Staff Visibility Toggles
       document.getElementById('showCStaffChk').addEventListener('change', e => handleStaffToggle('showCStaff', e.target));
       document.getElementById('showBbStaffChk').addEventListener('change', e => handleStaffToggle('showBbStaff', e.target));
       document.getElementById('showEbStaffChk').addEventListener('change', e => handleStaffToggle('showEbStaff', e.target));
@@ -4321,7 +4411,7 @@
 
       scoreCanvas.addEventListener('pointermove', e => {
         if (!dragState.active || e.pointerId !== dragState.pointerId) return;
-        const deltaY = dragState.startY - e.clientY; // positive = dragged up
+        const deltaY = dragState.startY - e.clientY;
         const steps = Math.trunc(deltaY / 14);
         if (steps !== dragState.accumulatedSteps) {
           const diff = steps - dragState.accumulatedSteps;
