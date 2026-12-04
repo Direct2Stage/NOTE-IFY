@@ -417,6 +417,23 @@
       cursor: pointer;
     }
 
+    /* Auto-Tune / Pitch Correction Box */
+    .autotune-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .autotune-box .control-group {
+      background: var(--bg);
+    }
+
     /* Beat indicator */
     .beat-dots {
       display: flex;
@@ -713,7 +730,7 @@
           <div>
             <div class="choice-icon">🎤</div>
             <h3 data-i18n="choiceSingTitle">Sing / Play Live</h3>
-            <p data-i18n="choiceSingDesc">Sing your melody or play live on your real trumpet or saxophone to the metronome beat (including latency compensation).</p>
+            <p data-i18n="choiceSingDesc">Sing your melody or play live on your real trumpet or saxophone to the metronome beat (including Auto-Tune Scale Lock &amp; latency compensation).</p>
           </div>
           <div class="choice-cta btn-rose" data-i18n="choiceSingCta">Go to Sing / Play Live →</div>
         </div>
@@ -851,6 +868,28 @@
         </div>
 
         <div style="display:flex;flex-direction:column;gap:10px;">
+          <!-- AUTO-TUNE / SCALE LOCK CONTROLS -->
+          <div class="autotune-box">
+            <div class="control-group">
+              <label for="scaleLockSing" data-i18n="scaleLockLabel">🎯 Auto-Tune Scale Lock (Concert C):</label>
+              <select id="scaleLockSing" class="scale-lock-sync">
+                <option value="chromatic" selected data-i18n="scaleChromatic">Chromatic (All 12 notes)</option>
+                <option value="C_maj" data-i18n="scaleCmaj">C Major / A Minor (0 ♯/♭)</option>
+                <option value="G_maj" data-i18n="scaleGmaj">G Major / E Minor (1 ♯)</option>
+                <option value="D_maj" data-i18n="scaleDmaj">D Major / B Minor (2 ♯)</option>
+                <option value="A_maj" data-i18n="scaleAmaj">A Major / F♯ Minor (3 ♯)</option>
+                <option value="F_maj" data-i18n="scaleFmaj">F Major / D Minor (1 ♭)</option>
+                <option value="Bb_maj" data-i18n="scaleBbmaj">B♭ Major / G Minor (2 ♭)</option>
+                <option value="Eb_maj" data-i18n="scaleEbmaj">E♭ Major / C Minor (3 ♭)</option>
+                <option value="Ab_maj" data-i18n="scaleAbmaj">A♭ Major / F Minor (4 ♭)</option>
+              </select>
+            </div>
+            <div class="control-group" style="flex:1;min-width:210px;justify-content:space-between;">
+              <label for="stabilitySliderSing"><span data-i18n="stabilityLabel">Pitch Stability (Hysteresis):</span> <strong class="stability-val-display">70%</strong></label>
+              <input type="range" id="stabilitySliderSing" class="stability-slider-sync" min="50" max="90" step="5" value="70" style="width:110px;" />
+            </div>
+          </div>
+
           <div class="controls-row">
             <button id="micBtn" class="btn-rose" data-i18n="micStartBtn">● Start Recording (1-bar count-in)</button>
             <label style="font-size:0.82rem;display:flex;align-items:center;gap:5px;">
@@ -883,6 +922,28 @@
         </div>
 
         <div style="display:flex;flex-direction:column;gap:10px;">
+          <!-- AUTO-TUNE / SCALE LOCK CONTROLS -->
+          <div class="autotune-box">
+            <div class="control-group">
+              <label for="scaleLockUpload" data-i18n="scaleLockLabel">🎯 Auto-Tune Scale Lock (Concert C):</label>
+              <select id="scaleLockUpload" class="scale-lock-sync">
+                <option value="chromatic" selected data-i18n="scaleChromatic">Chromatic (All 12 notes)</option>
+                <option value="C_maj" data-i18n="scaleCmaj">C Major / A Minor (0 ♯/♭)</option>
+                <option value="G_maj" data-i18n="scaleGmaj">G Major / E Minor (1 ♯)</option>
+                <option value="D_maj" data-i18n="scaleDmaj">D Major / B Minor (2 ♯)</option>
+                <option value="A_maj" data-i18n="scaleAmaj">A Major / F♯ Minor (3 ♯)</option>
+                <option value="F_maj" data-i18n="scaleFmaj">F Major / D Minor (1 ♭)</option>
+                <option value="Bb_maj" data-i18n="scaleBbmaj">B♭ Major / G Minor (2 ♭)</option>
+                <option value="Eb_maj" data-i18n="scaleEbmaj">E♭ Major / C Minor (3 ♭)</option>
+                <option value="Ab_maj" data-i18n="scaleAbmaj">A♭ Major / F Minor (4 ♭)</option>
+              </select>
+            </div>
+            <div class="control-group" style="flex:1;min-width:210px;justify-content:space-between;">
+              <label for="stabilitySliderUpload"><span data-i18n="stabilityLabel">Pitch Stability (Hysteresis):</span> <strong class="stability-val-display">70%</strong></label>
+              <input type="range" id="stabilitySliderUpload" class="stability-slider-sync" min="50" max="90" step="5" value="70" style="width:110px;" />
+            </div>
+          </div>
+
           <input type="file" id="audioFileInput" accept="audio/*" />
           <div class="controls-row">
             <button id="analyzeFileBtn" class="btn-gold" data-i18n="analyzeBtn">✨ Transcribe File to Notes</button>
@@ -971,13 +1032,20 @@
         <span data-i18n="notSatisfied">Not satisfied? Try</span> <a href="https://www.songscription.ai/nl" target="_blank" rel="noopener">https://www.songscription.ai/nl</a>
       </div>
       <div class="changelog">
-        <strong class="version-title" data-i18n="v270Title">Version 27.0 — Last updated: December 3, 2026 at 17:06</strong>
+        <strong class="version-title" data-i18n="v271Title">Version 27.1 — Last updated: December 4, 2026 at 07:31</strong>
         <ul>
-          <li data-i18n-html="v270Item1"><strong>MIDI Export (Piano Treble Clef / C Only):</strong> Added one-click Standard MIDI File (<code>.mid</code>) export containing only the concert-pitch <strong>Piano (C)</strong> treble-clef melody track with tempo (BPM) and time signature metadata.</li>
+          <li data-i18n-html="v271Item1"><strong>Auto-Tune Scale Lock &amp; Pitch Stability:</strong> Added musical key locking (<em>Chromatic, C, G, D, A, F, B♭, E♭, A♭ Major / relative Minor</em>), adjustable hysteresis ("sticky" note threshold 50%–90%), and median pitch smoothing across sustained vocal/instrument notes so off-key attacks and vibrato snap cleanly to the intended note.</li>
         </ul>
 
         <details>
-          <summary data-i18n="prevReleasesSummary">View Previous Releases (v26.0 – v26.9)</summary>
+          <summary data-i18n="prevReleasesSummary">View Previous Releases (v26.0 – v27.0)</summary>
+
+          <div class="history-item">
+            <strong class="past-version">Version 27.0 — December 3, 2026 at 17:06</strong>
+            <ul>
+              <li><strong>MIDI Export (Piano Treble Clef / C Only):</strong> Added one-click Standard MIDI File (<code>.mid</code>) export containing only the concert-pitch <strong>Piano (C)</strong> treble-clef melody track with tempo (BPM) and time signature metadata.</li>
+            </ul>
+          </div>
 
           <div class="history-item">
             <strong class="past-version">Version 26.9 — December 3, 2026 at 16:26</strong>
@@ -1090,7 +1158,7 @@
         startTitle: '🎵 Start Making Music',
         startSubtitle: 'Choose how you want to begin below. You will jump straight into the right workspace, and the studio automatically transcribes everything into sheet music for <strong>Piano (C)</strong>, <strong>B♭ Trumpet (B♭)</strong>, and <strong>E♭ Instrument (E♭)</strong>.',
         choiceSingTitle: 'Sing / Play Live',
-        choiceSingDesc: 'Sing your melody or play live on your real trumpet or saxophone to the metronome beat (including latency compensation).',
+        choiceSingDesc: 'Sing your melody or play live on your real trumpet or saxophone to the metronome beat (including Auto-Tune Scale Lock & latency compensation).',
         choiceSingCta: 'Go to Sing / Play Live →',
         choiceUploadTitle: 'Upload Audio',
         choiceUploadDesc: 'Upload an existing audio file (<strong>MP3, WAV, M4A, OGG</strong>) from your phone or computer and convert it into sheet music.',
@@ -1125,6 +1193,17 @@
         instC: 'Vocals / Piano (Concert C)',
         instBb: 'B♭ Trumpet / Tenor Sax (B♭)',
         instEb: 'E♭ Alto Sax (E♭)',
+        scaleLockLabel: '🎯 Auto-Tune Scale Lock (Concert C):',
+        scaleChromatic: 'Chromatic (All 12 notes)',
+        scaleCmaj: 'C Major / A Minor (0 ♯/♭)',
+        scaleGmaj: 'G Major / E Minor (1 ♯)',
+        scaleDmaj: 'D Major / B Minor (2 ♯)',
+        scaleAmaj: 'A Major / F♯ Minor (3 ♯)',
+        scaleFmaj: 'F Major / D Minor (1 ♭)',
+        scaleBbmaj: 'B♭ Major / G Minor (2 ♭)',
+        scaleEbmaj: 'E♭ Major / C Minor (3 ♭)',
+        scaleAbmaj: 'A♭ Major / F Minor (4 ♭)',
+        stabilityLabel: 'Pitch Stability (Hysteresis):',
         micStartBtn: '● Start Recording (1-bar count-in)',
         micCountingIn: '⏳ Counting in...',
         micStopBtn: '⏹ Stop Recording & Transcribe',
@@ -1171,9 +1250,9 @@
         contactLabel: 'Contact:',
         voluntaryNote: 'Voluntarily made to simplify things',
         notSatisfied: 'Not satisfied? Try',
-        v270Title: 'Version 27.0 — Last updated: December 3, 2026 at 17:06',
-        v270Item1: '<strong>MIDI Export (Piano Treble Clef / C Only):</strong> Added one-click Standard MIDI File (<code>.mid</code>) export containing only the concert-pitch <strong>Piano (C)</strong> treble-clef melody track with tempo (BPM) and time signature metadata.',
-        prevReleasesSummary: 'View Previous Releases (v26.0 – v26.9)',
+        v271Title: 'Version 27.1 — Last updated: December 4, 2026 at 07:31',
+        v271Item1: '<strong>Auto-Tune Scale Lock &amp; Pitch Stability:</strong> Added musical key locking (<em>Chromatic, C, G, D, A, F, B♭, E♭, A♭ Major / relative Minor</em>), adjustable hysteresis ("sticky" note threshold 50%–90%), and median pitch smoothing across sustained vocal/instrument notes so off-key attacks and vibrato snap cleanly to the intended note.',
+        prevReleasesSummary: 'View Previous Releases (v26.0 – v27.0)',
         modalTitle: '📲 NOTE-IFY STUDIO as an App',
         modalIntro: 'Use the studio full-screen and 100% offline on your phone or tablet:',
         modalIos: '<strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share icon</strong> at the bottom (square with upward arrow) and choose <strong>Add to Home Screen</strong>.',
@@ -1190,7 +1269,7 @@
         startTitle: '🎵 Start Muziek Maken',
         startSubtitle: 'Kies hieronder hoe je wilt beginnen. Je komt direct in de juiste werkruimte terecht en de studio zet alles automatisch om naar bladmuziek voor <strong>Piano (C)</strong>, <strong>Bes-Trompet (B♭)</strong> en <strong>Es-Instrument (E♭)</strong>.',
         choiceSingTitle: 'Zelf Inzingen / Inspelen',
-        choiceSingDesc: 'Zing je melodie in of speel live mee op je echte trompet of saxofoon op de maat van de metronoom (inclusief vertragingscorrectie).',
+        choiceSingDesc: 'Zing je melodie in of speel live mee op je echte trompet of saxofoon op de maat van de metronoom (inclusief Auto-Tune Toonsoort-vergrendeling & vertragingscorrectie).',
         choiceSingCta: 'Ga naar Inzingen / Inspelen →',
         choiceUploadTitle: 'Audio Uploaden',
         choiceUploadDesc: 'Upload een bestaand geluidsbestand (<strong>MP3, WAV, M4A, OGG</strong>) vanaf je telefoon of computer en laat dit omzetten naar bladmuziek.',
@@ -1225,6 +1304,17 @@
         instC: 'Zang / Piano (Concert C)',
         instBb: 'Bes-Trompet / Tenorsax (B♭)',
         instEb: 'Es-Altsax (E♭)',
+        scaleLockLabel: '🎯 Auto-Tune Toonsoort (Concert C):',
+        scaleChromatic: 'Chromatisch (Alle 12 noten)',
+        scaleCmaj: 'C Majeur / A Mineur (0 ♯/♭)',
+        scaleGmaj: 'G Majeur / E Mineur (1 ♯)',
+        scaleDmaj: 'D Majeur / B Mineur (2 ♯)',
+        scaleAmaj: 'A Majeur / Fis Mineur (3 ♯)',
+        scaleFmaj: 'F Majeur / D Mineur (1 ♭)',
+        scaleBbmaj: 'Bes Majeur / G Mineur (2 ♭)',
+        scaleEbmaj: 'Es Majeur / C Mineur (3 ♭)',
+        scaleAbmaj: 'As Majeur / F Mineur (4 ♭)',
+        stabilityLabel: 'Toonstabiliteit (Plakkerigheid):',
         micStartBtn: '● Start Opname (1 maat aftellen)',
         micCountingIn: '⏳ Aftellen...',
         micStopBtn: '⏹ Stop Opname & Noteer',
@@ -1271,9 +1361,9 @@
         contactLabel: 'Contact:',
         voluntaryNote: 'Vrijwillig gemaakt om het makkelijker te maken',
         notSatisfied: 'Niet tevreden? Probeer',
-        v270Title: 'Versie 27.0 — Laatst bijgewerkt: 3 december 2026 om 17:06',
-        v270Item1: '<strong>MIDI-export (alleen Piano G-sleutel / C):</strong> Knop toegevoegd om de partituur direct als standaard MIDI-bestand (<code>.mid</code>) te downloaden met uitsluitend de <strong>Piano (C)</strong> G-sleutel melodie, inclusief tempo (BPM) en maatsoort.',
-        prevReleasesSummary: 'Bekijk eerdere versies (v26.0 – v26.9)',
+        v271Title: 'Versie 27.1 — Laatst bijgewerkt: 4 december 2026 om 07:31',
+        v271Item1: '<strong>Auto-Tune Toonsoort (Scale Lock) &amp; Toonstabiliteit:</strong> Toonsoort-vergrendeling toegevoegd (<em>Chromatisch, C, G, D, A, F, Bes, Es, As Majeur / Mineur</em>), instelbare hysteresis ("plakkerigheid" 50%–90%) en mediaan-filtering over aangehouden noten zodat onzuivere aanzetten en vibrato netjes naar de juiste noot trekken.',
+        prevReleasesSummary: 'Bekijk eerdere versies (v26.0 – v27.0)',
         modalTitle: '📲 NOTE-IFY STUDIO als App',
         modalIntro: 'Gebruik de studio schermvullend en 100% offline op je telefoon of tablet:',
         modalIos: '<strong>iPhone / iPad (Safari):</strong> Tik onderaan op het <strong>Deel-icoon</strong> (vierkantje met pijl omhoog) en kies <strong>Zet op beginscherm</strong>.',
@@ -1290,7 +1380,7 @@
         startTitle: '🎵 Commencer à Faire de la Musique',
         startSubtitle: 'Choisissez comment vous souhaitez commencer ci-dessous. Vous accéderez directement au bon espace de travail et le studio transcrit tout automatiquement en partition pour <strong>Piano (Ut)</strong>, <strong>Trompette Si♭ (B♭)</strong> et <strong>Instrument Mi♭ (E♭)</strong>.',
         choiceSingTitle: 'Chanter / Jouer en Direct',
-        choiceSingDesc: 'Chantez votre mélodie ou jouez en direct sur votre trompette ou saxophone au rythme du métronome (avec compensation de latence).',
+        choiceSingDesc: 'Chantez votre mélodie ou jouez en direct sur votre trompette ou saxophone au rythme du métronome (avec Auto-Tune par tonalité et compensation de latence).',
         choiceSingCta: 'Aller à Chanter / Jouer →',
         choiceUploadTitle: 'Importer un Audio',
         choiceUploadDesc: 'Importez un fichier audio existant (<strong>MP3, WAV, M4A, OGG</strong>) depuis votre téléphone ou ordinateur et convertissez-le en partition.',
@@ -1325,6 +1415,17 @@
         instC: 'Chant / Piano (Ut)',
         instBb: 'Trompette Si♭ / Sax Ténor (B♭)',
         instEb: 'Saxophone Alto Mi♭ (E♭)',
+        scaleLockLabel: '🎯 Auto-Tune Tonalité (Ut réel) :',
+        scaleChromatic: 'Chromatique (12 notes)',
+        scaleCmaj: 'Do Majeur / La Mineur (0 ♯/♭)',
+        scaleGmaj: 'Sol Majeur / Mi Mineur (1 ♯)',
+        scaleDmaj: 'Ré Majeur / Si Mineur (2 ♯)',
+        scaleAmaj: 'La Majeur / Fa♯ Mineur (3 ♯)',
+        scaleFmaj: 'Fa Majeur / Ré Mineur (1 ♭)',
+        scaleBbmaj: 'Si♭ Majeur / Sol Mineur (2 ♭)',
+        scaleEbmaj: 'Mi♭ Majeur / Do Mineur (3 ♭)',
+        scaleAbmaj: 'La♭ Majeur / Fa Mineur (4 ♭)',
+        stabilityLabel: 'Stabilité de hauteur (Hystérésis) :',
         micStartBtn: '● Démarrer l’enregistrement (1 mesure)',
         micCountingIn: '⏳ Décompte...',
         micStopBtn: '⏹ Arrêter & Transcrire',
@@ -1371,9 +1472,9 @@
         contactLabel: 'Contact :',
         voluntaryNote: 'Créé bénévolement pour simplifier les choses',
         notSatisfied: 'Pas satisfait ? Essayez',
-        v270Title: 'Version 27.0 — Dernière mise à jour : 3 décembre 2026 à 17:06',
-        v270Item1: '<strong>Export MIDI (Piano Clé de Sol / Ut uniquement) :</strong> Ajout d’un bouton d’exportation en fichier MIDI standard (<code>.mid</code>) contenant uniquement la piste mélodique <strong>Piano (Ut)</strong> avec tempo (BPM) et signature rythmique.',
-        prevReleasesSummary: 'Voir les versions précédentes (v26.0 – v26.9)',
+        v271Title: 'Version 27.1 — Dernière mise à jour : 4 décembre 2026 à 07:31',
+        v271Item1: '<strong>Verrouillage de tonalité Auto-Tune &amp; Stabilité :</strong> Ajout du verrouillage sur gamme (<em>Chromatique, Do, Sol, Ré, La, Fa, Si♭, Mi♭, La♭ Majeur / Mineur</em>), d’une hystérésis réglable (50 %–90 %) et d’un lissage médian sur chaque note tenue.',
+        prevReleasesSummary: 'Voir les versions précédentes (v26.0 – v27.0)',
         modalTitle: '📲 NOTE-IFY STUDIO en tant qu’App',
         modalIntro: 'Utilisez le studio en plein écran et 100 % hors ligne sur votre téléphone ou tablette :',
         modalIos: '<strong>iPhone / iPad (Safari) :</strong> Appuyez sur l’<strong>icône Partager</strong> en bas (carré avec flèche vers le haut) et choisissez <strong>Sur l’écran d’accueil</strong>.',
@@ -1390,7 +1491,7 @@
         startTitle: '🎵 Empieza a Hacer Música',
         startSubtitle: 'Elige cómo quieres empezar abajo. Entrarás directamente en el espacio de trabajo adecuado y el estudio transcribirá todo automáticamente a partitura para <strong>Piano (Do)</strong>, <strong>Trompeta Si♭ (B♭)</strong> e <strong>Instrumento Mi♭ (E♭)</strong>.',
         choiceSingTitle: 'Cantar / Tocar en Vivo',
-        choiceSingDesc: 'Canta tu melodía o toca en vivo con tu trompeta o saxofón al ritmo del metrónomo (incluye compensación de latencia).',
+        choiceSingDesc: 'Canta tu melodía o toca en vivo con tu trompeta o saxofón al ritmo del metrónomo (con Auto-Tune por tonalidad y compensación de latencia).',
         choiceSingCta: 'Ir a Cantar / Tocar en Vivo →',
         choiceUploadTitle: 'Subir Audio',
         choiceUploadDesc: 'Sube un archivo de audio existente (<strong>MP3, WAV, M4A, OGG</strong>) desde tu teléfono u ordenador y conviértelo en partitura.',
@@ -1425,6 +1526,17 @@
         instC: 'Voz / Piano (Do)',
         instBb: 'Trompeta Si♭ / Saxo Tenor (B♭)',
         instEb: 'Saxofón Alto Mi♭ (E♭)',
+        scaleLockLabel: '🎯 Auto-Tune Tonalidad (Do concierto):',
+        scaleChromatic: 'Cromático (12 notas)',
+        scaleCmaj: 'Do Mayor / La Menor (0 ♯/♭)',
+        scaleGmaj: 'Sol Mayor / Mi Menor (1 ♯)',
+        scaleDmaj: 'Re Mayor / Si Menor (2 ♯)',
+        scaleAmaj: 'La Mayor / Fa♯ Menor (3 ♯)',
+        scaleFmaj: 'Fa Mayor / Re Menor (1 ♭)',
+        scaleBbmaj: 'Si♭ Mayor / Sol Menor (2 ♭)',
+        scaleEbmaj: 'Mi♭ Mayor / Do Menor (3 ♭)',
+        scaleAbmaj: 'La♭ Mayor / Fa Menor (4 ♭)',
+        stabilityLabel: 'Estabilidad de tono (Histéresis):',
         micStartBtn: '● Iniciar Grabación (1 compás de cuenta)',
         micCountingIn: '⏳ Contando...',
         micStopBtn: '⏹ Detener y Transcribir',
@@ -1471,9 +1583,9 @@
         contactLabel: 'Contacto:',
         voluntaryNote: 'Hecho voluntariamente para simplificar las cosas',
         notSatisfied: '¿No estás satisfecho? Prueba',
-        v270Title: 'Versión 27.0 — Última actualización: 3 de diciembre de 2026 a las 17:06',
-        v270Item1: '<strong>Exportación MIDI (solo Piano Clave de Sol / Do):</strong> Se añadió un botón para descargar un archivo MIDI estándar (<code>.mid</code>) que contiene únicamente la pista melódica de <strong>Piano (Do)</strong> con metadatos de tempo (BPM) y compás.',
-        prevReleasesSummary: 'Ver versiones anteriores (v26.0 – v26.9)',
+        v271Title: 'Versión 27.1 — Última actualización: 4 de diciembre de 2026 a las 07:31',
+        v271Item1: '<strong>Auto-Tune por Tonalidad y Estabilidad:</strong> Se añadió bloqueo de escala musical (<em>Cromático, Do, Sol, Re, La, Fa, Si♭, Mi♭, La♭ Mayor / Menor</em>), histéresis ajustable (50%–90%) y suavizado de mediana en notas sostenidas.',
+        prevReleasesSummary: 'Ver versiones anteriores (v26.0 – v27.0)',
         modalTitle: '📲 NOTE-IFY STUDIO como App',
         modalIntro: 'Usa el estudio a pantalla completa y 100% sin conexión en tu teléfono o tableta:',
         modalIos: '<strong>iPhone / iPad (Safari):</strong> Toca el <strong>icono Compartir</strong> abajo (cuadrado con flecha hacia arriba) y elige <strong>Añadir a pantalla de inicio</strong>.',
@@ -1490,7 +1602,7 @@
         startTitle: '🎵 Fang an Musik zu Machen',
         startSubtitle: 'Wähle unten aus, wie du starten möchtest. Du gelangst direkt in den passenden Arbeitsbereich und das Studio transkribiert alles automatisch in Noten für <strong>Klavier (C)</strong>, <strong>B-Trompete (B♭)</strong> und <strong>Es-Instrument (E♭)</strong>.',
         choiceSingTitle: 'Live Singen / Spielen',
-        choiceSingDesc: 'Singe deine Melodie ein oder spiele live auf deiner echten Trompete oder deinem Saxophon zum Metronom-Takt (inkl. Latenz-Ausgleich).',
+        choiceSingDesc: 'Singe deine Melodie ein oder spiele live auf deiner echten Trompete oder deinem Saxophon zum Metronom-Takt (inkl. Auto-Tune Tonart-Sperre & Latenz-Ausgleich).',
         choiceSingCta: 'Zu Live Singen / Spielen →',
         choiceUploadTitle: 'Audio Hochladen',
         choiceUploadDesc: 'Lade eine vorhandene Audiodatei (<strong>MP3, WAV, M4A, OGG</strong>) von deinem Handy oder Computer hoch und wandle sie in Noten um.',
@@ -1525,6 +1637,17 @@
         instC: 'Gesang / Klavier (Klingend C)',
         instBb: 'B-Trompete / Tenorsax (B♭)',
         instEb: 'Es-Altsaxophon (E♭)',
+        scaleLockLabel: '🎯 Auto-Tune Tonart (Klingend C):',
+        scaleChromatic: 'Chromatisch (Alle 12 Töne)',
+        scaleCmaj: 'C-Dur / a-Moll (0 ♯/♭)',
+        scaleGmaj: 'G-Dur / e-Moll (1 ♯)',
+        scaleDmaj: 'D-Dur / h-Moll (2 ♯)',
+        scaleAmaj: 'A-Dur / fis-Moll (3 ♯)',
+        scaleFmaj: 'F-Dur / d-Moll (1 ♭)',
+        scaleBbmaj: 'B-Dur / g-Moll (2 ♭)',
+        scaleEbmaj: 'Es-Dur / c-Moll (3 ♭)',
+        scaleAbmaj: 'As-Dur / f-Moll (4 ♭)',
+        stabilityLabel: 'Tonstabilität (Hysterese):',
         micStartBtn: '● Aufnahme starten (1 Takt Vorzähler)',
         micCountingIn: '⏳ Vorzähler...',
         micStopBtn: '⏹ Aufnahme stoppen & Notieren',
@@ -1571,9 +1694,9 @@
         contactLabel: 'Kontakt:',
         voluntaryNote: 'Ehrenamtlich erstellt, um Dinge zu vereinfachen',
         notSatisfied: 'Nicht zufrieden? Probiere',
-        v270Title: 'Version 27.0 — Zuletzt aktualisiert: 3. Dezember 2026 um 17:06',
-        v270Item1: '<strong>MIDI-Export (nur Klavier Violinschlüssel / C):</strong> Schaltfläche zum Exportieren als Standard-MIDI-Datei (<code>.mid</code>) hinzugefügt, die ausschließlich die klingende <strong>Klavier (C)</strong>-Melodiespur samt Tempo (BPM) und Taktart enthält.',
-        prevReleasesSummary: 'Frühere Versionen anzeigen (v26.0 – v26.9)',
+        v271Title: 'Version 27.1 — Zuletzt aktualisiert: 4. Dezember 2026 um 07:31',
+        v271Item1: '<strong>Auto-Tune Tonart-Sperre &amp; Tonstabilität:</strong> Tonart-Fixierung hinzugefügt (<em>Chromatisch, C, G, D, A, F, B, Es, As-Dur / Moll</em>), einstellbare Hysterese (50%–90%) sowie Median-Glättung gehaltener Töne.',
+        prevReleasesSummary: 'Frühere Versionen anzeigen (v26.0 – v27.0)',
         modalTitle: '📲 NOTE-IFY STUDIO als App',
         modalIntro: 'Nutze das Studio im Vollbildmodus und 100 % offline auf deinem Smartphone oder Tablet:',
         modalIos: '<strong>iPhone / iPad (Safari):</strong> Tippe unten auf das <strong>Teilen-Symbol</strong> (Quadrat mit Pfeil nach oben) und wähle <strong>Zum Home-Bildschirm</strong>.',
@@ -1626,10 +1749,24 @@
     };
 
     /* ==========================================================================
-       1. MUSIC THEORY, TRANSPOSITION & VALVE FINGERINGS
+       1. MUSIC THEORY, SCALE LOCK (AUTO-TUNE), TRANSPOSITION & VALVES
     ========================================================================== */
     const SHARP_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
     const FLAT_NAMES  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+
+    const SCALES_PC = {
+      chromatic: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      C_maj:     [0, 2, 4, 5, 7, 9, 11],
+      G_maj:     [7, 9, 11, 0, 2, 4, 6],
+      D_maj:     [2, 4, 6, 7, 9, 11, 1],
+      A_maj:     [9, 11, 1, 2, 4, 6, 8],
+      F_maj:     [5, 7, 9, 10, 0, 2, 4],
+      Bb_maj:    [10, 0, 2, 3, 5, 7, 9],
+      Eb_maj:    [3, 5, 7, 8, 10, 0, 2],
+      Ab_maj:    [8, 10, 0, 1, 3, 5, 7]
+    };
+
+    const FLAT_SCALE_KEYS = new Set(['F_maj', 'Bb_maj', 'Eb_maj', 'Ab_maj']);
 
     const DIATONIC_SHARP = [
       { step: 0, acc: '' },  { step: 0, acc: '#' },
@@ -1664,8 +1801,52 @@
       return 440 * Math.pow(2, (midi - 69) / 12);
     }
 
+    function freqToFloatMidi(freq) {
+      return 69 + 12 * Math.log2(freq / 440);
+    }
+
     function freqToMidi(freq) {
-      return Math.round(69 + 12 * Math.log2(freq / 440));
+      return Math.round(freqToFloatMidi(freq));
+    }
+
+    function getAllowedScaleMidis(scaleKey, minMidi = 36, maxMidi = 96) {
+      const pcs = SCALES_PC[scaleKey] || SCALES_PC.chromatic;
+      const set = new Set(pcs);
+      const list = [];
+      for (let m = minMidi; m <= maxMidi; m++) {
+        if (set.has(((m % 12) + 12) % 12)) list.push(m);
+      }
+      return list;
+    }
+
+    function snapFloatMidiToScale(floatMidi, scaleKey, prevSnappedMidi = null, stabilityPct = 70) {
+      const allowed = getAllowedScaleMidis(scaleKey);
+      if (!allowed.length) return Math.round(floatMidi);
+
+      let nearest = allowed[0];
+      let minDist = Math.abs(floatMidi - nearest);
+      for (let i = 1; i < allowed.length; i++) {
+        const d = Math.abs(floatMidi - allowed[i]);
+        if (d < minDist) {
+          minDist = d;
+          nearest = allowed[i];
+        }
+      }
+
+      if (prevSnappedMidi !== null && allowed.includes(prevSnappedMidi) && nearest !== prevSnappedMidi) {
+        const idxPrev = allowed.indexOf(prevSnappedMidi);
+        const idxNext = allowed.indexOf(nearest);
+        if (Math.abs(idxPrev - idxNext) === 1) {
+          const interval = Math.abs(nearest - prevSnappedMidi);
+          const distFromPrev = Math.abs(floatMidi - prevSnappedMidi);
+          const threshold = interval * (stabilityPct / 100);
+          if (distFromPrev < threshold) {
+            return prevSnappedMidi;
+          }
+        }
+      }
+
+      return nearest;
     }
 
     function getNoteDetails(midi, useFlats = false) {
@@ -1703,7 +1884,9 @@
       scoreEvents: [],
       playbackStepIndex: -1,
       micLatencyMs: 120,
-      sourceTranspose: 0
+      sourceTranspose: 0,
+      scaleLock: 'chromatic',
+      pitchStability: 70
     };
 
     window.openStudioMode = function(mode) {
@@ -2620,7 +2803,7 @@
     }
 
     /* ==========================================================================
-       8. PITCH DETECTION (AUTOCORRELATION)
+       8. PITCH DETECTION (AUTOCORRELATION + SCALE LOCK + HYSTERESIS + MEDIAN)
     ========================================================================== */
     function autoCorrelate(buffer, sampleRate) {
       let size = buffer.length;
@@ -2664,44 +2847,104 @@
       return { freq, rms };
     }
 
+    function computeMedian(values) {
+      if (!values.length) return 0;
+      const sorted = [...values].sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      return sorted.length % 2 !== 0
+        ? sorted[mid]
+        : (sorted[mid - 1] + sorted[mid]) / 2;
+    }
+
     function framesToQuantizedEvents(frames, bpm, sourceTransposeOffset, latencyOffsetMs = 0, trimLeadingSilence = false) {
       if (!frames.length) return [];
 
-      const segments = [];
+      const rawSegments = [];
       let cur = null;
+      let prevSnappedConcert = null;
 
       for (const f of frames) {
         const adjustedTime = Math.max(0, f.timeMs - latencyOffsetMs);
-        const concertMidi = f.midi !== null ? (f.midi + sourceTransposeOffset) : null;
 
-        if (concertMidi === null) {
+        if (f.floatMidi === null || f.floatMidi === undefined) {
           if (cur) {
             cur.endMs = adjustedTime;
-            if (cur.endMs - cur.startMs >= 95) segments.push(cur);
+            if (cur.endMs - cur.startMs >= 95) rawSegments.push(cur);
             cur = null;
           }
-        } else if (!cur) {
-          cur = { midi: concertMidi, startMs: adjustedTime, endMs: adjustedTime + 25 };
-        } else if (cur.midi === concertMidi) {
-          cur.endMs = adjustedTime + 25;
+          prevSnappedConcert = null;
         } else {
-          cur.endMs = adjustedTime;
-          if (cur.endMs - cur.startMs >= 95) segments.push(cur);
-          cur = { midi: concertMidi, startMs: adjustedTime, endMs: adjustedTime + 25 };
+          const concertFloat = f.floatMidi + sourceTransposeOffset;
+          const snappedConcert = snapFloatMidiToScale(
+            concertFloat,
+            state.scaleLock,
+            prevSnappedConcert,
+            state.pitchStability
+          );
+          prevSnappedConcert = snappedConcert;
+
+          if (!cur) {
+            cur = {
+              midi: snappedConcert,
+              startMs: adjustedTime,
+              endMs: adjustedTime + 25,
+              floatSamples: [concertFloat]
+            };
+          } else if (cur.midi === snappedConcert) {
+            cur.endMs = adjustedTime + 25;
+            cur.floatSamples.push(concertFloat);
+          } else {
+            cur.endMs = adjustedTime;
+            if (cur.endMs - cur.startMs >= 95) rawSegments.push(cur);
+            cur = {
+              midi: snappedConcert,
+              startMs: adjustedTime,
+              endMs: adjustedTime + 25,
+              floatSamples: [concertFloat]
+            };
+          }
         }
       }
-      if (cur && cur.endMs - cur.startMs >= 95) segments.push(cur);
-      if (!segments.length) return [];
+      if (cur && cur.endMs - cur.startMs >= 95) rawSegments.push(cur);
+      if (!rawSegments.length) return [];
 
-      if (trimLeadingSilence && segments[0].startMs > 0) {
-        const shift = segments[0].startMs;
-        segments.forEach(s => {
+      // Refine each sustained note using the median of its stable middle samples
+      const refinedSegments = rawSegments.map(seg => {
+        const samples = seg.floatSamples;
+        let coreSamples = samples;
+        if (samples.length >= 6) {
+          const trimCount = Math.floor(samples.length * 0.15);
+          coreSamples = samples.slice(trimCount, samples.length - trimCount);
+        }
+        const medianFloat = computeMedian(coreSamples);
+        const finalMidi = snapFloatMidiToScale(medianFloat, state.scaleLock, null, 50);
+        return {
+          midi: finalMidi,
+          startMs: seg.startMs,
+          endMs: seg.endMs
+        };
+      });
+
+      // Merge adjacent segments that snapped to the exact same note with negligible gap
+      const mergedSegments = [];
+      for (const seg of refinedSegments) {
+        const last = mergedSegments[mergedSegments.length - 1];
+        if (last && last.midi === seg.midi && (seg.startMs - last.endMs) < 45) {
+          last.endMs = seg.endMs;
+        } else {
+          mergedSegments.push({ ...seg });
+        }
+      }
+
+      if (trimLeadingSilence && mergedSegments[0].startMs > 0) {
+        const shift = mergedSegments[0].startMs;
+        mergedSegments.forEach(s => {
           s.startMs = Math.max(0, s.startMs - shift);
           s.endMs = Math.max(s.startMs + 80, s.endMs - shift);
         });
       }
 
-      return quantizeNoteSegments(segments, bpm);
+      return quantizeNoteSegments(mergedSegments, bpm);
     }
 
     /* ==========================================================================
@@ -2713,6 +2956,7 @@
     let micStartTime = 0;
     let micInterval = null;
     let micBeatInterval = null;
+    let livePrevSnappedMidi = null;
 
     async function toggleMicRecording() {
       const btn = document.getElementById('micBtn');
@@ -2741,6 +2985,7 @@
         runCountIn(() => {
           micActive = true;
           micFrames = [];
+          livePrevSnappedMidi = null;
           micStartTime = performance.now();
           btn.textContent = t('micStopBtn');
           status.textContent = t('micStatusRec', { bpm: state.bpm, lat: state.micLatencyMs });
@@ -2765,11 +3010,19 @@
 
             const elapsed = performance.now() - micStartTime;
             if (freq > 0) {
-              const midi = freqToMidi(freq);
-              micFrames.push({ timeMs: elapsed, midi });
-              updateLiveCards(midi + state.sourceTranspose);
+              const floatMidi = freqToFloatMidi(freq);
+              micFrames.push({ timeMs: elapsed, floatMidi });
+              const liveConcert = snapFloatMidiToScale(
+                floatMidi + state.sourceTranspose,
+                state.scaleLock,
+                livePrevSnappedMidi,
+                state.pitchStability
+              );
+              livePrevSnappedMidi = liveConcert;
+              updateLiveCards(liveConcert);
             } else {
-              micFrames.push({ timeMs: elapsed, midi: null });
+              micFrames.push({ timeMs: elapsed, floatMidi: null });
+              livePrevSnappedMidi = null;
             }
           }, 25);
         });
@@ -2831,7 +3084,7 @@
         for (let pos = 0; pos + winSize < channel.length; pos += hopSize) {
           const slice = channel.subarray(pos, pos + winSize);
           const { freq } = autoCorrelate(slice, sr);
-          frames.push({ timeMs: (pos / sr) * 1000, midi: freq > 0 ? freqToMidi(freq) : null });
+          frames.push({ timeMs: (pos / sr) * 1000, floatMidi: freq > 0 ? freqToFloatMidi(freq) : null });
         }
 
         const trimSilence = document.getElementById('trimSilenceChk').checked;
@@ -2929,8 +3182,8 @@
     }
 
     function exportPianoMidi() {
-      const ppq = 480; // Ticks per quarter note
-      const ticksPerEighth = ppq / 2; // 240 ticks per eighth note
+      const ppq = 480;
+      const ticksPerEighth = ppq / 2;
       const trackEvents = [];
 
       function pushMeta(delta, type, dataBytes) {
@@ -2941,21 +3194,16 @@
         trackEvents.push(...encodeMidiVarLen(delta), status, data1, data2);
       }
 
-      // Track Name: "Piano (C)"
       const trackName = Array.from(new TextEncoder().encode('Piano (C)'));
       pushMeta(0, 0x03, trackName);
 
-      // Tempo (microseconds per quarter note)
       const mpqn = Math.round(60000000 / state.bpm);
       pushMeta(0, 0x51, [(mpqn >> 16) & 0xFF, (mpqn >> 8) & 0xFF, mpqn & 0xFF]);
 
-      // Time Signature (beatsPerBar / 4)
       pushMeta(0, 0x58, [state.beatsPerBar & 0xFF, 0x02, 0x18, 0x08]);
 
-      // Program Change: Acoustic Grand Piano (0) on Channel 0
       trackEvents.push(0x00, 0xC0, 0x00);
 
-      // Note Events (Concert pitch / Piano C treble clef)
       const list = state.scoreEvents.length ? state.scoreEvents : [{ midi: null, eighths: state.beatsPerBar * 2 }];
       let pendingDelta = 0;
 
@@ -2965,16 +3213,14 @@
           pendingDelta += durTicks;
         } else {
           const noteNum = Math.max(0, Math.min(127, Math.round(ev.midi)));
-          pushMidi(pendingDelta, 0x90, noteNum, 96); // Note On
-          pushMidi(durTicks, 0x80, noteNum, 0);      // Note Off
+          pushMidi(pendingDelta, 0x90, noteNum, 96);
+          pushMidi(durTicks, 0x80, noteNum, 0);
           pendingDelta = 0;
         }
       }
 
-      // End of Track
       pushMeta(pendingDelta, 0x2F, []);
 
-      // Header Chunk (MThd, length 6, format 0, 1 track, 480 ppq)
       const headerChunk = [
         0x4D, 0x54, 0x68, 0x64,
         0x00, 0x00, 0x00, 0x06,
@@ -2983,7 +3229,6 @@
         (ppq >> 8) & 0xFF, ppq & 0xFF
       ];
 
-      // Track Chunk Header (MTrk + 4-byte length)
       const trackLen = trackEvents.length;
       const trackHeader = [
         0x4D, 0x54, 0x72, 0x6B,
@@ -3068,7 +3313,7 @@
         `BT /F1 16 Tf ${margin} ${pageH - 48} Td (${headerTitle}) Tj ET\n` +
         `BT /F1 9 Tf ${margin} ${pageH - 64} Td (${metaLine}) Tj ET\n` +
         `q ${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${margin} ${drawY.toFixed(2)} cm /Im1 Do Q\n` +
-        `BT /F1 8 Tf ${margin} 24 Td (NOTE-IFY STUDIO v27.0 | direct2stage@gmail.com) Tj ET\n`;
+        `BT /F1 8 Tf ${margin} 24 Td (NOTE-IFY STUDIO v27.1 | direct2stage@gmail.com) Tj ET\n`;
 
       offsets.push(offset);
       pushStr(`6 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
@@ -3155,6 +3400,30 @@
         sel.addEventListener('change', e => {
           state.sourceTranspose = parseInt(e.target.value, 10);
           document.querySelectorAll('.source-inst-sync').forEach(other => other.value = e.target.value);
+        });
+      });
+
+      // Scale Lock sync & automatic sharp/flat suggestion
+      document.querySelectorAll('.scale-lock-sync').forEach(sel => {
+        sel.addEventListener('change', e => {
+          state.scaleLock = e.target.value;
+          document.querySelectorAll('.scale-lock-sync').forEach(other => other.value = e.target.value);
+          if (state.scaleLock !== 'chromatic') {
+            state.useFlats = FLAT_SCALE_KEYS.has(state.scaleLock);
+            document.getElementById('accidentalSelect').value = state.useFlats ? 'flat' : 'sharp';
+            renderKeyboard();
+            updateLiveCards(state.activeMidi);
+            refreshScore();
+          }
+        });
+      });
+
+      // Pitch Stability (Hysteresis) slider sync
+      document.querySelectorAll('.stability-slider-sync').forEach(slider => {
+        slider.addEventListener('input', e => {
+          state.pitchStability = parseInt(e.target.value, 10);
+          document.querySelectorAll('.stability-slider-sync').forEach(other => other.value = e.target.value);
+          document.querySelectorAll('.stability-val-display').forEach(lbl => lbl.textContent = state.pitchStability + '%');
         });
       });
 
