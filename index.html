@@ -836,7 +836,7 @@
     <div class="brand" onclick="openStudioMode('start')" title="Back to Start Menu">
       <div class="brand-icon">🎺</div>
       <div>
-        <h1>NOTE-IFY STUDIO <span class="badge">v28.5</span></h1>
+        <h1>NOTE-IFY STUDIO <span class="badge">v28.6</span></h1>
         <small data-i18n="brandSubtitle">Piano (C) • Trumpet B♭ • E♭ Instrument — Offline & Live</small>
       </div>
     </div>
@@ -974,11 +974,11 @@
                 <span class="inst-name" data-i18n="staffEb">🎷 E♭ Instrument</span>
                 <div class="status-text" style="font-size:0.72rem;" data-i18n="ebSubLabel">Alto Sax / Bari Sax / E♭ Clarinet</div>
               </div>
-              <button id="esOctaveCardBtn" class="btn-active" style="padding:4px 8px;font-size:0.74rem;" data-i18n="esOctaveOn">-8va ON</button>
+              <button id="esOctaveCardBtn" style="padding:4px 8px;font-size:0.74rem;" data-i18n="esOctaveOff">-8va OFF</button>
             </div>
             <div class="note-readout">
               <span class="note-big" id="liveNoteEb">—</span>
-              <span class="status-text" id="esShiftLabel" data-i18n="esShiftOn">-3 st (-8va)</span>
+              <span class="status-text" id="esShiftLabel" data-i18n="esShiftOff">+9 st (standard)</span>
             </div>
             <div class="mini-staff-wrap">
               <canvas id="liveCanvasEb" class="mini-staff"></canvas>
@@ -1232,7 +1232,7 @@
             </div>
 
             <label class="control-group" id="esOctaveScoreWrap" style="cursor:pointer;">
-              <input type="checkbox" id="esOctaveScoreChk" checked />
+              <input type="checkbox" id="esOctaveScoreChk" />
               <span>E♭ -8va</span>
             </label>
             <label class="control-group" id="valvesScoreWrap" style="cursor:pointer;">
@@ -1282,7 +1282,7 @@
       </div>
 
       <div class="release-box">
-        <h4 data-i18n="v285Title">Version 28.5 — Last updated: December 4, 2026 at 11:21</h4>
+        <h4 data-i18n="v285Title">Version 28.6 — Last updated: December 10, 2026 at 15:23</h4>
         <ul>
           <li data-i18n-html="v285Item1"><strong>Fixed Desktop Grid Overflow on Live Mini-Staves:</strong> Toggling mini-stave cards off and back on now keeps all cards strictly within the screen width on desktop by preserving responsive 100% canvas scaling and recalculating newly shown cards immediately.</li>
           <li data-i18n-html="v284Item1"><strong>Selectable Top Live Mini-Staves (Play on Keys):</strong> Choose individually which of the 3 live mini-stave cards (<strong>Piano C</strong>, <strong>Trumpet B♭</strong>, <strong>E♭ Instrument</strong>) are shown above the keyboard, with automatic width resizing.</li>
@@ -1448,7 +1448,7 @@
         contactLabel: 'Contact:',
         voluntaryNote: 'Voluntarily made to make things easier',
         notSatisfied: 'Not satisfied? Try',
-        v285Title: 'Version 28.5 — Last updated: December 4, 2026 at 11:21',
+        v285Title: 'Version 28.6 — Last updated: December 10, 2026 at 15:23',
         v285Item1: '<strong>Fixed Desktop Grid Overflow on Live Mini-Staves:</strong> Toggling mini-stave cards off and back on now keeps all cards strictly within the screen width on desktop by preserving responsive 100% canvas scaling and recalculating newly shown cards immediately.',
         v284Item1: '<strong>Selectable Top Live Mini-Staves (Play on Keys):</strong> Choose individually which of the 3 live mini-stave cards (<strong>Piano C</strong>, <strong>Trumpet B♭</strong>, <strong>E♭ Instrument</strong>) are shown above the keyboard, with automatic width resizing.',
         v283Item1: '<strong>Mobile Touch Note Editing &amp; Cleaner Sing/Upload Views:</strong> Enlarged touch hitboxes with instant pointer response and vertical swipe-to-transpose on mobile screens, and hid the 3 top mini-staves during <strong>Sing / Play Live</strong> and <strong>Upload Audio</strong>.',
@@ -1583,7 +1583,7 @@
         contactLabel: 'Contact:',
         voluntaryNote: 'Vrijwillig gemaakt om het makkelijker te maken',
         notSatisfied: 'Niet tevreden? Probeer',
-        v285Title: 'Versie 28.5 — Laatst bijgewerkt: 4 december 2026 om 11:21',
+        v285Title: 'Versie 28.6 — Laatst bijgewerkt: 10 december 2026 om 15:23',
         v285Item1: '<strong>Desktop-breedte bij live-notenbalken opgelost:</strong> Als je bovenin een notenbalk weghaalt en weer terugzet, schalen alle kaartjes nu netjes terug binnen het scherm doordat de canvas-breedte altijd responsief op 100% blijft.',
         v284Item1: '<strong>Kiesbare kleine live-notenbalken bovenaan (Play on Keys):</strong> Vink per partij aan welke van de 3 live-notenbalken (<strong>Piano C</strong>, <strong>Trompet B♭</strong>, <strong>Es-Instrument E♭</strong>) bovenaan getoond worden, met automatische breedte-aanpassing.',
         v283Item1: '<strong>Noten aanpassen op telefoon &amp; overzichtelijker Inzingen/Uploaden:</strong> Grotere tikzones met directe touch-respons en verticaal slepen om noten op mobiel te verplaatsen, en de 3 kleine notenbalken bovenaan weggehaald bij <strong>Inzingen / Live</strong> en <strong>Audio Uploaden</strong>.',
@@ -1718,7 +1718,7 @@
         contactLabel: 'Contact :',
         voluntaryNote: 'Créé bénévolement pour simplifier les choses',
         notSatisfied: 'Pas satisfait ? Essayez',
-        v285Title: 'Version 28.5 — Dernière mise à jour : 4 décembre 2026 à 11:21',
+        v285Title: 'Version 28.6 — Dernière mise à jour : 10 décembre 2026 à 15:23',
         v285Item1: '<strong>Correction du débordement sur ordinateur :</strong> Masquer puis réafficher les mini-portées supérieures conserve désormais une mise à l’échelle fluide à 100 % dans la largeur de l’écran.',
         v284Item1: '<strong>Mini-portées supérieures sélectionnables (Jouer au Clavier) :</strong> Choisissez individuellement quelles mini-portées en direct (<strong>Piano Ut</strong>, <strong>Trompette B♭</strong>, <strong>Instrument Mi♭</strong>) sont affichées au-dessus du clavier, avec redimensionnement automatique.',
         v283Item1: '<strong>Édition tactile améliorée sur mobile &amp; vue épurée :</strong> Zones tactiles agrandies avec réponse immédiate et glissement vertical sur mobile, et masquage des 3 mini-portées dans les modes <strong>Chanter / En direct</strong> et <strong>Importer Audio</strong>.',
@@ -1853,7 +1853,7 @@
         contactLabel: 'Contacto:',
         voluntaryNote: 'Hecho voluntariamente para simplificar las cosas',
         notSatisfied: '¿No estás satisfecho? Prueba',
-        v285Title: 'Versión 28.5 — Última actualización: 4 de diciembre de 2026 a las 11:21',
+        v285Title: 'Versión 28.6 — Última actualización: 10 de diciembre de 2026 a las 15:23',
         v285Item1: '<strong>Corregido el desbordamiento en escritorio:</strong> Al ocultar y volver a activar los mini-pentagramas superiores, las tarjetas mantienen un escalado fluido al 100 % dentro del ancho de la pantalla.',
         v284Item1: '<strong>Mini-pentagramas superiores seleccionables (Tocar en el Teclado):</strong> Elige individualmente cuáles de las 3 tarjetas superiores (<strong>Piano Do</strong>, <strong>Trompeta B♭</strong>, <strong>Instrumento Mi♭</strong>) se muestran sobre el teclado, con ajuste automático de ancho.',
         v283Item1: '<strong>Edición táctil en móviles y vista más limpia:</strong> Áreas táctiles ampliadas con respuesta inmediata y deslizamiento vertical en pantalla, y ocultación de los 3 pentagramas superiores en <strong>Cantar / En vivo</strong> y <strong>Subir Audio</strong>.',
@@ -1988,7 +1988,7 @@
         contactLabel: 'Kontakt:',
         voluntaryNote: 'Ehrenamtlich erstellt, um Dinge zu vereinfachen',
         notSatisfied: 'Nicht zufrieden? Probiere',
-        v285Title: 'Version 28.5 — Zuletzt aktualisiert: 4. Dezember 2026 um 11:21',
+        v285Title: 'Version 28.6 — Zuletzt aktualisiert: 10. Dezember 2026 um 15:23',
         v285Item1: '<strong>Desktop-Überlauf bei Live-Notensystemen behoben:</strong> Beim Aus- und Wiedereinblenden der oberen Mini-Notensysteme bleiben alle Karten dank responsiver 100-%-Skalierung stets innerhalb der Bildschirmbreite.',
         v284Item1: '<strong>Wählbare obere Live-Notensysteme (Auf Tastatur Spielen):</strong> Wähle einzeln aus, welche der 3 Live-Notensysteme (<strong>Klavier C</strong>, <strong>Trompete B♭</strong>, <strong>Es-Instrument E♭</strong>) über der Tastatur angezeigt werden, inklusive automatischer Breitenanpassung.',
         v283Item1: '<strong>Touch-Notenbearbeitung auf dem Handy &amp; aufgeräumte Ansicht:</strong> Vergrößerte Tippflächen mit direkter Reaktion und vertikalem Wischen zum Transponieren sowie Ausblenden der 3 kleinen oberen Notensysteme bei <strong>Live Singen</strong> und <strong>Audio Hochladen</strong>.',
@@ -2167,8 +2167,8 @@
     }
 
     function getKeySigForStaff(scaleKey, shift) {
-      if (!scaleKey || scaleKey === 'chromatic') return { fifths: 0, type: '', positions: [], stepAccMap: {} };
-      const baseFifths = SCALE_FIFTHS[scaleKey] || 0;
+      const effectiveScale = (!scaleKey || scaleKey === 'chromatic') ? 'C_maj' : scaleKey;
+      const baseFifths = SCALE_FIFTHS[effectiveScale] || 0;
       const shiftMod = ((shift % 12) + 12) % 12;
       let deltaFifths = 0;
       if (shiftMod === 2) deltaFifths = 2;
@@ -2240,7 +2240,7 @@
       sound: 'brass',
       useFlats: false,
       keyRange: window.innerWidth < 700 ? 'low' : 'all',
-      esOctaveLower: true,
+      esOctaveLower: false,
       showLiveC: true,
       showLiveBb: true,
       showLiveEb: true,
@@ -4148,7 +4148,7 @@
         `BT /F1 16 Tf ${margin} ${pageH - 48} Td (${headerTitle}) Tj ET\n` +
         `BT /F1 9 Tf ${margin} ${pageH - 64} Td (${metaLine}) Tj ET\n` +
         `q ${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${margin} ${drawY.toFixed(2)} cm /Im1 Do Q\n` +
-        `BT /F1 8 Tf ${margin} 24 Td (NOTE-IFY STUDIO v28.5 | direct2stage@gmail.com) Tj ET\n`;
+        `BT /F1 8 Tf ${margin} 24 Td (NOTE-IFY STUDIO v28.6 | direct2stage@gmail.com) Tj ET\n`;
 
       offsets.push(offset);
       pushStr(`6 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
