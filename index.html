@@ -659,6 +659,7 @@
               <label><input type="checkbox" id="showCStaffChk" checked /><span data-i18n="chkPianoLabel">Piano (C)</span></label>
               <label><input type="checkbox" id="showBbStaffChk" checked /><span data-i18n="chkBbLabel">Trumpet (B♭)</span></label>
               <label><input type="checkbox" id="showEbStaffChk" checked /><span data-i18n="chkEbLabel">E♭</span></label>
+              <label><input type="checkbox" id="showTromboneStaffChk" /><span>Trombone (𝄢)</span></label>
             </div>
             <label class="control-group" id="esOctaveScoreWrap" style="cursor:pointer;">
               <input type="checkbox" id="esOctaveScoreChk" />
@@ -984,13 +985,13 @@
       return { fifths:0, type:'', positions:[], stepAccMap:{} };
     }
 
-    function getNoteDetails(midi, useFlats = false, keySigInfo = null) {
+    function getNoteDetails(midi, useFlats = false, keySigInfo = null, clef = 'treble') {
       const pc = ((midi % 12) + 12) % 12;
       const octave = Math.floor(midi / 12) - 1;
       const effectiveFlats = (keySigInfo && keySigInfo.fifths !== 0) ? (keySigInfo.fifths < 0) : useFlats;
       const name = (effectiveFlats ? FLAT_NAMES : SHARP_NAMES)[pc];
       const dia = (effectiveFlats ? DIATONIC_FLAT : DIATONIC_SHARP)[pc];
-      const staffPos = (octave - 4) * 7 + dia.step - 2;
+      const staffPos = (octave - 4) * 7 + dia.step - 2 + (clef === 'bass' ? 12 : 0);
       let displayAcc = dia.acc;
       if (keySigInfo && keySigInfo.fifths !== 0) {
         const inKeyAcc = keySigInfo.stepAccMap[dia.step] || '';
@@ -1009,7 +1010,7 @@
       lang:'en', currentMode:'start', sound:'grand_piano', useFlats:false,
       keyboardOctaveShift: 0,
       esOctaveLower:false, liveCardsExpanded:false, showLiveC:true, showLiveBb:true, showLiveEb:true,
-      showCStaff:true, showBbStaff:true, showEbStaff:true, showValvesScore:true,
+      showCStaff:true, showBbStaff:true, showEbStaff:true, showTromboneStaff:false, showValvesScore:true,
       bpm:100, beatsPerBar:4, metroRunning:false, activeMidi:null,
       scoreEvents:[], selectedEventIndex:-1, playbackStepIndex:-1,
       micLatencyMs:120, sourceTranspose:0, scaleLock:'chromatic', vocalRange:'full', pitchStability:70,
@@ -1018,9 +1019,10 @@
 
     function getActiveStaves() {
       const staves = [];
-      if (state.showCStaff) staves.push({ id:'C', label:t('scoreLabelPiano'), midiTrackName:'Piano (C)', gmProgram:0, shift:0, isBb:false });
-      if (state.showBbStaff) staves.push({ id:'Bb', label:t('scoreLabelBb'), midiTrackName:'Trumpet (Bb)', gmProgram:56, shift:2, isBb:true });
-      if (state.showEbStaff) staves.push({ id:'Eb', label:state.esOctaveLower ? t('scoreLabelEb8va') : t('scoreLabelEbStd'), midiTrackName:state.esOctaveLower ? 'Eb Instrument (-8va)' : 'Eb Instrument', gmProgram:65, shift:state.esOctaveLower ? -3 : 9, isBb:false });
+      if (state.showCStaff) staves.push({ id:'C', label:t('scoreLabelPiano'), midiTrackName:'Piano (C)', gmProgram:0, shift:0, isBb:false, clef:'treble' });
+      if (state.showBbStaff) staves.push({ id:'Bb', label:t('scoreLabelBb'), midiTrackName:'Trumpet (Bb)', gmProgram:56, shift:2, isBb:true, clef:'treble' });
+      if (state.showEbStaff) staves.push({ id:'Eb', label:state.esOctaveLower ? t('scoreLabelEb8va') : t('scoreLabelEbStd'), midiTrackName:state.esOctaveLower ? 'Eb Instrument (-8va)' : 'Eb Instrument', gmProgram:65, shift:state.esOctaveLower ? -3 : 9, isBb:false, clef:'treble' });
+      if (state.showTromboneStaff) staves.push({ id:'Tbn', label:'Trombone (C)', midiTrackName:'Trombone (Bass Clef)', gmProgram:57, shift:0, isBb:false, clef:'bass' });
       return staves;
     }
 
@@ -1236,17 +1238,38 @@
       ctx.stroke(); ctx.beginPath(); ctx.arc(-5.6, 18.2, 2.1, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     }
 
+    function drawBassClef(ctx, cx, bottomLineY, s) {
+      ctx.save();
+      ctx.strokeStyle = '#0f172a'; ctx.fillStyle = '#0f172a';
+      ctx.lineWidth = Math.max(1.8, s * 0.24); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const fLineY = bottomLineY - s * 3;
+      // Starting dot on F line
+      ctx.beginPath(); ctx.arc(cx - s * 0.55, fLineY, Math.max(2.1, s * 0.28), 0, Math.PI * 2); ctx.fill();
+      // Main curved ear/hook
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.55, fLineY);
+      ctx.bezierCurveTo(cx - s * 0.55, fLineY - s * 1.15, cx + s * 0.95, fLineY - s * 1.15, cx + s * 0.95, fLineY + s * 0.2);
+      ctx.bezierCurveTo(cx + s * 0.95, fLineY + s * 1.65, cx - s * 0.15, bottomLineY - s * 0.25, cx - s * 0.85, bottomLineY + s * 0.15);
+      ctx.stroke();
+      // Two dots flanking the F line
+      const dotR = Math.max(1.4, s * 0.18);
+      ctx.beginPath(); ctx.arc(cx + s * 1.35, fLineY - s * 0.45, dotR, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + s * 1.35, fLineY + s * 0.45, dotR, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
     function drawStaffLines(ctx, x, yBottom, width, lineSpacing) {
       ctx.save(); ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.1;
       for (let i = 0; i < 5; i++) { const y = yBottom - i * lineSpacing; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + width, y); ctx.stroke(); }
       ctx.restore();
     }
 
-    function drawKeySignature(ctx, startX, yBottom, lineSpacing, keySig) {
+    function drawKeySignature(ctx, startX, yBottom, lineSpacing, keySig, clef = 'treble') {
       if (!keySig || !keySig.positions.length) return 0;
       const stepH = lineSpacing / 2, sym = keySig.type === '#' ? '♯' : '♭';
+      const offset = clef === 'bass' ? -2 : 0;
       ctx.save(); ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif';
-      keySig.positions.forEach((pos, idx) => ctx.fillText(sym, startX + idx * 7.5, yBottom - pos * stepH + 4));
+      keySig.positions.forEach((pos, idx) => ctx.fillText(sym, startX + idx * 7.5, yBottom - (pos + offset) * stepH + 4));
       ctx.restore(); return keySig.positions.length * 7.5 + 4;
     }
 
@@ -1440,8 +1463,10 @@
           if (isInteractiveCanvas) staffGeometry.push({ yBottom, lineSpacing, shift: st.shift, row: r, yMin: yBottom - lineSpacing * 6.5, yMax: yBottom + lineSpacing * 3.5 });
           ctx.fillStyle = '#334155'; ctx.font = 'bold 10px sans-serif'; ctx.fillText(st.label, 6, yBottom - 14);
           drawStaffLines(ctx, leftPad, yBottom, usableW, lineSpacing);
-          drawTrebleClef(ctx, leftPad + 14, yBottom, lineSpacing);
-          const keySigW = drawKeySignature(ctx, leftPad + 27, yBottom, lineSpacing, keySig);
+          const clefType = st.clef || 'treble';
+          if (clefType === 'bass') drawBassClef(ctx, leftPad + 14, yBottom, lineSpacing);
+          else drawTrebleClef(ctx, leftPad + 14, yBottom, lineSpacing);
+          const keySigW = drawKeySignature(ctx, leftPad + 27, yBottom, lineSpacing, keySig, clefType);
           if (r === 0) {
             ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px serif';
             const timeX = leftPad + 28 + keySigW;
@@ -1463,7 +1488,7 @@
               const color = isPlaying ? '#d97706' : (isSelected ? '#b45309' : '#0f172a');
               if (item.midi === null) { drawRest(ctx, noteX, yBottom, lineSpacing, item.eighths, isSelected); plottedItems.push({ ...item, x:noteX, y:yBottom - lineSpacing * 2, isNote:false, color }); }
               else {
-                const tm = item.midi + st.shift, info = getNoteDetails(tm, state.useFlats, keySig);
+                const tm = item.midi + st.shift, info = getNoteDetails(tm, state.useFlats, keySig, clefType);
                 const y = drawNoteHeadAndAccidental(ctx, info, noteX, yBottom, lineSpacing, color, item.eighths, isSelected);
                 plottedItems.push({ ...item, x:noteX, y, staffPos:info.staffPos, isNote:true, color });
                 if (st.isBb && state.showValvesScore) { ctx.fillStyle = color; ctx.font = 'bold 9px sans-serif'; ctx.fillText(getValveCode(tm), noteX - 7, yBottom + 18); }
@@ -1920,7 +1945,7 @@
 
     function handleStaffToggle(k, el) {
       state[k] = el.checked;
-      if (!state.showCStaff && !state.showBbStaff && !state.showEbStaff) { state[k] = true; el.checked = true; return; }
+      if (!state.showCStaff && !state.showBbStaff && !state.showEbStaff && !state.showTromboneStaff) { state[k] = true; el.checked = true; return; }
       refreshScore();
     }
 
@@ -1981,6 +2006,7 @@
       document.getElementById('showCStaffChk').addEventListener('change', e => handleStaffToggle('showCStaff', e.target));
       document.getElementById('showBbStaffChk').addEventListener('change', e => handleStaffToggle('showBbStaff', e.target));
       document.getElementById('showEbStaffChk').addEventListener('change', e => handleStaffToggle('showEbStaff', e.target));
+      document.getElementById('showTromboneStaffChk').addEventListener('change', e => handleStaffToggle('showTromboneStaff', e.target));
       document.getElementById('showValvesScoreChk').addEventListener('change', e => { state.showValvesScore = e.target.checked; refreshScore(); });
       document.getElementById('exportMidiBtn').addEventListener('click', exportVisibleStavesMidi);
       document.getElementById('exportPdfBtn').addEventListener('click', exportScoreAsPDF);
