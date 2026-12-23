@@ -2090,6 +2090,14 @@
       <h3 style="margin-top:0;">Steun NOTE-IFY STUDIO</h3>
       <p class="status-text" style="margin-bottom:16px;">Vind je deze app handig? Met een kleine bijdrage via PayPal help je de tool online en gratis te houden.</p>
       <div id="paypal-container-donate" style="min-height:48px;"></div>
+      <div id="paypal-fallback" class="hidden" style="margin-top:12px;">
+        <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=benzstur@gmail.com&currency_code=EUR" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#0070ba;color:#ffffff;text-decoration:none;border-radius:8px;padding:11px 16px;font-weight:700;font-size:0.9rem;box-shadow:0 2px 6px rgba(0,112,186,0.25);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 2.79A.859.859 0 0 1 5.79 2h6.885c2.28 0 3.963.537 5.002 1.595 1.005 1.024 1.378 2.472 1.109 4.303-.013.092-.029.185-.046.28-.565 3.164-2.587 4.77-6.012 4.77H9.955a.86.86 0 0 0-.848.726l-1.39 8.814a.641.641 0 0 1-.641.549zm2.36-10.315h2.72c2.164 0 3.635-1.01 4.027-3.17.163-.914.027-1.635-.404-2.142-.46-.541-1.318-.815-2.55-.815H8.95l-1.263 8.012a.64.64 0 0 1-.015.084l1.132-1.242a.86.86 0 0 1 .632-.727z"/>
+          </svg>
+          Doneer via PayPal
+        </a>
+      </div>
       <div style="margin-top:16px;text-align:right;">
         <button type="button" id="closeDonateBtn">Sluiten</button>
       </div>
@@ -2098,19 +2106,27 @@
 
   <script>
     (function() {
+      const HOSTED_BUTTON_ID = "JOUW_HOSTED_BUTTON_ID";
       let paypalButtonRendered = false;
       const openBtn = document.getElementById('openDonateBtn');
       const modal = document.getElementById('donateModal');
       const closeBtn = document.getElementById('closeDonateBtn');
+      const container = document.getElementById('paypal-container-donate');
+      const fallback = document.getElementById('paypal-fallback');
 
       if (openBtn && modal) {
         openBtn.addEventListener('click', () => {
           modal.classList.add('open');
-          if (!paypalButtonRendered && window.paypal && paypal.HostedButtons) {
+          const hasRealId = HOSTED_BUTTON_ID && HOSTED_BUTTON_ID !== "JOUW_HOSTED_BUTTON_ID";
+          if (hasRealId && !paypalButtonRendered && window.paypal && paypal.HostedButtons) {
             paypal.HostedButtons({
-              hostedButtonId: "JOUW_HOSTED_BUTTON_ID"
+              hostedButtonId: HOSTED_BUTTON_ID
             }).render("#paypal-container-donate");
             paypalButtonRendered = true;
+            if (fallback) fallback.classList.add('hidden');
+          } else if (!hasRealId) {
+            if (container) container.style.minHeight = '0';
+            if (fallback) fallback.classList.remove('hidden');
           }
         });
       }
