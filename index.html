@@ -1455,7 +1455,7 @@
       const totalHeight = Math.max(150, topMargin + totalRows * rowHeight + 16);
       const ctx = setupHiDPICanvas(targetCanvas, parentW, totalHeight, false);
       ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, parentW, totalHeight);
-      const leftPad = 62, usableW = parentW - leftPad - 14, barW = usableW / barsPerRow;
+      const leftPad = 86, usableW = parentW - leftPad - 14, barW = usableW / barsPerRow;
       for (let r = 0; r < totalRows; r++) {
         const rowTop = topMargin + r * rowHeight;
         staves.forEach((st, sIdx) => {
