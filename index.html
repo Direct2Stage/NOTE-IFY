@@ -133,7 +133,7 @@
     }
     .start-hero p { margin: 0 auto 32px; max-width: 620px; color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
 
-    .start-choices-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; text-align: left; }
+    .start-choices-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; text-align: left; }
     .choice-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
       padding: 24px 20px; cursor: pointer; display: flex; flex-direction: column;
@@ -158,9 +158,16 @@
     .card-upload:hover .choice-cta { background: var(--accent-purple); color: #fff; }
     .card-keys .choice-cta { background: var(--accent-green-soft); color: var(--accent-green); }
     .card-keys:hover .choice-cta { background: var(--accent-green); color: #fff; }
-    .card-lazy .choice-icon { background: var(--accent-amber-soft); }
-    .card-lazy .choice-cta { background: var(--accent-amber-soft); color: var(--accent-amber); }
-    .card-lazy:hover .choice-cta { background: var(--accent-amber); color: #fff; }
+    .choice-card.card-lazy { text-decoration: none; color: inherit; background: #f1f5f9; border-color: #cbd5e1; }
+    .choice-card.card-lazy:hover { background: #e2e8f0; border-color: #94a3b8; }
+    .card-lazy .choice-icon { background: #ffffff; }
+    .card-lazy .choice-cta { background: #ffffff; color: #334155; }
+    .card-lazy:hover .choice-cta { background: #334155; color: #fff; }
+    .choice-card.card-grepen { text-decoration: none; color: inherit; background: #f1f5f9; border-color: #cbd5e1; }
+    .choice-card.card-grepen:hover { background: #e2e8f0; border-color: #94a3b8; }
+    .card-grepen .choice-icon { background: #ffffff; }
+    .card-grepen .choice-cta { background: #ffffff; color: #1e293b; }
+    .card-grepen:hover .choice-cta { background: #1e293b; color: #fff; }
 
     /* Mode navigation */
     .mode-nav-bar {
@@ -347,10 +354,18 @@
         <a href="https://direct2stage.github.io/LazyProducerPro/" target="_blank" rel="noopener noreferrer" class="choice-card card-lazy">
           <div>
             <div class="choice-icon">🎛️</div>
-            <h3>Lazy Producer Pro</h3>
+            <h3>Extra Feature: Lazy Producer Pro</h3>
             <p data-i18n="choiceLazyDesc">Open Lazy Producer Pro in a new tab for quick music production tools and workflows.</p>
           </div>
           <div class="choice-cta" data-i18n="choiceLazyCta">Open Lazy Producer Pro ↗</div>
+        </a>
+        <a href="grepen.html" class="choice-card card-grepen">
+          <div>
+            <div class="choice-icon">🎺</div>
+            <h3 data-i18n="choiceGrepenTitle">Extra Feature: Fingerings</h3>
+            <p data-i18n="choiceGrepenDesc">See how to play notes and chords on each instrument.</p>
+          </div>
+          <div class="choice-cta" data-i18n="choiceGrepenCta">Open Fingerings →</div>
         </a>
       </div>
     </section>
@@ -742,6 +757,7 @@
         choiceSingTitle: 'Sing / Play Live', choiceSingDesc: 'Sing your melody or play live on your real trumpet or saxophone along with the metronome beat (YIN engine, vocal range filter & Auto-Tune).', choiceSingCta: 'Go to Sing / Play Live →',
         choiceUploadTitle: 'Upload Audio', choiceUploadDesc: 'Upload an existing audio file (<strong>MP3, WAV, M4A, OGG</strong>) from your phone or computer and convert it into sheet music.', choiceUploadCta: 'Go to Upload Audio →',
         choiceKeysTitle: 'Play on Keys', choiceKeysDesc: 'Play on the interactive piano keyboard with 10 different instrument sounds, view trumpet valve fingerings, and record in time.', choiceKeysCta: 'Go to Play on Keys →', choiceLazyDesc: 'Open Lazy Producer Pro in a new tab for quick music production tools and workflows.', choiceLazyCta: 'Open Lazy Producer Pro ↗',
+        choiceGrepenTitle: 'Extra Feature: Fingerings', choiceGrepenDesc: 'See how to play notes and chords on each instrument.', choiceGrepenCta: 'Open Fingerings →',
         backToStart: '← Start Menu', tabSing: '🎤 Sing / Live', tabUpload: '📁 Upload Audio', tabKeys: '🎹 Play on Keys',
         liveToggleShow: '▸ Live Mini-Staves (Show)', liveToggleHide: '▾ Live Mini-Staves (Hide)',
         staffPiano: '🎹 Piano (C)', concertPitch: 'Concert Pitch', staffBb: '🎺 Trumpet (B♭)', valvesLabel: 'Valves:', valveOpen: 'Open (0)',

@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrument-grepen &amp; Toonladders Opzoek-app</title>
+    <style>
+        /* =====================================================================
+           1. DESIGN TOKENS & RESET (100% INLINE, NO EXTERNAL CDNs)
+           ===================================================================== */
+        :root {
+            --bg-main: #0b1120;
+            --bg-header: rgba(11, 17, 32, 0.92);
+            --bg-card: #111827;
+            --bg-card-elevated: #1e293b;
+            --bg-input: #0f172a;
+            --border-subtle: #334155;
+            --border-dim: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-sky: #38bdf8;
+            --accent-sky-soft: rgba(56, 189, 248, 0.14);
+            --accent-emerald: #10b981;
+            --accent-emerald-soft: rgba(16, 185, 129, 0.18);
+            --accent-amber: #f59e0b;
+            --accent-amber-soft: rgba(245, 158, 11, 0.16);
+            --accent-danger: #ef4444;
+            --accent-danger-soft: rgba(239, 68, 68, 0.15);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        button, select, input {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* =====================================================================
+           2. HEADER (STICKY)
+           ===================================================================== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: var(--bg-header);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 10px 14px;
+        }
+
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--accent-sky), var(--accent-emerald));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+        }
+
+        .brand-text {
+            min-width: 0;
+        }
+
+        .brand-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        /* =====================================================================
+           3. BUTTONS & CONTROLS
+           ===================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 40px;
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card-elevated);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.16s ease, border-color 0.16s ease, transform 0.08s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:hover {
+            background: #273549;
+            border-color: #475569;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-sky {
+            background: var(--accent-sky-soft);
+            border-color: rgba(56, 189, 248, 0.45);
+            color: var(--accent-sky);
+        }
+        .btn-sky:hover {
+            background: rgba(56, 189, 248, 0.24);
+        }
+
+        .btn-emerald {
+            background: var(--accent-emerald);
+            border-color: var(--accent-emerald);
+            color: #052e16;
+            font-weight: 800;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+        }
+        .btn-emerald:hover {
+            background: #34d399;
+            border-color: #34d399;
+        }
+
+        .btn-danger {
+            background: var(--accent-danger-soft);
+            border-color: rgba(239, 68, 68, 0.35);
+            color: #fca5a5;
+            min-width: 40px;
+            padding: 8px;
+        }
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.28);
+        }
+
+        .segmented {
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .seg-btn {
+            min-height: 34px;
+            padding: 6px 11px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .seg-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .seg-btn.active {
+            background: var(--accent-sky);
+            color: #0b1120;
+        }
+
+        .chip-btn {
+            min-height: 38px;
+            padding: 6px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-input);
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .chip-btn:hover {
+            border-color: #64748b;
+            color: var(--text-primary);
+        }
+
+        .chip-btn.active {
+            background: var(--accent-emerald-soft);
+            border-color: var(--accent-emerald);
+            color: #6ee7b7;
+        }
+
+        .chip-btn.active-sky {
+            background: var(--accent-sky-soft);
+            border-color: var(--accent-sky);
+            color: #7dd3fc;
+        }
+
+        .select-control, .text-input {
+            min-height: 40px;
+            padding: 8px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-input);
+            color: var(--text-primary);
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .select-control:focus, .text-input:focus {
+            border-color: var(--accent-sky);
+        }
+
+        /* =====================================================================
+           4. LAYOUT & CARDS
+           ===================================================================== */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 18px 14px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .hero {
+            text-align: center;
+            max-width: 720px;
+            margin: 6px auto 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--accent-sky-soft);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: var(--accent-sky);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: clamp(22px, 4vw, 34px);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .hero p {
+            font-size: 14px;
+            color: var(--text-muted);
+            max-width: 600px;
+        }
+
+        .section-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border-dim);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-count {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Responsive Grids: Mobile 1 col, Tablet 2 cols, Desktop 3-4 cols */
+        .instrument-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .presets-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding: 22px 20px 48px;
+            }
+            .instrument-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .presets-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .instrument-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .presets-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .workspace-grid {
+                grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+                align-items: start;
+            }
+        }
+
+        @media (min-width: 1220px) {
+            .instrument-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Instrument Card */
+        .inst-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            min-height: 74px;
+            padding: 12px 14px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-card-elevated);
+            border: 1px solid var(--border-subtle);
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease;
+        }
+
+        .inst-card:hover {
+            border-color: var(--accent-sky);
+            background: #223047;
+            transform: translateY(-1px);
+        }
+
+        .inst-card:active {
+            transform: scale(0.985);
+        }
+
+        .inst-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .inst-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .inst-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .inst-sub {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+            line-height: 1.3;
+        }
+
+        /* Saved Preset Card */
+        .preset-card {
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .preset-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .preset-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .preset-meta {
+            font-size: 12px;
+            color: var(--accent-sky);
+            margin-top: 2px;
+        }
+
+        .empty-text {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* =====================================================================
+           5. INTERACTIVE PIANO KEYBOARD (C4–C6, 2 OCTAVES)
+           ===================================================================== */
+        .piano-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 6px;
+        }
+
+        .piano-keys {
+            position: relative;
+            display: flex;
+            height: 170px;
+            min-width: 720px;
+            user-select: none;
+            background: #020617;
+            border-radius: var(--radius-md);
+            padding: 6px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .white-key {
+            position: relative;
+            flex: 1;
+            height: 100%;
+            background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 1px solid #94a3b8;
+            border-radius: 0 0 8px 8px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 10px;
+            color: #0f172a;
+            font-size: 11px;
+            font-weight: 800;
+            transition: background 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .white-key:hover {
+            background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+        }
+
+        .white-key.in-selection {
+            background: linear-gradient(180deg, #6ee7b7 0%, #10b981 100%);
+            color: #052e16;
+            border-color: #059669;
+        }
+
+        .white-key.is-root {
+            background: linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 100%);
+            color: #082f49;
+            border-color: #0284c7;
+        }
+
+        .white-key.playing {
+            animation: keyPulse 0.35s ease;
+            box-shadow: inset 0 0 0 3px #f8fafc, 0 0 18px rgba(16, 185, 129, 0.85);
+            background: linear-gradient(180deg, #a7f3d0 0%, #10b981 100%) !important;
+        }
+
+        .black-key {
+            position: absolute;
+            top: 6px;
+            width: 32px;
+            height: 62%;
+            background: linear-gradient(180deg, #334155 0%, #0f172a 100%);
+            border: 1px solid #020617;
+            border-radius: 0 0 6px 6px;
+            z-index: 5;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 6px;
+            color: #e2e8f0;
+            font-size: 8.5px;
+            font-weight: 700;
+            line-height: 1.05;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+            transform: translateX(-50%);
+            transition: background 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .black-key:hover {
+            background: linear-gradient(180deg, #475569 0%, #1e293b 100%);
+        }
+
+        .black-key.in-selection {
+            background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+            color: #022c22;
+        }
+
+        .black-key.is-root {
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            color: #082f49;
+        }
+
+        .black-key.playing {
+            animation: keyPulse 0.35s ease;
+            box-shadow: 0 0 16px rgba(16, 185, 129, 0.9);
+            background: linear-gradient(180deg, #6ee7b7 0%, #059669 100%) !important;
+        }
+
+        @keyframes keyPulse {
+            0% { transform: scale(0.98); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .black-key.playing {
+            animation: blackKeyPulse 0.35s ease;
+        }
+
+        @keyframes blackKeyPulse {
+            0% { transform: translateX(-50%) scale(0.96); }
+            50% { transform: translateX(-50%) scale(1.03); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+
+        /* =====================================================================
+           6. CONTROLS BAR & DIAGRAM
+           ===================================================================== */
+        .controls-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .controls-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .sub-panel {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-dim);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sub-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+        }
+
+        .sub-label.highlight {
+            color: var(--accent-sky);
+        }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .diagram-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border-dim);
+        }
+
+        .diagram-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .diagram-sub {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .diagram-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 240px;
+            padding: 8px 4px;
+        }
+
+        .diagram-scroll svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Info Sidebar */
+        .info-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .note-badge {
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            background: var(--accent-emerald-soft);
+            color: #6ee7b7;
+        }
+
+        .note-badge.root {
+            border-color: rgba(56, 189, 248, 0.45);
+            background: var(--accent-sky-soft);
+            color: #7dd3fc;
+        }
+
+        .info-box {
+            background: var(--bg-input);
+            border: 1px solid var(--border-dim);
+            border-radius: var(--radius-md);
+            padding: 12px;
+        }
+
+        .info-box-title {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .info-box-title.tip {
+            color: var(--accent-amber);
+        }
+
+        .info-box p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* =====================================================================
+           7. MODAL & TOAST
+           ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card-elevated);
+            color: var(--text-primary);
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 70;
+            background: var(--accent-emerald);
+            color: #052e16;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 10px 28px rgba(16, 185, 129, 0.4);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY HEADER -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">🎵</div>
+                <div class="brand-text">
+                    <div id="headerTitle" class="brand-title">Instrument-grepen &amp; Toonladders</div>
+                    <div id="headerSubtitle" class="brand-subtitle">Kies een instrument om te starten</div>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="segmented" role="group" aria-label="Language switcher">
+                    <button type="button" class="seg-btn" data-lang="nl">NL</button>
+                    <button type="button" class="seg-btn" data-lang="en">EN</button>
+                </div>
+                <button type="button" id="backBtn" class="btn hidden">
+                    <span>←</span><span id="backLabel">Kies ander instrument</span>
+                </button>
+                <button type="button" id="saveBtn" class="btn btn-sky hidden">
+                    <span>💾</span><span id="saveLabel">Opslaan</span>
+                </button>
+                <button type="button" id="playBtn" class="btn btn-emerald hidden">
+                    <span>🔊</span><span id="playLabel">Speel af</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- LANDING / START SCREEN -->
+    <main id="landingView" class="container">
+        <section class="hero">
+            <div id="heroBadge" class="hero-badge">25 instrumenten • Interactieve piano • Web Audio</div>
+            <h1 id="heroTitle">Welk instrument wil je opzoeken?</h1>
+            <p id="heroSubtitle">Selecteer een instrument om grepen, alternatieve/barré-akkoorden en toonladders visueel te bekijken en direct te horen hoe ze klinken.</p>
+        </section>
+
+        <!-- Saved Settings -->
+        <section class="card">
+            <div class="section-header">
+                <div class="section-title"><span>⭐</span><span id="savedHeading">Opgeslagen instellingen</span></div>
+                <button type="button" id="resumeBtn" class="btn btn-emerald hidden">
+                    <span>↺</span><span id="resumeLabel">Hervat laatste sessie</span>
+                </button>
+            </div>
+            <div id="savedPresetsGrid" class="presets-grid"></div>
+            <p id="noPresetsMsg" class="empty-text"></p>
+        </section>
+
+        <!-- String Instruments -->
+        <section>
+            <div class="section-header">
+                <div class="section-title"><span>🎸</span><span id="catSnaarTitle">Snaarinstrumenten</span></div>
+                <span id="catSnaarCount" class="section-count"></span>
+            </div>
+            <div id="gridSnaar" class="instrument-grid"></div>
+        </section>
+
+        <!-- Wind Instruments -->
+        <section>
+            <div class="section-header">
+                <div class="section-title"><span>🎷</span><span id="catBlaasTitle">Blaasinstrumenten</span></div>
+                <span id="catBlaasCount" class="section-count"></span>
+            </div>
+            <div id="gridBlaas" class="instrument-grid"></div>
+        </section>
+
+        <!-- Keys & Other -->
+        <section>
+            <div class="section-header">
+                <div class="section-title"><span>🎹</span><span id="catOverigTitle">Toetsen &amp; Overig</span></div>
+                <span id="catOverigCount" class="section-count"></span>
+            </div>
+            <div id="gridOverig" class="instrument-grid"></div>
+        </section>
+    </main>
+
+    <!-- WORKSPACE VIEW -->
+    <main id="workspaceView" class="container hidden">
+        <!-- 1. INTERACTIVE PIANO AT THE TOP (No helper text below) -->
+        <section class="card" aria-label="Piano Keyboard">
+            <div class="piano-scroll">
+                <div id="pianoContainer" class="piano-keys"></div>
+            </div>
+        </section>
+
+        <!-- 2. MODE & CONTROLS BAR -->
+        <section class="card">
+            <div class="controls-top">
+                <div class="controls-group">
+                    <button type="button" class="chip-btn" data-mode="single" id="modeSingleBtn">Enkele noot</button>
+                    <button type="button" class="chip-btn" data-mode="chord" id="modeChordBtn">Akkoorden</button>
+                    <button type="button" class="chip-btn" data-mode="scale" id="modeScaleBtn">Toonladders</button>
+                </div>
+
+                <div class="controls-group">
+                    <label id="tuningWrap" class="control-item hidden">
+                        <span id="tuningLabelText">Stemming</span>
+                        <select id="tuningSelect" class="select-control">
+                            <option value="standard">Standaard (EADGBE)</option>
+                            <option value="dropD">Drop D (DADGBE)</option>
+                            <option value="openG">Open G (DGDGBD)</option>
+                            <option value="dadgad">DADGAD</option>
+                            <option value="halfDown">Half omlaag (Eb)</option>
+                        </select>
+                    </label>
+
+                    <label id="capoWrap" class="control-item hidden">
+                        <span id="capoLabelText">Capo</span>
+                        <select id="capoSelect" class="select-control">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                        </select>
+                    </label>
+
+                    <div id="pitchWrap" class="segmented hidden">
+                        <button type="button" class="seg-btn" data-pitch="concert" id="pitchConcertBtn">Klinkend</button>
+                        <button type="button" class="seg-btn" data-pitch="written" id="pitchWrittenBtn">Geschreven</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="chordTypesPanel" class="sub-panel hidden">
+                <div id="chordTypesHeading" class="sub-label">Akkoordtype</div>
+                <div id="chordTypeButtons" class="chip-row"></div>
+            </div>
+
+            <div id="scaleTypesPanel" class="sub-panel hidden">
+                <div id="scaleTypesHeading" class="sub-label">Toonladder</div>
+                <div id="scaleTypeButtons" class="chip-row"></div>
+            </div>
+
+            <div id="voicingPanel" class="sub-panel hidden">
+                <div id="voicingHeading" class="sub-label highlight">Greep / Voicing (incl. Barré)</div>
+                <div id="voicingButtons" class="chip-row"></div>
+            </div>
+        </section>
+
+        <!-- 3. DIAGRAM + INFO -->
+        <section class="workspace-grid">
+            <div class="card">
+                <div class="diagram-header">
+                    <div>
+                        <div id="selectionTitle" class="diagram-title">C Majeur</div>
+                        <div id="selectionSubtitle" class="diagram-sub"></div>
+                    </div>
+                    <div class="segmented" role="group" aria-label="Orientation">
+                        <button type="button" class="seg-btn" data-orient="horizontal" id="orientHorizBtn">↔ Horizontaal</button>
+                        <button type="button" class="seg-btn" data-orient="vertical" id="orientVertBtn">↕ Verticaal</button>
+                    </div>
+                </div>
+                <div id="diagramContainer" class="diagram-scroll"></div>
+            </div>
+
+            <aside class="card info-stack">
+                <div>
+                    <div id="notesHeading" class="sub-label" style="margin-bottom:8px;">Noten &amp; Intervallen</div>
+                    <div id="notesBadgeList" class="badge-row"></div>
+                </div>
+                <div class="info-box">
+                    <div id="descHeading" class="info-box-title">Opbouw / Beschrijving</div>
+                    <p id="selectionDescription"></p>
+                </div>
+                <div class="info-box">
+                    <div class="info-box-title tip"><span>💡 </span><span id="tipHeading">Speeltip</span></div>
+                    <p id="playingTipText"></p>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <!-- SAVE PRESET MODAL -->
+    <div id="saveModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div id="modalTitle" class="modal-title">💾 Instellingen opslaan</div>
+                <button type="button" id="modalCloseBtn" class="modal-close" aria-label="Close">×</button>
+            </div>
+            <label for="presetNameInput" id="modalLabel" class="sub-label">Naam voor deze preset</label>
+            <input id="presetNameInput" type="text" maxlength="48" class="text-input">
+            <div id="presetSummary" class="empty-text"></div>
+            <div class="modal-footer">
+                <button type="button" id="modalCancelBtn" class="btn">Annuleren</button>
+                <button type="button" id="modalConfirmBtn" class="btn btn-emerald">Opslaan</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script>
+        (() => {
+            'use strict';
+
+            // =================================================================
+            // 1. MUSIC THEORY DATA & TRANSLATIONS
+            // =================================================================
+            const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+            const ENHARMONIC_SHORT = ['C', 'C#\nDb', 'D', 'D#\nEb', 'E', 'F', 'F#\nGb', 'G', 'G#\nAb', 'A', 'A#\nBb', 'B'];
+            const ENHARMONIC_LINE = ['C', 'C#/Db', 'D', 'D#/Eb', 'E', 'F', 'F#/Gb', 'G', 'G#/Ab', 'A', 'A#/Bb', 'B'];
+
+            const INTERVALS_I18N = {
+                nl: {
+                    0: '1 (Grondtoon)', 1: 'b2', 2: '2', 3: 'b3 (Kl. terts)', 4: '3 (Gr. terts)',
+                    5: '4 (Kwart)', 6: 'b5 (Tritonus)', 7: '5 (Kwint)', 8: '#5 / b6',
+                    9: '6 (Sext)', 10: 'b7 (Kl. sept.)', 11: '7 (Gr. sept.)', 12: '8 (Octaaf)', 14: '9 (None)'
+                },
+                en: {
+                    0: '1 (Root)', 1: 'b2', 2: '2', 3: 'b3 (Min 3rd)', 4: '3 (Maj 3rd)',
+                    5: '4 (4th)', 6: 'b5 (Tritone)', 7: '5 (5th)', 8: '#5 / b6',
+                    9: '6 (6th)', 10: 'b7 (Min 7th)', 11: '7 (Maj 7th)', 12: '8 (Octave)', 14: '9 (9th)'
+                }
+            };
+
+            const I18N = {
+                nl: {
+                    appTitle: 'Instrument-grepen & Toonladders',
+                    appSubtitle: 'Kies een instrument om te starten',
+                    backBtn: 'Kies ander instrument',
+                    saveBtn: 'Opslaan',
+                    playBtn: 'Speel af',
+                    heroBadge: '25 instrumenten • Interactieve piano • Web Audio',
+                    heroTitle: 'Welk instrument wil je opzoeken?',
+                    heroSubtitle: 'Selecteer een instrument om grepen, alternatieve/barré-akkoorden en toonladders visueel te bekijken en direct te horen hoe ze klinken.',
+                    savedHeading: 'Opgeslagen instellingen',
+                    resumePrefix: 'Hervat laatste sessie',
+                    noPresets: 'Nog geen opgeslagen presets. Kies een instrument en klik bovenaan op Opslaan.',
+                    catSnaar: 'Snaarinstrumenten',
+                    catBlaas: 'Blaasinstrumenten',
+                    catOverig: 'Toetsen & Overig',
+                    count: (n) => `${n} instrumenten`,
+                    modeSingle: 'Enkele noot',
+                    modeChord: 'Akkoorden',
+                    modeScale: 'Toonladders',
+                    tuning: 'Stemming',
+                    capo: 'Capo',
+                    pitchConcert: 'Klinkend',
+                    pitchWritten: 'Geschreven',
+                    chordTypeHeading: 'Akkoordtype',
+                    scaleTypeHeading: 'Toonladder',
+                    voicingHeading: 'Greep / Voicing (incl. Barré)',
+                    voicingOpen: 'Open / Laag',
+                    voicingBarreE: (f) => `Barré (E-vorm, fret ${f})`,
+                    voicingBarreA: (f) => `Barré (A-vorm, fret ${f})`,
+                    barreLabel: 'BARRÉ (1)',
+                    orientHoriz: '↔ Horizontaal',
+                    orientVert: '↕ Verticaal',
+                    notesHeading: 'Noten & Intervallen',
+                    descHeading: 'Opbouw / Beschrijving',
+                    tipHeading: 'Speeltip',
+                    singleDesc: 'Enkele geselecteerde noot. Klik op de piano of op Speel af om de klank te horen.',
+                    slideTitle: (p, n) => `Schuifpositie ${p} (${n})`,
+                    blow: 'Blazen',
+                    draw: 'Zuigen',
+                    openBtn: 'Openen',
+                    delTitle: 'Verwijder',
+                    modalTitle: '💾 Instellingen opslaan',
+                    modalLabel: 'Naam voor deze preset',
+                    modalPlaceholder: 'Bijv. Gitaar Drop D - Capo 2',
+                    modalCancel: 'Annuleren',
+                    modalSave: 'Opslaan',
+                    toastSaved: 'Opgeslagen!',
+                    toastDeleted: 'Verwijderd',
+                    tuningStd: 'Standaard (EADGBE)',
+                    tuningDropD: 'Drop D (DADGBE)',
+                    tuningOpenG: 'Open G (DGDGBD)',
+                    tuningDadgad: 'DADGAD',
+                    tuningHalf: 'Half omlaag (Eb)',
+                    ding: 'DING'
+                },
+                en: {
+                    appTitle: 'Instrument Chords & Scales',
+                    appSubtitle: 'Choose an instrument to start',
+                    backBtn: 'Choose another instrument',
+                    saveBtn: 'Save',
+                    playBtn: 'Play',
+                    heroBadge: '25 instruments • Interactive piano • Web Audio',
+                    heroTitle: 'Which instrument would you like to explore?',
+                    heroSubtitle: 'Select an instrument to view fingerings, alternative/barre chords, and scales visually and hear how they sound.',
+                    savedHeading: 'Saved Settings',
+                    resumePrefix: 'Resume last session',
+                    noPresets: 'No saved presets yet. Pick an instrument and click Save at the top.',
+                    catSnaar: 'String Instruments',
+                    catBlaas: 'Wind Instruments',
+                    catOverig: 'Keys & Other',
+                    count: (n) => `${n} instruments`,
+                    modeSingle: 'Single Note',
+                    modeChord: 'Chords',
+                    modeScale: 'Scales',
+                    tuning: 'Tuning',
+                    capo: 'Capo',
+                    pitchConcert: 'Concert',
+                    pitchWritten: 'Written',
+                    chordTypeHeading: 'Chord Type',
+                    scaleTypeHeading: 'Scale',
+                    voicingHeading: 'Voicing / Shape (incl. Barre)',
+                    voicingOpen: 'Open / Low',
+                    voicingBarreE: (f) => `Barre (E-shape, fret ${f})`,
+                    voicingBarreA: (f) => `Barre (A-shape, fret ${f})`,
+                    barreLabel: 'BARRE (1)',
+                    orientHoriz: '↔ Horizontal',
+                    orientVert: '↕ Vertical',
+                    notesHeading: 'Notes & Intervals',
+                    descHeading: 'Formula / Description',
+                    tipHeading: 'Playing Tip',
+                    singleDesc: 'Single selected note. Click a piano key or Play to hear it.',
+                    slideTitle: (p, n) => `Slide Position ${p} (${n})`,
+                    blow: 'Blow',
+                    draw: 'Draw',
+                    openBtn: 'Open',
+                    delTitle: 'Delete',
+                    modalTitle: '💾 Save Settings',
+                    modalLabel: 'Name for this preset',
+                    modalPlaceholder: 'E.g. Guitar Drop D - Capo 2',
+                    modalCancel: 'Cancel',
+                    modalSave: 'Save',
+                    toastSaved: 'Saved!',
+                    toastDeleted: 'Deleted',
+                    tuningStd: 'Standard (EADGBE)',
+                    tuningDropD: 'Drop D (DADGBE)',
+                    tuningOpenG: 'Open G (DGDGBD)',
+                    tuningDadgad: 'DADGAD',
+                    tuningHalf: 'Half step down (Eb)',
+                    ding: 'DING'
+                }
+            };
+
+            const CHORDS = {
+                majeur: { nl: 'Majeur', en: 'Major', sym: '', iv: [0, 4, 7], descNl: 'Vrolijke, stabiele drieklank: 1 – 3 – 5.', descEn: 'Bright, stable triad: 1 – 3 – 5.' },
+                mineur: { nl: 'Mineur', en: 'Minor', sym: 'm', iv: [0, 3, 7], descNl: 'Melancholische drieklank met kleine terts: 1 – b3 – 5.', descEn: 'Melancholic triad with a minor third: 1 – b3 – 5.' },
+                '7':    { nl: '7', en: '7', sym: '7', iv: [0, 4, 7, 10], descNl: 'Blues- en jazzklank: 1 – 3 – 5 – b7.', descEn: 'Blues and jazz dominant sound: 1 – 3 – 5 – b7.' },
+                maj7:   { nl: 'Maj7', en: 'Maj7', sym: 'maj7', iv: [0, 4, 7, 11], descNl: 'Warm majeur septiemakkoord: 1 – 3 – 5 – 7.', descEn: 'Warm major seventh chord: 1 – 3 – 5 – 7.' },
+                m7:     { nl: 'm7', en: 'm7', sym: 'm7', iv: [0, 3, 7, 10], descNl: 'Zacht mineur septiemakkoord: 1 – b3 – 5 – b7.', descEn: 'Smooth minor seventh chord: 1 – b3 – 5 – b7.' },
+                dim:    { nl: 'dim', en: 'dim', sym: 'dim', iv: [0, 3, 6], descNl: 'Verminderd akkoord: 1 – b3 – b5.', descEn: 'Diminished triad: 1 – b3 – b5.' },
+                aug:    { nl: 'aug', en: 'aug', sym: 'aug', iv: [0, 4, 8], descNl: 'Overmatig akkoord: 1 – 3 – #5.', descEn: 'Augmented triad: 1 – 3 – #5.' },
+                sus2:   { nl: 'sus2', en: 'sus2', sym: 'sus2', iv: [0, 2, 7], descNl: 'Open klank zonder terts: 1 – 2 – 5.', descEn: 'Open sound without a third: 1 – 2 – 5.' },
+                sus4:   { nl: 'sus4', en: 'sus4', sym: 'sus4', iv: [0, 5, 7], descNl: 'Zwevend akkoord: 1 – 4 – 5.', descEn: 'Suspended chord: 1 – 4 – 5.' },
+                '5':    { nl: '5 (Power)', en: '5 (Power)', sym: '5', iv: [0, 7], descNl: 'Krachtig power chord: 1 – 5.', descEn: 'Powerful rock chord: 1 – 5.' },
+                '6':    { nl: '6', en: '6', sym: '6', iv: [0, 4, 7, 9], descNl: 'Majeur zesakkoord: 1 – 3 – 5 – 6.', descEn: 'Major sixth chord: 1 – 3 – 5 – 6.' },
+                m6:     { nl: 'm6', en: 'm6', sym: 'm6', iv: [0, 3, 7, 9], descNl: 'Mineur zesakkoord: 1 – b3 – 5 – 6.', descEn: 'Minor sixth chord: 1 – b3 – 5 – 6.' },
+                add9:   { nl: 'add9', en: 'add9', sym: 'add9', iv: [0, 4, 7, 14], descNl: 'Majeur met none: 1 – 3 – 5 – 9.', descEn: 'Major triad with ninth: 1 – 3 – 5 – 9.' }
+            };
+
+            const SCALES = {
+                majeur:         { nl: 'Majeur', en: 'Major', iv: [0, 2, 4, 5, 7, 9, 11], descNl: 'Klassieke majeur toonladder (H-H-½-H-H-H-½).', descEn: 'Classic major scale (W-W-H-W-W-W-H).' },
+                natuurlijk_min: { nl: 'Natuurlijk Mineur', en: 'Natural Minor', iv: [0, 2, 3, 5, 7, 8, 10], descNl: 'Natuurlijke mineurladder (H-½-H-H-½-H-H).', descEn: 'Natural minor scale (W-H-W-W-H-W-W).' },
+                harmonisch_min: { nl: 'Harmonisch Mineur', en: 'Harmonic Minor', iv: [0, 2, 3, 5, 7, 8, 11], descNl: 'Mineur met verhoogde 7e trap.', descEn: 'Minor scale with raised 7th degree.' },
+                penta_maj:      { nl: 'Pentatonisch Majeur', en: 'Major Pentatonic', iv: [0, 2, 4, 7, 9], descNl: '5-tonige opbeurende toonladder.', descEn: '5-note uplifting scale.' },
+                penta_min:      { nl: 'Pentatonisch Mineur', en: 'Minor Pentatonic', iv: [0, 3, 5, 7, 10], descNl: 'Populair voor pop-, rock- en bluessolo’s.', descEn: 'Popular for pop, rock, and blues solos.' },
+                blues:          { nl: 'Blues', en: 'Blues', iv: [0, 3, 5, 6, 7, 10], descNl: 'Mineur pentatonisch met blue note (b5).', descEn: 'Minor pentatonic with blue note (b5).' },
+                dorisch:        { nl: 'Dorisch', en: 'Dorian', iv: [0, 2, 3, 5, 7, 9, 10], descNl: 'Mineur met grote sext (6), veel in jazz & funk.', descEn: 'Minor mode with major 6th, great for jazz & funk.' },
+                mixolydisch:    { nl: 'Mixolydisch', en: 'Mixolydian', iv: [0, 2, 4, 5, 7, 9, 10], descNl: 'Majeur met kleine septiem (b7).', descEn: 'Major mode with flat 7th.' }
+            };
+
+            const GUITAR_TUNINGS = {
+                standard: [40, 45, 50, 55, 59, 64],
+                dropD:    [38, 45, 50, 55, 59, 64],
+                openG:    [38, 43, 50, 55, 59, 62],
+                dadgad:   [38, 45, 50, 55, 57, 62],
+                halfDown: [39, 44, 49, 54, 58, 63]
+            };
+
+            // 25 Instruments
+            const INSTRUMENTS = {
+                // === STRINGS (10) ===
+                gitaar: {
+                    cat: 'snaar', icon: '🎸', poly: true, audio: 'pluck',
+                    nl: 'Gitaar', en: 'Guitar',
+                    subNl: '6-snarig • E - A - D - G - B - E', subEn: '6-string • E - A - D - G - B - E',
+                    tuning: [40, 45, 50, 55, 59, 64], names: ['E', 'A', 'D', 'G', 'B', 'E'],
+                    tipNl: 'Gebruik de Greep/Voicing-knoppen voor open akkoorden en barré-grepen (wijsvinger over alle snaren).',
+                    tipEn: 'Use the Voicing buttons to switch between open chords and barre chords (index finger across strings).'
+                },
+                ukelele: {
+                    cat: 'snaar', icon: '🪕', poly: true, audio: 'pluck',
+                    nl: 'Ukelele', en: 'Ukulele',
+                    subNl: '4-snarig • G - C - E - A', subEn: '4-string • G - C - E - A',
+                    tuning: [67, 60, 64, 69], names: ['G', 'C', 'E', 'A'],
+                    tipNl: 'Druk de snaren vlak achter de fretdraad in voor een heldere, zuivere klank.',
+                    tipEn: 'Press just behind the fret wires for a clear, clean tone.'
+                },
+                bariton_ukelele: {
+                    cat: 'snaar', icon: '🎸', poly: true, audio: 'pluck',
+                    nl: 'Bariton Ukelele', en: 'Baritone Ukulele',
+                    subNl: '4-snarig • D - G - B - E', subEn: '4-string • D - G - B - E',
+                    tuning: [50, 55, 59, 64], names: ['D', 'G', 'B', 'E'],
+                    tipNl: 'Dezelfde stemming als de hoogste 4 snaren van een gitaar.',
+                    tipEn: 'Same tuning as the top 4 strings of a guitar.'
+                },
+                bas: {
+                    cat: 'snaar', icon: '🎸', poly: false, audio: 'bass',
+                    nl: 'Basgitaar (4-snarig)', en: 'Bass Guitar (4-string)',
+                    subNl: '4-snarig • E - A - D - G', subEn: '4-string • E - A - D - G',
+                    tuning: [28, 33, 38, 43], names: ['E', 'A', 'D', 'G'],
+                    tipNl: 'Focus op grondtonen en kwinten; demp ongebruikte snaren met je rechterhand.',
+                    tipEn: 'Focus on roots and fifths; mute unused strings with your plucking hand.'
+                },
+                bas5: {
+                    cat: 'snaar', icon: '🎸', poly: false, audio: 'bass',
+                    nl: '5-snarige Bas', en: '5-string Bass',
+                    subNl: '5-snarig • B - E - A - D - G', subEn: '5-string • B - E - A - D - G',
+                    tuning: [23, 28, 33, 38, 43], names: ['B', 'E', 'A', 'D', 'G'],
+                    tipNl: 'De lage B-snaar geeft extra diepte tot aan de lage B zonder omstemmen.',
+                    tipEn: 'The low B string adds deep range down to low B without retuning.'
+                },
+                mandoline: {
+                    cat: 'snaar', icon: '🎻', poly: true, audio: 'pluck',
+                    nl: 'Mandoline', en: 'Mandolin',
+                    subNl: '4-dubbelsnarig • G - D - A - E', subEn: '4-course • G - D - A - E',
+                    tuning: [55, 62, 69, 76], names: ['G', 'D', 'A', 'E'],
+                    tipNl: 'Gestemd in kwinten net als een viool, maar met fretten.',
+                    tipEn: 'Tuned in fifths like a violin, with frets for easy chords.'
+                },
+                banjo: {
+                    cat: 'snaar', icon: '🪕', poly: true, audio: 'pluck',
+                    nl: '5-snarige Banjo', en: '5-string Banjo',
+                    subNl: '5-snarig • Open G (g-D-G-B-D)', subEn: '5-string • Open G (g-D-G-B-D)',
+                    tuning: [67, 50, 55, 59, 62], names: ['g', 'D', 'G', 'B', 'D'],
+                    tipNl: 'De korte 5e snaar (g) werkt als dronesnaar voor de typische bluegrass-sound.',
+                    tipEn: 'The short 5th string (g) acts as a drone for the classic bluegrass sound.'
+                },
+                viool: {
+                    cat: 'snaar', icon: '🎻', poly: false, audio: 'bowed',
+                    nl: 'Viool', en: 'Violin',
+                    subNl: '4-snarig • G - D - A - E (fretloos)', subEn: '4-string • G - D - A - E (fretless)',
+                    tuning: [55, 62, 69, 76], names: ['G', 'D', 'A', 'E'],
+                    tipNl: 'Fretloos: luister goed naar de intonatie bij elke halve-toonpositie.',
+                    tipEn: 'Fretless: listen closely to intonation for each half-step position.'
+                },
+                altviool: {
+                    cat: 'snaar', icon: '🎻', poly: false, audio: 'bowed',
+                    nl: 'Altviool', en: 'Viola',
+                    subNl: '4-snarig • C - G - D - A (fretloos)', subEn: '4-string • C - G - D - A (fretless)',
+                    tuning: [48, 55, 62, 69], names: ['C', 'G', 'D', 'A'],
+                    tipNl: 'Een kwint lager dan de viool voor een warme, diepe middenstem.',
+                    tipEn: 'A fifth lower than the violin for a warm, rich middle voice.'
+                },
+                cello: {
+                    cat: 'snaar', icon: '🎻', poly: false, audio: 'bowed',
+                    nl: 'Cello', en: 'Cello',
+                    subNl: '4-snarig • C - G - D - A (laag)', subEn: '4-string • C - G - D - A (low)',
+                    tuning: [36, 43, 50, 57], names: ['C', 'G', 'D', 'A'],
+                    tipNl: 'Een octaaf lager dan de altviool; houd de linkerhand ontspannen.',
+                    tipEn: 'An octave lower than the viola; keep your left hand relaxed.'
+                },
+
+                // === WIND (11) ===
+                blokfluit: {
+                    cat: 'blaas', icon: '🪈', poly: false, audio: 'wind', windType: 'holes', transpose: 0, holes: 7,
+                    nl: 'Blokfluit', en: 'Recorder',
+                    subNl: 'C-stemming • 7 gaten', subEn: 'C tuning • 7 holes',
+                    tipNl: 'Sluit de gaten af met het zachte vlees van je vingers, niet met de toppen.',
+                    tipEn: 'Cover the holes with the flat pads of your fingers.'
+                },
+                dwarsfluit: {
+                    cat: 'blaas', icon: '🪈', poly: false, audio: 'wind', windType: 'holes', transpose: 0, holes: 7,
+                    nl: 'Dwarsfluit', en: 'Flute',
+                    subNl: 'C-stemming • Boehm-systeem', subEn: 'C tuning • Boehm system',
+                    tipNl: 'Richt een smalle, gerichte luchtstroom over de rand van het mondgat.',
+                    tipEn: 'Direct a focused airstream across the embouchure hole edge.'
+                },
+                altsaxofoon: {
+                    cat: 'blaas', icon: '🎷', poly: false, audio: 'wind', windType: 'holes', transpose: 9, holes: 6,
+                    nl: 'Altsaxofoon (Es)', en: 'Alto Saxophone (Eb)',
+                    subNl: 'Es-stemming • Transpositie (+9)', subEn: 'Eb tuning • Transposition (+9)',
+                    tipNl: 'Een klinkende C staat geschreven als een A op de altsaxofoon.',
+                    tipEn: 'A concert C is written as an A on alto saxophone.'
+                },
+                tenorsaxofoon: {
+                    cat: 'blaas', icon: '🎷', poly: false, audio: 'wind', windType: 'holes', transpose: 2, holes: 6,
+                    nl: 'Tenorsaxofoon (Bes)', en: 'Tenor Saxophone (Bb)',
+                    subNl: 'Bes-stemming • Transpositie (+2)', subEn: 'Bb tuning • Transposition (+2)',
+                    tipNl: 'Een klinkende C staat geschreven als een D op de tenorsaxofoon.',
+                    tipEn: 'A concert C is written as a D on tenor saxophone.'
+                },
+                klarinet: {
+                    cat: 'blaas', icon: '🎶', poly: false, audio: 'wind', windType: 'holes', transpose: 2, holes: 7,
+                    nl: 'Klarinet (Bes)', en: 'Clarinet (Bb)',
+                    subNl: 'Bes-stemming • Transpositie (+2)', subEn: 'Bb tuning • Transposition (+2)',
+                    tipNl: 'Zorg dat alle ringen rond de toongaten volledig luchtdicht afsluiten.',
+                    tipEn: 'Make sure all tone hole rings are completely sealed.'
+                },
+                trompet: {
+                    cat: 'blaas', icon: '🎺', poly: false, audio: 'brass', windType: 'valves', transpose: 2,
+                    nl: 'Trompet (Bes)', en: 'Trumpet (Bb)',
+                    subNl: 'Bes-stemming • 3 ventielen (+2)', subEn: 'Bb tuning • 3 valves (+2)',
+                    tipNl: 'Druk de ventielen recht naar beneden en pas lipspanning aan per register.',
+                    tipEn: 'Press valves straight down and adjust lip tension per register.'
+                },
+                hoorn: {
+                    cat: 'blaas', icon: '📯', poly: false, audio: 'brass', windType: 'valves', transpose: 7,
+                    nl: 'Hoorn (F)', en: 'French Horn (F)',
+                    subNl: 'F-stemming • 3 ventielen (+7)', subEn: 'F tuning • 3 valves (+7)',
+                    tipNl: 'Een klinkende C staat geschreven als een G op de F-hoorn.',
+                    tipEn: 'A concert C is written as a G on the F horn.'
+                },
+                euphonium: {
+                    cat: 'blaas', icon: '🎺', poly: false, audio: 'brass', windType: 'valves', transpose: 2,
+                    nl: 'Euphonium / Tuba', en: 'Euphonium / Tuba',
+                    subNl: 'Bes-stemming • 3 ventielen (+2)', subEn: 'Bb tuning • 3 valves (+2)',
+                    tipNl: 'Stevige ademsteun vanuit het middenrif houdt de lage tonen warm en stabiel.',
+                    tipEn: 'Steady diaphragmatic breath support keeps low notes warm and stable.'
+                },
+                trombone: {
+                    cat: 'blaas', icon: '🎺', poly: false, audio: 'brass', windType: 'slide', transpose: 0,
+                    nl: 'Schuiftrombone', en: 'Slide Trombone',
+                    subNl: 'C-stemming • Schuifposities 1 t/m 7', subEn: 'C tuning • Slide positions 1–7',
+                    tipNl: 'Beweeg de schuif snel en soepel tussen de 7 posities.',
+                    tipEn: 'Move the slide quickly and smoothly between the 7 positions.'
+                },
+                tin_whistle: {
+                    cat: 'blaas', icon: '🪈', poly: false, audio: 'wind', windType: 'holes', transpose: 0, holes: 6,
+                    nl: 'Tin Whistle (D)', en: 'Tin Whistle (D)',
+                    subNl: 'D-stemming • 6 vingergaten', subEn: 'D tuning • 6 finger holes',
+                    tipNl: 'Blaas zacht voor het lage octaaf en iets krachtiger voor het tweede octaaf.',
+                    tipEn: 'Blow gently for the lower octave and slightly firmer for the second.'
+                },
+                mondharmonica: {
+                    cat: 'blaas', icon: '🎼', poly: true, audio: 'wind', windType: 'harmonica', transpose: 0,
+                    nl: 'Mondharmonica (C)', en: 'Harmonica (C)',
+                    subNl: 'C-stemming • 10 gaten (Blazen/Zuigen)', subEn: 'C tuning • 10 holes (Blow/Draw)',
+                    tipNl: 'Blazen (↑) geeft een C-majeurakkoord; zuigen (↓) geeft G7/Dm7.',
+                    tipEn: 'Blow (↑) gives a C major chord; draw (↓) produces G7/Dm7.'
+                },
+
+                // === KEYS & OTHER (4) ===
+                piano: {
+                    cat: 'overig', icon: '🎹', poly: true, audio: 'piano', viewType: 'piano',
+                    nl: 'Piano', en: 'Piano',
+                    subNl: 'Klavier • C4 – C6', subEn: 'Keyboard • C4 – C6',
+                    tipNl: 'Gebruik het interactieve pianoklavier bovenaan om direct noten en akkoorden te horen.',
+                    tipEn: 'Use the interactive piano keyboard above to hear notes and chords instantly.'
+                },
+                accordeon: {
+                    cat: 'overig', icon: '🪗', poly: true, audio: 'wind', viewType: 'accordion',
+                    nl: 'Accordeon (Stradella-bassen)', en: 'Accordion (Stradella Bass)',
+                    subNl: 'Stradella-bassysteem (Linkerhand)', subEn: 'Stradella bass system (Left hand)',
+                    tipNl: 'Kolommen volgen de kwintencirkel; rijen spelen Grondtoon, Majeur, Mineur en 7.',
+                    tipEn: 'Columns follow the circle of fifths; rows play Root, Major, Minor, and 7th.'
+                },
+                kalimba: {
+                    cat: 'overig', icon: '🎶', poly: true, audio: 'bell', viewType: 'kalimba',
+                    nl: 'Kalimba (17 toetsen in C)', en: 'Kalimba (17-key C)',
+                    subNl: '17 lamellen • C-majeur stemming', subEn: '17 tines • C major tuning',
+                    tipNl: 'Tokkel de lamellen zachtjes naar beneden met de zijkanten van je duimen.',
+                    tipEn: 'Pluck the tines gently downward with the sides of your thumbs.'
+                },
+                handpan: {
+                    cat: 'overig', icon: '🥁', poly: true, audio: 'bell', viewType: 'handpan',
+                    nl: 'Handpan / Steeldrum', en: 'Handpan / Steeldrum',
+                    subNl: 'Circulair diagram • Centrale Ding', subEn: 'Circular layout • Central Ding',
+                    tipNl: 'Sla de toonvelden kort en licht aan met je vingertoppen.',
+                    tipEn: 'Strike the tone fields lightly and briefly so the metal resonates.'
+                }
+            };
+
+            // =================================================================
+            // 2. STATE & STORAGE
+            // =================================================================
+            const KEYS = {
+                lang: 'igto_v3_lang',
+                presets: 'igto_v3_presets',
+                lastUsed: 'igto_v3_last'
+            };
+
+            function safeGet(k, fallback) {
+                try {
+                    const v = localStorage.getItem(k);
+                    return v ? JSON.parse(v) : fallback;
+                } catch (e) {
+                    return fallback;
+                }
+            }
+            function safeSet(k, v) {
+                try {
+                    localStorage.setItem(k, JSON.stringify(v));
+                } catch (e) { /* ignore */ }
+            }
+
+            const state = {
+                lang: safeGet(KEYS.lang, 'nl') === 'en' ? 'en' : 'nl',
+                inst: null,
+                mode: 'chord',
+                rootPc: 0,
+                rootOct: 4,
+                chordType: 'majeur',
+                scaleType: 'majeur',
+                tuningKey: 'standard',
+                capo: 0,
+                pitch: 'concert',
+                orient: 'horizontal',
+                voicingIdx: 0,
+                audioCtx: null,
+                timers: []
+            };
+
+            const t = (k) => (I18N[state.lang] && I18N[state.lang][k] !== undefined ? I18N[state.lang][k] : I18N.nl[k]);
+            const instName = (key) => (INSTRUMENTS[key] ? (state.lang === 'en' ? INSTRUMENTS[key].en : INSTRUMENTS[key].nl) : '');
+            const instSub = (key) => (INSTRUMENTS[key] ? (state.lang === 'en' ? INSTRUMENTS[key].subEn : INSTRUMENTS[key].subNl) : '');
+            const instTip = (key) => (INSTRUMENTS[key] ? (state.lang === 'en' ? INSTRUMENTS[key].tipEn : INSTRUMENTS[key].tipNl) : '');
+
+            function getActiveIntervals() {
+                if (state.mode === 'single') return [0];
+                if (state.mode === 'chord') return (CHORDS[state.chordType] || CHORDS.majeur).iv;
+                return (SCALES[state.scaleType] || SCALES.majeur).iv;
+            }
+
+            function getActivePitchClasses() {
+                return getActiveIntervals().map(iv => (state.rootPc + iv) % 12);
+            }
+
+            function formatSummary(cfg) {
+                const r = NOTE_NAMES[cfg.rootPc] || 'C';
+                if (cfg.mode === 'single') return `${r}${cfg.rootOct || 4}`;
+                if (cfg.mode === 'chord') {
+                    const c = CHORDS[cfg.chordType] || CHORDS.majeur;
+                    return `${r} ${state.lang === 'en' ? c.en : c.nl}`;
+                }
+                const s = SCALES[cfg.scaleType] || SCALES.majeur;
+                return `${r} ${state.lang === 'en' ? s.en : s.nl}`;
+            }
+
+            function showToast(msg) {
+                const el = document.getElementById('toast');
+                el.textContent = msg;
+                el.classList.remove('hidden');
+                clearTimeout(el._t);
+                el._t = setTimeout(() => el.classList.add('hidden'), 2200);
+            }
+
+            // =================================================================
+            // 3. WEB AUDIO API SYNTHESIZER
+            // =================================================================
+            function getAudioCtx() {
+                if (!state.audioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) state.audioCtx = new AC();
+                }
+                if (state.audioCtx && state.audioCtx.state === 'suspended') {
+                    state.audioCtx.resume();
+                }
+                return state.audioCtx;
+            }
+
+            function midiToFreq(m) {
+                return 440 * Math.pow(2, (m - 69) / 12);
+            }
+
+            function clearPlaying() {
+                state.timers.forEach(clearTimeout);
+                state.timers = [];
+                document.querySelectorAll('.white-key.playing, .black-key.playing').forEach(el => el.classList.remove('playing'));
+            }
+
+            function pulsePianoKey(midi) {
+                const el = document.querySelector(`[data-midi="${midi}"]`);
+                if (!el) return;
+                el.classList.remove('playing');
+                void el.offsetWidth;
+                el.classList.add('playing');
+                const tid = setTimeout(() => el.classList.remove('playing'), 420);
+                state.timers.push(tid);
+            }
+
+            function playNote(midi, duration = 0.85, family = 'piano', delay = 0) {
+                const ctx = getAudioCtx();
+                if (!ctx) return;
+                const start = ctx.currentTime + delay;
+                const freq = midiToFreq(midi);
+
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                const filter = ctx.createBiquadFilter();
+
+                if (family === 'pluck') {
+                    osc.type = 'sawtooth';
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(2400, start);
+                    filter.frequency.exponentialRampToValueAtTime(520, start + duration);
+                    gain.gain.setValueAtTime(0.001, start);
+                    gain.gain.linearRampToValueAtTime(0.22, start + 0.012);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+                } else if (family === 'bass') {
+                    osc.type = 'triangle';
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(750, start);
+                    gain.gain.setValueAtTime(0.001, start);
+                    gain.gain.linearRampToValueAtTime(0.32, start + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + duration + 0.15);
+                } else if (family === 'bowed') {
+                    osc.type = 'sawtooth';
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(1600, start);
+                    const lfo = ctx.createOscillator();
+                    const lfoGain = ctx.createGain();
+                    lfo.frequency.value = 5.2;
+                    lfoGain.gain.value = 3.5;
+                    lfo.connect(lfoGain).connect(osc.frequency);
+                    lfo.start(start);
+                    lfo.stop(start + duration + 0.1);
+                    gain.gain.setValueAtTime(0.001, start);
+                    gain.gain.linearRampToValueAtTime(0.16, start + 0.14);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + duration + 0.1);
+                } else if (family === 'wind' || family === 'brass') {
+                    osc.type = family === 'brass' ? 'sawtooth' : 'triangle';
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(family === 'brass' ? 1900 : 1400, start);
+                    gain.gain.setValueAtTime(0.001, start);
+                    gain.gain.linearRampToValueAtTime(family === 'brass' ? 0.18 : 0.24, start + 0.07);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+                } else if (family === 'bell') {
+                    osc.type = 'sine';
+                    filter.type = 'allpass';
+                    gain.gain.setValueAtTime(0.001, start);
+                    gain.gain.linearRampToValueAtTime(0.28, start + 0.01);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + duration + 0.45);
+                } else {
+                    // piano
+                    osc.type = 'triangle';
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(2800, start);
+                    gain.gain.setValueAtTime(0.001, start);
+                    gain.gain.linearRampToValueAtTime(0.28, start + 0.01);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+                }
+
+                osc.frequency.setValueAtTime(freq, start);
+                osc.connect(filter).connect(gain).connect(ctx.destination);
+                osc.start(start);
+                osc.stop(start + duration + 0.5);
+
+                const tid = setTimeout(() => pulsePianoKey(midi), Math.round(delay * 1000));
+                state.timers.push(tid);
+            }
+
+            function playSelection() {
+                clearPlaying();
+                const inst = INSTRUMENTS[state.inst];
+                const family = inst ? inst.audio : 'piano';
+                const baseMidi = (state.rootOct + 1) * 12 + state.rootPc;
+                const iv = getActiveIntervals();
+
+                if (state.mode === 'single') {
+                    playNote(baseMidi, 0.9, family, 0);
+                } else if (state.mode === 'chord') {
+                    const strum = family === 'pluck' ? 0.055 : 0.035;
+                    iv.forEach((step, idx) => {
+                        const m = Math.min(84, baseMidi + step);
+                        playNote(m, 1.35, family, idx * strum);
+                    });
+                } else {
+                    iv.concat([12]).forEach((step, idx) => {
+                        const m = Math.min(84, baseMidi + step);
+                        playNote(m, 0.48, family, idx * 0.24);
+                    });
+                }
+            }
+
+            // =================================================================
+            // 4. PIANO KEYBOARD (C4 – C6)
+            // =================================================================
+            function buildPiano() {
+                const container = document.getElementById('pianoContainer');
+                container.innerHTML = '';
+                const whitePcs = [0, 2, 4, 5, 7, 9, 11];
+                const whites = [];
+                for (let m = 60; m <= 84; m++) {
+                    if (whitePcs.includes(m % 12)) whites.push(m);
+                }
+
+                whites.forEach((m) => {
+                    const pc = m % 12;
+                    const oct = Math.floor(m / 12) - 1;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'white-key';
+                    btn.dataset.midi = String(m);
+                    btn.dataset.pc = String(pc);
+                    btn.innerHTML = `<span>${NOTE_NAMES[pc]}${oct === 4 || oct === 5 || oct === 6 ? '' : ''}</span>`;
+                    btn.addEventListener('click', () => {
+                        state.rootPc = pc;
+                        state.rootOct = oct >= 6 ? 5 : oct;
+                        state.voicingIdx = 0;
+                        updateWorkspace();
+                        playNote(m, 0.7, INSTRUMENTS[state.inst]?.audio || 'piano', 0);
+                    });
+                    container.appendChild(btn);
+                });
+
+                const totalWhites = whites.length;
+                whites.forEach((m, idx) => {
+                    const pc = m % 12;
+                    if ([0, 2, 5, 7, 9].includes(pc) && m < 84) {
+                        const sharpMidi = m + 1;
+                        const sharpPc = sharpMidi % 12;
+                        const bBtn = document.createElement('button');
+                        bBtn.type = 'button';
+                        bBtn.className = 'black-key';
+                        bBtn.dataset.midi = String(sharpMidi);
+                        bBtn.dataset.pc = String(sharpPc);
+                        bBtn.style.left = `${((idx + 1) / totalWhites) * 100}%`;
+                        bBtn.innerHTML = ENHARMONIC_SHORT[sharpPc].replace('\n', '<br>');
+                        bBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            state.rootPc = sharpPc;
+                            state.rootOct = Math.floor(sharpMidi / 12) - 1;
+                            state.voicingIdx = 0;
+                            updateWorkspace();
+                            playNote(sharpMidi, 0.7, INSTRUMENTS[state.inst]?.audio || 'piano', 0);
+                        });
+                        container.appendChild(bBtn);
+                    }
+                });
+            }
+
+            function highlightPianoKeys() {
+                const pcs = getActivePitchClasses();
+                document.querySelectorAll('.white-key, .black-key').forEach(el => {
+                    const pc = Number(el.dataset.pc);
+                    el.classList.remove('in-selection', 'is-root');
+                    if (pc === state.rootPc) {
+                        el.classList.add('is-root');
+                    } else if (pcs.includes(pc)) {
+                        el.classList.add('in-selection');
+                    }
+                });
+            }
+
+            // =================================================================
+            // 5. VOICING & SVG DIAGRAM RENDERERS
+            // =================================================================
+            function getGuitarVoicings(openStrings, rootPc, chordKey) {
+                const pcs = (CHORDS[chordKey] || CHORDS.majeur).iv.map(iv => (rootPc + iv) % 12);
+                const list = [];
+
+                // 1. Open / Lowest position
+                const openFrets = openStrings.map(sm => {
+                    for (let f = 0; f <= 4; f++) {
+                        if (pcs.includes((sm + f) % 12)) return f;
+                    }
+                    return -1;
+                });
+                list.push({
+                    label: t('voicingOpen'),
+                    frets: openFrets,
+                    barreFret: 0,
+                    fingers: openFrets.map(f => (f <= 0 ? f : Math.min(4, f)))
+                });
+
+                // 2. Barre E-shape (only for 6-string guitar)
+                if (openStrings.length === 6) {
+                    const eBaseRaw = ((rootPc - (openStrings[0] % 12)) + 12) % 12;
+                    const eBase = eBaseRaw === 0 ? 12 : eBaseRaw;
+                    const isMin = chordKey === 'mineur' || chordKey === 'm7' || chordKey === 'm6';
+                    const eShape = isMin ? [0, 2, 2, 0, 0, 0] : [0, 2, 2, 1, 0, 0];
+                    list.push({
+                        label: t('voicingBarreE')(eBase),
+                        frets: eShape.map(o => eBase + o),
+                        barreFret: eBase,
+                        fingers: isMin ? [1, 3, 4, 1, 1, 1] : [1, 3, 4, 2, 1, 1]
+                    });
+
+                    // 3. Barre A-shape
+                    const aBaseRaw = ((rootPc - (openStrings[1] % 12)) + 12) % 12;
+                    const aBase = aBaseRaw === 0 ? 12 : aBaseRaw;
+                    const aShape = isMin ? [-1, 0, 2, 2, 1, 0] : [-1, 0, 2, 2, 2, 0];
+                    list.push({
+                        label: t('voicingBarreA')(aBase),
+                        frets: aShape.map(o => (o < 0 ? -1 : aBase + o)),
+                        barreFret: aBase,
+                        fingers: isMin ? [-1, 1, 3, 4, 2, 1] : [-1, 1, 2, 3, 4, 1]
+                    });
+                }
+                return list;
+            }
+
+            function renderStringSVG(inst) {
+                const isGuitar = state.inst === 'gitaar';
+                const baseTuning = isGuitar ? (GUITAR_TUNINGS[state.tuningKey] || inst.tuning) : inst.tuning;
+                const openStrings = baseTuning.map(m => m + (isGuitar ? state.capo : 0));
+                const sNames = openStrings.map(m => NOTE_NAMES[m % 12]);
+                const numStrings = openStrings.length;
+                const isVert = state.orient === 'vertical';
+                const pcs = getActivePitchClasses();
+
+                if (state.mode === 'chord' && inst.poly) {
+                    const voicings = getGuitarVoicings(openStrings, state.rootPc, state.chordType);
+                    const v = voicings[state.voicingIdx] || voicings[0];
+                    const usedFrets = v.frets.filter(f => f > 0);
+                    const minF = usedFrets.length ? Math.min(...usedFrets) : 1;
+                    const startFret = minF > 2 ? minF : 1;
+                    const fretCount = 5;
+
+                    const cellW = isVert ? 42 : 64;
+                    const cellH = isVert ? 48 : 34;
+                    const padL = 56, padT = 50, padR = 36, padB = 34;
+                    const bw = isVert ? (numStrings - 1) * cellW : fretCount * cellW;
+                    const bh = isVert ? fretCount * cellH : (numStrings - 1) * cellH;
+                    const w = padL + bw + padR;
+                    const h = padT + bh + padB;
+
+                    let svg = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`;
+                    svg += `<rect x="${padL}" y="${padT}" width="${bw}" height="${bh}" rx="6" fill="#0f172a" stroke="#334155" stroke-width="2"/>`;
+
+                    // Grid lines
+                    for (let i = 0; i < numStrings; i++) {
+                        if (isVert) {
+                            const x = padL + i * cellW;
+                            svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + bh}" stroke="#64748b" stroke-width="${2.6 - i * 0.25}"/>`;
+                            svg += `<text x="${x}" y="${padT + bh + 22}" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">${sNames[i]}</text>`;
+                        } else {
+                            const y = padT + (numStrings - 1 - i) * cellH;
+                            svg += `<line x1="${padL}" y1="${y}" x2="${padL + bw}" y2="${y}" stroke="#64748b" stroke-width="${2.6 - i * 0.25}"/>`;
+                            svg += `<text x="${padL - 30}" y="${y + 4}" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">${sNames[i]}</text>`;
+                        }
+                    }
+
+                    for (let f = 0; f <= fretCount; f++) {
+                        const isNut = f === 0 && startFret === 1;
+                        if (isVert) {
+                            const y = padT + f * cellH;
+                            svg += `<line x1="${padL}" y1="${y}" x2="${padL + bw}" y2="${y}" stroke="${isNut ? '#f8fafc' : '#334155'}" stroke-width="${isNut ? 5 : 1.5}"/>`;
+                            if (f > 0) {
+                                svg += `<text x="${padL - 20}" y="${y - cellH / 2 + 4}" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">${startFret + f - 1}</text>`;
+                            }
+                        } else {
+                            const x = padL + f * cellW;
+                            svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + bh}" stroke="${isNut ? '#f8fafc' : '#334155'}" stroke-width="${isNut ? 5 : 1.5}"/>`;
+                            if (f > 0) {
+                                svg += `<text x="${x - cellW / 2}" y="${padT + bh + 22}" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">${startFret + f - 1}</text>`;
+                            }
+                        }
+                    }
+
+                    // Barre bar
+                    if (v.barreFret > 0) {
+                        const rel = v.barreFret - startFret + 1;
+                        if (rel >= 1 && rel <= fretCount) {
+                            if (isVert) {
+                                const cy = padT + (rel - 0.5) * cellH;
+                                svg += `<rect x="${padL - 12}" y="${cy - 12}" width="${bw + 24}" height="24" rx="12" fill="#f59e0b" opacity="0.92"/>`;
+                                svg += `<text x="${padL + bw / 2}" y="${cy + 4}" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">${t('barreLabel')}</text>`;
+                            } else {
+                                const cx = padL + (rel - 0.5) * cellW;
+                                svg += `<rect x="${cx - 12}" y="${padT - 12}" width="24" height="${bh + 24}" rx="12" fill="#f59e0b" opacity="0.92"/>`;
+                            }
+                        }
+                    }
+
+                    // Dots / Open / Muted
+                    v.frets.forEach((f, i) => {
+                        const isMuted = f < 0;
+                        const isOpen = f === 0;
+                        const px = isVert ? padL + i * cellW : padL - 12;
+                        const py = isVert ? padT - 16 : padT + (numStrings - 1 - i) * cellH;
+
+                        if (isMuted) {
+                            svg += `<text x="${px}" y="${py + 5}" text-anchor="middle" fill="#ef4444" font-size="14" font-weight="800">×</text>`;
+                        } else if (isOpen) {
+                            svg += `<circle cx="${px}" cy="${py}" r="7" fill="none" stroke="#10b981" stroke-width="2.5"/>`;
+                        } else {
+                            const rel = f - startFret + 1;
+                            if (rel >= 1 && rel <= fretCount) {
+                                const dx = isVert ? padL + i * cellW : padL + (rel - 0.5) * cellW;
+                                const dy = isVert ? padT + (rel - 0.5) * cellH : padT + (numStrings - 1 - i) * cellH;
+                                const notePc = (openStrings[i] + f) % 12;
+                                const isRoot = notePc === state.rootPc;
+                                const fNum = v.fingers[i];
+                                svg += `<circle cx="${dx}" cy="${dy}" r="13" fill="${isRoot ? '#38bdf8' : '#10b981'}" stroke="#0f172a" stroke-width="2"/>`;
+                                svg += `<text x="${dx}" y="${dy + 4}" text-anchor="middle" fill="#0b1120" font-size="11" font-weight="800">${fNum > 0 ? fNum : NOTE_NAMES[notePc]}</text>`;
+                            }
+                        }
+                    });
+
+                    svg += `</svg>`;
+                    return svg;
+                }
+
+                // Scale / Single Note fretboard (0–12 frets)
+                const fretCount = 12;
+                const cellW = isVert ? 38 : 50;
+                const cellH = isVert ? 36 : 30;
+                const padL = 52, padT = 36, padR = 24, padB = 34;
+                const bw = isVert ? (numStrings - 1) * cellW : fretCount * cellW;
+                const bh = isVert ? fretCount * cellH : (numStrings - 1) * cellH;
+                const w = padL + bw + padR;
+                const h = padT + bh + padB;
+
+                let svg = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`;
+                svg += `<rect x="${padL}" y="${padT}" width="${bw}" height="${bh}" rx="6" fill="#0f172a" stroke="#334155" stroke-width="2"/>`;
+
+                for (let i = 0; i < numStrings; i++) {
+                    if (isVert) {
+                        const x = padL + i * cellW;
+                        svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + bh}" stroke="#64748b" stroke-width="${2.4 - i * 0.2}"/>`;
+                        svg += `<text x="${x}" y="${padT - 12}" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">${sNames[i]}</text>`;
+                    } else {
+                        const y = padT + (numStrings - 1 - i) * cellH;
+                        svg += `<line x1="${padL}" y1="${y}" x2="${padL + bw}" y2="${y}" stroke="#64748b" stroke-width="${2.4 - i * 0.2}"/>`;
+                        svg += `<text x="${padL - 26}" y="${y + 4}" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">${sNames[i]}</text>`;
+                    }
+                }
+
+                for (let f = 0; f <= fretCount; f++) {
+                    if (isVert) {
+                        const y = padT + f * cellH;
+                        svg += `<line x1="${padL}" y1="${y}" x2="${padL + bw}" y2="${y}" stroke="${f === 0 ? '#f8fafc' : '#334155'}" stroke-width="${f === 0 ? 4 : 1.2}"/>`;
+                        if (f > 0) svg += `<text x="${padL - 18}" y="${y - cellH / 2 + 4}" text-anchor="middle" fill="#94a3b8" font-size="10">${f}</text>`;
+                    } else {
+                        const x = padL + f * cellW;
+                        svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + bh}" stroke="${f === 0 ? '#f8fafc' : '#334155'}" stroke-width="${f === 0 ? 4 : 1.2}"/>`;
+                        if (f > 0) svg += `<text x="${x - cellW / 2}" y="${padT + bh + 20}" text-anchor="middle" fill="#94a3b8" font-size="10">${f}</text>`;
+                    }
+                }
+
+                for (let i = 0; i < numStrings; i++) {
+                    for (let f = 1; f <= fretCount; f++) {
+                        const pc = (openStrings[i] + f) % 12;
+                        if (pcs.includes(pc)) {
+                            const isRoot = pc === state.rootPc;
+                            const dx = isVert ? padL + i * cellW : padL + (f - 0.5) * cellW;
+                            const dy = isVert ? padT + (f - 0.5) * cellH : padT + (numStrings - 1 - i) * cellH;
+                            svg += `<circle cx="${dx}" cy="${dy}" r="11" fill="${isRoot ? '#38bdf8' : '#10b981'}"/>`;
+                            svg += `<text x="${dx}" y="${dy + 3.5}" text-anchor="middle" fill="#0b1120" font-size="9.5" font-weight="800">${NOTE_NAMES[pc]}</text>`;
+                        }
+                    }
+                }
+                svg += `</svg>`;
+                return svg;
+            }
+
+            function renderWindSVG(inst) {
+                const offset = state.pitch === 'written' ? (inst.transpose || 0) : 0;
+                const displayPc = (state.rootPc + offset) % 12;
+                const noteName = NOTE_NAMES[displayPc];
+                const isVert = state.orient === 'vertical';
+
+                if (inst.windType === 'valves') {
+                    const map = { 0: [0,0,0], 1: [1,1,1], 2: [1,0,1], 3: [0,1,1], 4: [1,1,0], 5: [1,0,0], 6: [0,1,0], 7: [0,0,0], 8: [0,1,1], 9: [1,1,0], 10: [1,0,0], 11: [0,1,0] };
+                    const combo = map[displayPc] || [0,0,0];
+                    const w = isVert ? 200 : 340, h = isVert ? 260 : 155;
+                    let svg = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`;
+                    svg += `<text x="${w/2}" y="24" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="800">${instName(state.inst)} — ${noteName}</text>`;
+                    combo.forEach((p, i) => {
+                        const cx = isVert ? w/2 : 95 + i * 75;
+                        const cy = isVert ? 78 + i * 62 : 92;
+                        svg += `<circle cx="${cx}" cy="${cy}" r="22" fill="${p ? '#10b981' : '#1e293b'}" stroke="${p ? '#6ee7b7' : '#64748b'}" stroke-width="3"/>`;
+                        svg += `<text x="${cx}" y="${cy + 5}" text-anchor="middle" fill="${p ? '#052e16' : '#cbd5e1'}" font-size="14" font-weight="800">${i + 1}</text>`;
+                    });
+                    svg += `</svg>`;
+                    return svg;
+                }
+
+                if (inst.windType === 'slide') {
+                    const posMap = { 0: 6, 1: 5, 2: 4, 3: 3, 4: 2, 5: 1, 6: 5, 7: 4, 8: 3, 9: 2, 10: 1, 11: 7 };
+                    const pos = posMap[displayPc] || 1;
+                    const w = isVert ? 190 : 440, h = isVert ? 320 : 140;
+                    let svg = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`;
+                    svg += `<text x="${w/2}" y="24" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="800">${t('slideTitle')(pos, noteName)}</text>`;
+                    for (let p = 1; p <= 7; p++) {
+                        const active = p === pos;
+                        const x = isVert ? w/2 - 26 : 30 + (p - 1) * 56;
+                        const y = isVert ? 46 + (p - 1) * 36 : 58;
+                        const rw = isVert ? 52 : 44;
+                        const rh = isVert ? 28 : 48;
+                        svg += `<rect x="${x}" y="${y}" width="${rw}" height="${rh}" rx="8" fill="${active ? '#38bdf8' : '#1e293b'}" stroke="${active ? '#7dd3fc' : '#334155'}" stroke-width="2"/>`;
+                        svg += `<text x="${x + rw/2}" y="${y + rh/2 + 5}" text-anchor="middle" fill="${active ? '#082f49' : '#cbd5e1'}" font-size="14" font-weight="800">${p}</text>`;
+                    }
+                    svg += `</svg>`;
+                    return svg;
+                }
+
+                if (inst.windType === 'harmonica') {
+                    const pcs = getActivePitchClasses();
+                    const blow = [0, 4, 7, 0, 4, 7, 0, 4, 7, 0];
+                    const draw = [2, 7, 11, 2, 5, 9, 11, 2, 5, 9];
+                    const w = isVert ? 220 : 480, h = isVert ? 400 : 175;
+                    let svg = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`;
+                    svg += `<text x="${w/2}" y="22" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="800">${instName(state.inst)} — ${t('blow')} ↑ / ${t('draw')} ↓</text>`;
+                    for (let i = 0; i < 10; i++) {
+                        const bHit = pcs.includes(blow[i]);
+                        const dHit = pcs.includes(draw[i]);
+                        const x = isVert ? 36 : 24 + i * 44;
+                        const y = isVert ? 40 + i * 34 : 44;
+                        if (isVert) {
+                            svg += `<rect x="${x}" y="${y}" width="58" height="26" rx="6" fill="${bHit ? '#10b981' : '#1e293b'}"/>`;
+                            svg += `<text x="${x + 29}" y="${y + 17}" text-anchor="middle" fill="${bHit ? '#052e16' : '#94a3b8'}" font-size="11" font-weight="700">↑ ${NOTE_NAMES[blow[i]]}</text>`;
+                            svg += `<text x="${x + 76}" y="${y + 17}" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="800">${i + 1}</text>`;
+                            svg += `<rect x="${x + 94}" y="${y}" width="58" height="26" rx="6" fill="${dHit ? '#38bdf8' : '#1e293b'}"/>`;
+                            svg += `<text x="${x + 123}" y="${y + 17}" text-anchor="middle" fill="${dHit ? '#082f49' : '#94a3b8'}" font-size="11" font-weight="700">↓ ${NOTE_NAMES[draw[i]]}</text>`;
+                        } else {
+                            svg += `<rect x="${x}" y="${y}" width="38" height="44" rx="6" fill="${bHit ? '#10b981' : '#1e293b'}"/>`;
+                            svg += `<text x="${x + 19}" y="${y + 20}" text-anchor="middle" fill="${bHit ? '#052e16' : '#94a3b8'}" font-size="11" font-weight="700">↑</text>`;
+                            svg += `<text x="${x + 19}" y="${y + 35}" text-anchor="middle" fill="${bHit ? '#052e16' : '#cbd5e1'}" font-size="10" font-weight="800">${NOTE_NAMES[blow[i]]}</text>`;
+                            svg += `<text x="${x + 19}" y="${y + 62}" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="800">${i + 1}</text>`;
+                            svg += `<rect x="${x}" y="${y + 70}" width="38" height="44" rx="6" fill="${dHit ? '#38bdf8' : '#1e293b'}"/>`;
+                            svg += `<text x="${x + 19}" y="${y + 90}" text-anchor="middle" fill="${dHit ? '#082f49' : '#94a3b8'}" font-size="11" font-weight="700">↓</text>`;
+                            svg += `<text x="${x + 19}" y="${y + 105}" text-anchor="middle" fill="${dHit ? '#082f49' : '#cbd5e1'}" font-size="10" font-weight="800">${NOTE_NAMES[draw[i]]}</text>`;
+                        }
+                    }
+                    svg += `</svg>`;
+                    return svg;
+                }
+
+                // Finger holes (recorder, flute, sax, clarinet, tin whistle)
+                const holes = inst.holes || 7;
+                const mask = (displayPc * 5 + 3) % (1 << holes);
+                const w = isVert ? 170 : 420, h = isVert ? 320 : 140;
+                let svg = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`;
+                svg += `<text x="${w/2}" y="24" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="800">${instName(state.inst)} — ${noteName}</text>`;
+                for (let i = 0; i < holes; i++) {
+                    const closed = (mask >> i) & 1;
+                    const cx = isVert ? w/2 : 68 + i * (284 / (holes - 1));
+                    const cy = isVert ? 58 + i * (230 / (holes - 1)) : 82;
+                    svg += `<circle cx="${cx}" cy="${cy}" r="14" fill="${closed ? '#10b981' : '#0f172a'}" stroke="${closed ? '#6ee7b7' : '#64748b'}" stroke-width="2.5"/>`;
+                    svg += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="${closed ? '#052e16' : '#94a3b8'}" font-size="10" font-weight="800">${i + 1}</text>`;
+                }
+                svg += `</svg>`;
+                return svg;
+            }
+
+            function renderOtherSVG(inst) {
+                const pcs = getActivePitchClasses();
+                if (inst.viewType === 'handpan') {
+                    const scale8 = [2, 9, 10, 0, 2, 4, 5, 7];
+                    const w = 290, h = 290, cx = 145, cy = 145, rOuter = 96;
+                    let svg = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`;
+                    svg += `<circle cx="${cx}" cy="${cy}" r="132" fill="#1e293b" stroke="#475569" stroke-width="3"/>`;
+                    const dingHit = pcs.includes(scale8[0]);
+                    svg += `<circle cx="${cx}" cy="${cy}" r="36" fill="${dingHit ? '#38bdf8' : '#0f172a'}" stroke="#64748b" stroke-width="2"/>`;
+                    svg += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="${dingHit ? '#082f49' : '#f8fafc'}" font-size="11" font-weight="800">${t('ding')} (${NOTE_NAMES[scale8[0]]})</text>`;
+                    for (let i = 0; i < 7; i++) {
+                        const ang = (i / 7) * Math.PI * 2 - Math.PI / 2;
+                        const x = cx + Math.cos(ang) * rOuter;
+                        const y = cy + Math.sin(ang) * rOuter;
+                        const pc = scale8[i + 1];
+                        const hit = pcs.includes(pc);
+                        svg += `<circle cx="${x}" cy="${y}" r="24" fill="${hit ? '#10b981' : '#0f172a'}" stroke="${hit ? '#6ee7b7' : '#64748b'}" stroke-width="2"/>`;
+                        svg += `<text x="${x}" y="${y + 4}" text-anchor="middle" fill="${hit ? '#052e16' : '#cbd5e1'}" font-size="12" font-weight="800">${NOTE_NAMES[pc]}</text>`;
+                    }
+                    svg += `</svg>`;
+                    return svg;
+                }
+
+                if (inst.viewType === 'kalimba') {
+                    const tines = [2, 11, 7, 4, 0, 9, 5, 2, 0, 4, 7, 11, 2, 5, 9, 0, 4];
+                    const w = 440, h = 190;
+                    let svg = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`;
+                    tines.forEach((pc, i) => {
+                        const x = 16 + i * 24;
+                        const dist = Math.abs(i - 8);
+                        const th = 148 - dist * 8;
+                        const hit = pcs.includes(pc);
+                        const isRoot = pc === state.rootPc;
+                        svg += `<rect x="${x}" y="14" width="20" height="${th}" rx="5" fill="${isRoot ? '#38bdf8' : (hit ? '#10b981' : '#1e293b')}" stroke="#475569" stroke-width="1"/>`;
+                        svg += `<text x="${x + 10}" y="${th + 4}" text-anchor="middle" fill="${hit ? '#0b1120' : '#cbd5e1'}" font-size="9" font-weight="800">${NOTE_NAMES[pc]}</text>`;
+                    });
+                    svg += `</svg>`;
+                    return svg;
+                }
+
+                if (inst.viewType === 'accordion') {
+                    const cols = [3, 10, 5, 0, 7, 2, 9]; // Eb Bb F C G D A
+                    const rows = ['B', 'M', 'm', '7'];
+                    const w = 360, h = 190;
+                    let svg = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`;
+                    rows.forEach((lbl, r) => {
+                        svg += `<text x="20" y="${48 + r * 36}" fill="#94a3b8" font-size="11" font-weight="800">${lbl}</text>`;
+                        cols.forEach((pc, c) => {
+                            const hit = (r === 0 && pc === state.rootPc) || (r === 1 && state.mode === 'chord' && state.chordType === 'majeur' && pc === state.rootPc) || (r === 2 && state.mode === 'chord' && state.chordType === 'mineur' && pc === state.rootPc) || (r === 3 && state.mode === 'chord' && state.chordType === '7' && pc === state.rootPc);
+                            const cx = 62 + c * 44;
+                            const cy = 44 + r * 36;
+                            svg += `<circle cx="${cx}" cy="${cy}" r="14" fill="${hit ? '#38bdf8' : '#1e293b'}" stroke="${hit ? '#7dd3fc' : '#475569'}" stroke-width="2"/>`;
+                            svg += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="${hit ? '#082f49' : '#cbd5e1'}" font-size="10" font-weight="800">${NOTE_NAMES[pc]}</text>`;
+                        });
+                    });
+                    svg += `</svg>`;
+                    return svg;
+                }
+
+                // Piano note strip summary
+                const w = 420, h = 130;
+                let svg = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`;
+                svg += `<text x="210" y="28" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="800">${instName(state.inst)} — ${NOTE_NAMES[state.rootPc]}</text>`;
+                pcs.forEach((pc, i) => {
+                    const step = 360 / Math.max(1, pcs.length);
+                    const cx = 30 + step * i + step / 2;
+                    const isRoot = pc === state.rootPc;
+                    svg += `<rect x="${cx - 22}" y="52" width="44" height="52" rx="10" fill="${isRoot ? '#38bdf8' : '#10b981'}"/>`;
+                    svg += `<text x="${cx}" y="83" text-anchor="middle" fill="#0b1120" font-size="14" font-weight="800">${NOTE_NAMES[pc]}</text>`;
+                });
+                svg += `</svg>`;
+                return svg;
+            }
+
+            // =================================================================
+            // 6. UI RENDERING
+            // =================================================================
+            function applyTranslations() {
+                document.documentElement.lang = state.lang;
+                document.querySelectorAll('[data-lang]').forEach(b => {
+                    b.classList.toggle('active', b.dataset.lang === state.lang);
+                });
+                document.getElementById('backLabel').textContent = t('backBtn');
+                document.getElementById('saveLabel').textContent = t('saveBtn');
+                document.getElementById('playLabel').textContent = t('playBtn');
+                document.getElementById('heroBadge').textContent = t('heroBadge');
+                document.getElementById('heroTitle').textContent = t('heroTitle');
+                document.getElementById('heroSubtitle').textContent = t('heroSubtitle');
+                document.getElementById('savedHeading').textContent = t('savedHeading');
+                document.getElementById('noPresetsMsg').textContent = t('noPresets');
+                document.getElementById('catSnaarTitle').textContent = t('catSnaar');
+                document.getElementById('catBlaasTitle').textContent = t('catBlaas');
+                document.getElementById('catOverigTitle').textContent = t('catOverig');
+                document.getElementById('catSnaarCount').textContent = t('count')(10);
+                document.getElementById('catBlaasCount').textContent = t('count')(11);
+                document.getElementById('catOverigCount').textContent = t('count')(4);
+                document.getElementById('modeSingleBtn').textContent = t('modeSingle');
+                document.getElementById('modeChordBtn').textContent = t('modeChord');
+                document.getElementById('modeScaleBtn').textContent = t('modeScale');
+                document.getElementById('tuningLabelText').textContent = t('tuning');
+                document.getElementById('capoLabelText').textContent = t('capo');
+                document.getElementById('pitchConcertBtn').textContent = t('pitchConcert');
+                document.getElementById('pitchWrittenBtn').textContent = t('pitchWritten');
+                document.getElementById('chordTypesHeading').textContent = t('chordTypeHeading');
+                document.getElementById('scaleTypesHeading').textContent = t('scaleTypeHeading');
+                document.getElementById('voicingHeading').textContent = t('voicingHeading');
+                document.getElementById('orientHorizBtn').textContent = t('orientHoriz');
+                document.getElementById('orientVertBtn').textContent = t('orientVert');
+                document.getElementById('notesHeading').textContent = t('notesHeading');
+                document.getElementById('descHeading').textContent = t('descHeading');
+                document.getElementById('tipHeading').textContent = t('tipHeading');
+                document.getElementById('modalTitle').textContent = t('modalTitle');
+                document.getElementById('modalLabel').textContent = t('modalLabel');
+                document.getElementById('presetNameInput').placeholder = t('modalPlaceholder');
+                document.getElementById('modalCancelBtn').textContent = t('modalCancel');
+                document.getElementById('modalConfirmBtn').textContent = t('modalSave');
+
+                const ts = document.getElementById('tuningSelect');
+                ts.options[0].textContent = t('tuningStd');
+                ts.options[1].textContent = t('tuningDropD');
+                ts.options[2].textContent = t('tuningOpenG');
+                ts.options[3].textContent = t('tuningDadgad');
+                ts.options[4].textContent = t('tuningHalf');
+
+                if (state.inst) {
+                    document.getElementById('headerTitle').textContent = instName(state.inst);
+                    document.getElementById('headerSubtitle').textContent = instSub(state.inst);
+                } else {
+                    document.getElementById('headerTitle').textContent = t('appTitle');
+                    document.getElementById('headerSubtitle').textContent = t('appSubtitle');
+                }
+            }
+
+            function renderLandingCards() {
+                const grids = {
+                    snaar: document.getElementById('gridSnaar'),
+                    blaas: document.getElementById('gridBlaas'),
+                    overig: document.getElementById('gridOverig')
+                };
+                Object.values(grids).forEach(g => { g.innerHTML = ''; });
+
+                Object.keys(INSTRUMENTS).forEach(key => {
+                    const inst = INSTRUMENTS[key];
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'inst-card';
+                    btn.innerHTML = `
+                        <div class="inst-icon">${inst.icon}</div>
+                        <div class="inst-info">
+                            <div class="inst-name">${instName(key)}</div>
+                            <div class="inst-sub">${instSub(key)}</div>
+                        </div>
+                    `;
+                    btn.addEventListener('click', () => openInstrument(key));
+                    grids[inst.cat].appendChild(btn);
+                });
+            }
+
+            function renderSavedPresets() {
+                const last = safeGet(KEYS.lastUsed, null);
+                const resumeBtn = document.getElementById('resumeBtn');
+                if (last && INSTRUMENTS[last.inst]) {
+                    resumeBtn.classList.remove('hidden');
+                    document.getElementById('resumeLabel').textContent = `${t('resumePrefix')}: ${instName(last.inst)} (${formatSummary(last)})`;
+                } else {
+                    resumeBtn.classList.add('hidden');
+                }
+
+                const list = safeGet(KEYS.presets, []).filter(p => INSTRUMENTS[p.inst]);
+                const grid = document.getElementById('savedPresetsGrid');
+                const empty = document.getElementById('noPresetsMsg');
+                grid.innerHTML = '';
+                if (!list.length) {
+                    empty.classList.remove('hidden');
+                    return;
+                }
+                empty.classList.add('hidden');
+
+                list.forEach(p => {
+                    const card = document.createElement('div');
+                    card.className = 'preset-card';
+                    card.innerHTML = `
+                        <div class="preset-top">
+                            <div style="min-width:0;">
+                                <div class="preset-name">${p.name}</div>
+                                <div class="preset-meta">${INSTRUMENTS[p.inst].icon} ${instName(p.inst)} • ${formatSummary(p)}</div>
+                            </div>
+                            <button type="button" class="btn btn-danger" title="${t('delTitle')}">🗑️</button>
+                        </div>
+                        <button type="button" class="btn btn-sky">${t('openBtn')}</button>
+                    `;
+                    card.querySelector('.btn-danger').addEventListener('click', () => {
+                        safeSet(KEYS.presets, safeGet(KEYS.presets, []).filter(x => x.id !== p.id));
+                        renderSavedPresets();
+                        showToast(t('toastDeleted'));
+                    });
+                    card.querySelector('.btn-sky').addEventListener('click', () => applySnapshot(p));
+                    grid.appendChild(card);
+                });
+            }
+
+            function buildOptionButtons() {
+                const cw = document.getElementById('chordTypeButtons');
+                cw.innerHTML = '';
+                Object.keys(CHORDS).forEach(k => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'chip-btn';
+                    b.dataset.chord = k;
+                    b.textContent = state.lang === 'en' ? CHORDS[k].en : CHORDS[k].nl;
+                    b.addEventListener('click', () => {
+                        state.chordType = k;
+                        state.voicingIdx = 0;
+                        updateWorkspace();
+                    });
+                    cw.appendChild(b);
+                });
+
+                const sw = document.getElementById('scaleTypeButtons');
+                sw.innerHTML = '';
+                Object.keys(SCALES).forEach(k => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'chip-btn';
+                    b.dataset.scale = k;
+                    b.textContent = state.lang === 'en' ? SCALES[k].en : SCALES[k].nl;
+                    b.addEventListener('click', () => {
+                        state.scaleType = k;
+                        updateWorkspace();
+                    });
+                    sw.appendChild(b);
+                });
+            }
+
+            function getSnapshot(name = '') {
+                return {
+                    id: Date.now().toString(36),
+                    name,
+                    inst: state.inst,
+                    mode: state.mode,
+                    rootPc: state.rootPc,
+                    rootOct: state.rootOct,
+                    chordType: state.chordType,
+                    scaleType: state.scaleType,
+                    tuningKey: state.tuningKey,
+                    capo: state.capo,
+                    pitch: state.pitch,
+                    orient: state.orient
+                };
+            }
+
+            function applySnapshot(snap) {
+                state.tuningKey = snap.tuningKey || 'standard';
+                state.capo = Number(snap.capo || 0);
+                state.pitch = snap.pitch || 'concert';
+                state.orient = snap.orient || 'horizontal';
+                state.rootPc = Number(snap.rootPc || 0);
+                state.rootOct = Number(snap.rootOct || 4);
+                state.chordType = snap.chordType || 'majeur';
+                state.scaleType = snap.scaleType || 'majeur';
+                state.mode = snap.mode || 'chord';
+                openInstrument(snap.inst, true);
+            }
+
+            function openInstrument(key, preserve = false) {
+                state.inst = key;
+                const inst = INSTRUMENTS[key];
+                if (!preserve) {
+                    state.mode = inst.poly ? 'chord' : 'single';
+                    state.orient = 'horizontal';
+                    state.voicingIdx = 0;
+                }
+                if (!inst.poly && state.mode === 'chord') state.mode = 'single';
+
+                document.getElementById('landingView').classList.add('hidden');
+                document.getElementById('workspaceView').classList.remove('hidden');
+                document.getElementById('backBtn').classList.remove('hidden');
+                document.getElementById('saveBtn').classList.remove('hidden');
+                document.getElementById('playBtn').classList.remove('hidden');
+                document.getElementById('headerTitle').textContent = instName(key);
+                document.getElementById('headerSubtitle').textContent = instSub(key);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                updateWorkspace();
+            }
+
+            function backToLanding() {
+                clearPlaying();
+                state.inst = null;
+                document.getElementById('workspaceView').classList.add('hidden');
+                document.getElementById('landingView').classList.remove('hidden');
+                document.getElementById('backBtn').classList.add('hidden');
+                document.getElementById('saveBtn').classList.add('hidden');
+                document.getElementById('playBtn').classList.add('hidden');
+                document.getElementById('headerTitle').textContent = t('appTitle');
+                document.getElementById('headerSubtitle').textContent = t('appSubtitle');
+                renderSavedPresets();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function updateWorkspace() {
+                if (!state.inst) return;
+                const inst = INSTRUMENTS[state.inst];
+
+                // Persist last used
+                safeSet(KEYS.lastUsed, getSnapshot());
+
+                // Mode buttons visibility & active state
+                document.getElementById('modeChordBtn').classList.toggle('hidden', !inst.poly);
+                document.querySelectorAll('[data-mode]').forEach(b => {
+                    b.classList.toggle('active-sky', b.dataset.mode === state.mode);
+                });
+
+                // Extra controls
+                document.getElementById('tuningWrap').classList.toggle('hidden', state.inst !== 'gitaar');
+                document.getElementById('capoWrap').classList.toggle('hidden', state.inst !== 'gitaar');
+                document.getElementById('pitchWrap').classList.toggle('hidden', !(inst.transpose && inst.transpose > 0));
+                document.getElementById('tuningSelect').value = state.tuningKey;
+                document.getElementById('capoSelect').value = String(state.capo);
+                document.querySelectorAll('[data-pitch]').forEach(b => {
+                    b.classList.toggle('active', b.dataset.pitch === state.pitch);
+                });
+                document.querySelectorAll('[data-orient]').forEach(b => {
+                    b.classList.toggle('active', b.dataset.orient === state.orient);
+                });
+
+                // Sub panels
+                document.getElementById('chordTypesPanel').classList.toggle('hidden', state.mode !== 'chord');
+                document.getElementById('scaleTypesPanel').classList.toggle('hidden', state.mode !== 'scale');
+                document.querySelectorAll('[data-chord]').forEach(b => {
+                    b.classList.toggle('active', b.dataset.chord === state.chordType);
+                });
+                document.querySelectorAll('[data-scale]').forEach(b => {
+                    b.classList.toggle('active', b.dataset.scale === state.scaleType);
+                });
+
+                // Voicing panel for polyphonic string instruments
+                const showVoicings = inst.cat === 'snaar' && inst.poly && state.mode === 'chord';
+                const vPanel = document.getElementById('voicingPanel');
+                vPanel.classList.toggle('hidden', !showVoicings);
+                if (showVoicings) {
+                    const baseTuning = state.inst === 'gitaar' ? (GUITAR_TUNINGS[state.tuningKey] || inst.tuning) : inst.tuning;
+                    const openStrings = baseTuning.map(m => m + (state.inst === 'gitaar' ? state.capo : 0));
+                    const voicings = getGuitarVoicings(openStrings, state.rootPc, state.chordType);
+                    const vw = document.getElementById('voicingButtons');
+                    vw.innerHTML = '';
+                    voicings.forEach((v, idx) => {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.className = `chip-btn ${idx === state.voicingIdx ? 'active-sky' : ''}`;
+                        b.textContent = v.label;
+                        b.addEventListener('click', () => {
+                            state.voicingIdx = idx;
+                            updateWorkspace();
+                        });
+                        vw.appendChild(b);
+                    });
+                }
+
+                // Title & description
+                const root = NOTE_NAMES[state.rootPc];
+                if (state.mode === 'single') {
+                    document.getElementById('selectionTitle').textContent = `${ENHARMONIC_LINE[state.rootPc]} (${root}${state.rootOct})`;
+                    document.getElementById('selectionDescription').textContent = t('singleDesc');
+                } else if (state.mode === 'chord') {
+                    const c = CHORDS[state.chordType];
+                    document.getElementById('selectionTitle').textContent = `${root}${c.sym} — ${state.lang === 'en' ? c.en : c.nl}`;
+                    document.getElementById('selectionDescription').textContent = state.lang === 'en' ? c.descEn : c.descNl;
+                } else {
+                    const s = SCALES[state.scaleType];
+                    document.getElementById('selectionTitle').textContent = `${root} ${state.lang === 'en' ? s.en : s.nl}`;
+                    document.getElementById('selectionDescription').textContent = state.lang === 'en' ? s.descEn : s.descNl;
+                }
+                document.getElementById('selectionSubtitle').textContent = instSub(state.inst);
+                document.getElementById('playingTipText').textContent = instTip(state.inst);
+
+                // Note badges
+                const badges = document.getElementById('notesBadgeList');
+                badges.innerHTML = '';
+                const ivDict = INTERVALS_I18N[state.lang] || INTERVALS_I18N.nl;
+                getActiveIntervals().forEach(iv => {
+                    const pc = (state.rootPc + iv) % 12;
+                    const span = document.createElement('span');
+                    span.className = `note-badge ${iv === 0 ? 'root' : ''}`;
+                    span.textContent = `${NOTE_NAMES[pc]} • ${ivDict[iv] || iv}`;
+                    badges.appendChild(span);
+                });
+
+                highlightPianoKeys();
+
+                // SVG Diagram
+                const diag = document.getElementById('diagramContainer');
+                if (inst.cat === 'snaar') {
+                    diag.innerHTML = renderStringSVG(inst);
+                } else if (inst.cat === 'blaas') {
+                    diag.innerHTML = renderWindSVG(inst);
+                } else {
+                    diag.innerHTML = renderOtherSVG(inst);
+                }
+            }
+
+            // =================================================================
+            // 7. INIT & EVENT BINDING
+            // =================================================================
+            document.addEventListener('DOMContentLoaded', () => {
+                applyTranslations();
+                renderLandingCards();
+                renderSavedPresets();
+                buildPiano();
+                buildOptionButtons();
+
+                document.querySelectorAll('[data-lang]').forEach(b => {
+                    b.addEventListener('click', () => {
+                        state.lang = b.dataset.lang === 'en' ? 'en' : 'nl';
+                        safeSet(KEYS.lang, state.lang);
+                        applyTranslations();
+                        renderLandingCards();
+                        renderSavedPresets();
+                        buildOptionButtons();
+                        if (state.inst) updateWorkspace();
+                    });
+                });
+
+                document.getElementById('backBtn').addEventListener('click', backToLanding);
+                document.getElementById('playBtn').addEventListener('click', playSelection);
+
+                document.querySelectorAll('[data-mode]').forEach(b => {
+                    b.addEventListener('click', () => {
+                        state.mode = b.dataset.mode;
+                        state.voicingIdx = 0;
+                        updateWorkspace();
+                    });
+                });
+
+                document.getElementById('tuningSelect').addEventListener('change', (e) => {
+                    state.tuningKey = e.target.value;
+                    state.voicingIdx = 0;
+                    updateWorkspace();
+                });
+
+                document.getElementById('capoSelect').addEventListener('change', (e) => {
+                    state.capo = Number(e.target.value);
+                    state.voicingIdx = 0;
+                    updateWorkspace();
+                });
+
+                document.querySelectorAll('[data-pitch]').forEach(b => {
+                    b.addEventListener('click', () => {
+                        state.pitch = b.dataset.pitch;
+                        updateWorkspace();
+                    });
+                });
+
+                document.querySelectorAll('[data-orient]').forEach(b => {
+                    b.addEventListener('click', () => {
+                        state.orient = b.dataset.orient;
+                        updateWorkspace();
+                    });
+                });
+
+                document.getElementById('resumeBtn').addEventListener('click', () => {
+                    const last = safeGet(KEYS.lastUsed, null);
+                    if (last) applySnapshot(last);
+                });
+
+                // Save Modal
+                const modal = document.getElementById('saveModal');
+                const input = document.getElementById('presetNameInput');
+                const closeModal = () => modal.classList.add('hidden');
+
+                document.getElementById('saveBtn').addEventListener('click', () => {
+                    if (!state.inst) return;
+                    const snap = getSnapshot();
+                    input.value = `${instName(state.inst)} - ${formatSummary(snap)}`;
+                    document.getElementById('presetSummary').textContent = `${instName(state.inst)} • ${formatSummary(snap)} • ${state.orient === 'vertical' ? t('orientVert') : t('orientHoriz')}`;
+                    modal.classList.remove('hidden');
+                    setTimeout(() => input.focus(), 50);
+                });
+
+                document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+                document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+                modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+                document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+                    const name = input.value.trim() || `${instName(state.inst)} Preset`;
+                    const list = safeGet(KEYS.presets, []);
+                    list.unshift(getSnapshot(name));
+                    safeSet(KEYS.presets, list);
+                    closeModal();
+                    showToast(t('toastSaved'));
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
