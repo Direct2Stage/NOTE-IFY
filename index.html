@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="NOTE-IFY STUDIO" />
-  <title>NOTE-IFY STUDIO — Start Making Music</title>
+  <title>NOTE-IFY STUDIO — Musical staff maker</title>
   <style>
     :root {
       --bg-dark: #f4f6f9;
@@ -133,7 +133,7 @@
     }
     .start-hero p { margin: 0 auto 32px; max-width: 620px; color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
 
-    .start-choices-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; text-align: left; }
+    .start-choices-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; text-align: left; }
     .choice-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
       padding: 24px 20px; cursor: pointer; display: flex; flex-direction: column;
@@ -143,6 +143,8 @@
     .choice-card.card-sing:hover { border-color: #fca5a5; }
     .choice-card.card-upload:hover { border-color: #c4b5fd; }
     .choice-card.card-keys:hover { border-color: #6ee7b7; }
+    .choice-card.card-lazy { text-decoration: none; color: inherit; }
+    .choice-card.card-lazy:hover { border-color: #fcd34d; }
     .choice-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 10px; }
     .card-sing .choice-icon { background: var(--accent-red-soft); }
     .card-upload .choice-icon { background: var(--accent-purple-soft); }
@@ -156,6 +158,9 @@
     .card-upload:hover .choice-cta { background: var(--accent-purple); color: #fff; }
     .card-keys .choice-cta { background: var(--accent-green-soft); color: var(--accent-green); }
     .card-keys:hover .choice-cta { background: var(--accent-green); color: #fff; }
+    .card-lazy .choice-icon { background: var(--accent-amber-soft); }
+    .card-lazy .choice-cta { background: var(--accent-amber-soft); color: var(--accent-amber); }
+    .card-lazy:hover .choice-cta { background: var(--accent-amber); color: #fff; }
 
     /* Mode navigation */
     .mode-nav-bar {
@@ -251,9 +256,14 @@
     .modal-backdrop.open { display: flex; }
     .modal-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg); max-width: 480px; width: 100%; padding: 24px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.16); }
 
+    @media (max-width: 1024px) {
+      .start-choices-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 900px) {
-      .start-choices-grid { grid-template-columns: 1fr; }
       .live-grid { grid-template-columns: 1fr !important; }
+    }
+    @media (max-width: 640px) {
+      .start-choices-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
       header { padding: 10px 14px; }
@@ -270,10 +280,17 @@
 
   <header>
     <div class="brand" data-open-mode="start" title="Back to Start Menu">
-      <div class="brand-icon">🎺</div>
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15.5 28.5C15.5 30.8 13.7 32.5 11.7 32.5C9.8 32.5 8.5 31.1 8.5 29.4C8.5 27.9 9.7 26.8 11.1 26.8C12.3 26.8 13.2 27.6 13.2 28.7" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M15.5 28.5L13.2 8.2C13 5.2 14.8 3.2 16.5 3.2C18.3 3.2 19.6 5.2 18.8 8.4C17.8 12.2 11.2 15.8 10.2 20.6C9.4 24.4 12.1 27.5 16.0 27.5C19.6 27.5 21.8 25.0 21.4 21.8C21.0 18.6 18.1 17.0 15.8 18.4C14.1 19.4 13.7 21.7 14.9 23.2" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="23" y="16" fill="#fef08a" font-size="14" font-family="Georgia, serif" font-weight="bold">♭</text>
+          <text x="27" y="23" fill="#fde047" font-size="12" font-family="Georgia, serif" font-weight="bold">♭</text>
+        </svg>
+      </div>
       <div>
-        <h1>NOTE-IFY STUDIO <span class="badge">v30.0</span></h1>
-        <small data-i18n="brandSubtitle">Piano (C) • Trumpet B♭ • E♭ Instrument — Offline & Live</small>
+        <h1>NOTE-IFY STUDIO <span class="badge">v30.1</span></h1>
+        <small data-i18n="brandSubtitle">Created by Benzie Media</small>
       </div>
     </div>
     <div class="header-actions">
@@ -291,7 +308,7 @@
 
   <main>
     <section id="startScreen" class="start-hero">
-      <h2 data-i18n="startTitle">🎵 Start Making Music</h2>
+      <h2 data-i18n="startTitle">🎵 Musical staff maker</h2>
       <p data-i18n-html="startSubtitle">Choose how you want to start below. You will jump straight into the right workspace and the studio automatically transcribes everything into sheet music for <strong>Piano (C)</strong>, <strong>Trumpet (B♭)</strong>, and <strong>E♭ Instrument</strong>.</p>
       <div class="start-choices-grid">
         <div class="choice-card card-sing" data-open-mode="sing">
@@ -318,6 +335,14 @@
           </div>
           <div class="choice-cta" data-i18n="choiceKeysCta">Go to Play on Keys →</div>
         </div>
+        <a href="https://direct2stage.github.io/LazyProducerPro/" target="_blank" rel="noopener noreferrer" class="choice-card card-lazy">
+          <div>
+            <div class="choice-icon">🎛️</div>
+            <h3>Lazy Producer Pro</h3>
+            <p data-i18n="choiceLazyDesc">Open Lazy Producer Pro in a new tab for quick music production tools and workflows.</p>
+          </div>
+          <div class="choice-cta" data-i18n="choiceLazyCta">Open Lazy Producer Pro ↗</div>
+        </a>
       </div>
     </section>
 
@@ -670,10 +695,10 @@
         </div>
       </div>
       <div class="release-box">
-        <h4 data-i18n="v289Title">Version 28.9 — Last updated: December 23, 2026</h4>
+        <h4 data-i18n="v289Title">Version 30.1 — Last updated: December 23, 2026</h4>
         <ul>
-          <li data-i18n-html="v289Item1"><strong>Collapsible Live Mini-Staves:</strong> The Piano (C), Trumpet (B♭), and E♭ live staves are now hidden by default and can be expanded or collapsed with a single click.</li>
-          <li data-i18n-html="v289Item2"><strong>Keyboard Octave Transpose (−8va / +8va):</strong> Transpose both the on-screen piano and PC keyboard keys across octaves; live staves and score transcription follow automatically.</li>
+          <li data-i18n-html="v289Item1"><strong>Calm Redesign & Branding:</strong> Fresh light interface, new G-clef with flats icon, "Musical staff maker" title, and "Created by Benzie Media" subtitle.</li>
+          <li data-i18n-html="v289Item2"><strong>Lazy Producer Pro & Legacy Access:</strong> Added a direct shortcut to Lazy Producer Pro on the start screen and a link to the previous version (indexold.html) in the footer.</li>
         </ul>
       </div>
       <div class="old-version-bar">
@@ -700,14 +725,14 @@
   <script>
     const TRANSLATIONS = {
       en: {
-        pageTitle: 'NOTE-IFY STUDIO — Start Making Music',
-        brandSubtitle: 'Piano (C) • Trumpet B♭ • E♭ Instrument — Offline & Live',
+        pageTitle: 'NOTE-IFY STUDIO — Musical staff maker',
+        brandSubtitle: 'Created by Benzie Media',
         offlineReady: '● Offline Ready', appMode: '● App Mode', installBtn: '📲 Install as App',
-        startTitle: '🎵 Start Making Music',
+        startTitle: '🎵 Musical staff maker',
         startSubtitle: 'Choose how you want to start below. You will jump straight into the right workspace and the studio automatically transcribes everything into sheet music for <strong>Piano (C)</strong>, <strong>Trumpet (B♭)</strong>, and <strong>E♭ Instrument</strong>.',
         choiceSingTitle: 'Sing / Play Live', choiceSingDesc: 'Sing your melody or play live on your real trumpet or saxophone along with the metronome beat (YIN engine, vocal range filter & Auto-Tune).', choiceSingCta: 'Go to Sing / Play Live →',
         choiceUploadTitle: 'Upload Audio', choiceUploadDesc: 'Upload an existing audio file (<strong>MP3, WAV, M4A, OGG</strong>) from your phone or computer and convert it into sheet music.', choiceUploadCta: 'Go to Upload Audio →',
-        choiceKeysTitle: 'Play on Keys', choiceKeysDesc: 'Play on the interactive piano keyboard with 10 different instrument sounds, view trumpet valve fingerings, and record in time.', choiceKeysCta: 'Go to Play on Keys →',
+        choiceKeysTitle: 'Play on Keys', choiceKeysDesc: 'Play on the interactive piano keyboard with 10 different instrument sounds, view trumpet valve fingerings, and record in time.', choiceKeysCta: 'Go to Play on Keys →', choiceLazyDesc: 'Open Lazy Producer Pro in a new tab for quick music production tools and workflows.', choiceLazyCta: 'Open Lazy Producer Pro ↗',
         backToStart: '← Start Menu', tabSing: '🎤 Sing / Live', tabUpload: '📁 Upload Audio', tabKeys: '🎹 Play on Keys',
         liveToggleShow: '▸ Live Mini-Staves (Show)', liveToggleHide: '▾ Live Mini-Staves (Hide)',
         staffPiano: '🎹 Piano (C)', concertPitch: 'Concert Pitch', staffBb: '🎺 Trumpet (B♭)', valvesLabel: 'Valves:', valveOpen: 'Open (0)',
@@ -746,23 +771,23 @@
         scoreLabelPiano: 'Piano (C)', scoreLabelBb: 'Trumpet (B♭)', scoreLabelEb8va: 'E♭ (-8va)', scoreLabelEbStd: 'E♭ Inst.',
         pdfHeaderTitle: 'NOTE-IFY STUDIO - Sheet Music Score', pdfMetaLine: 'Tempo: {bpm} BPM | Time Signature: {beats}/4',
         contactLabel: 'Contact:', voluntaryNote: 'Voluntarily made to make things easier', notSatisfied: 'Not satisfied? Try',
-        v289Title: 'Version 28.9 — Last updated: December 23, 2026',
-        v289Item1: '<strong>Collapsible Live Mini-Staves:</strong> The Piano (C), Trumpet (B♭), and E♭ live staves are now hidden by default and can be expanded or collapsed with a single click.',
-        v289Item2: '<strong>Keyboard Octave Transpose (−8va / +8va):</strong> Transpose both the on-screen piano and PC keyboard keys across octaves; live staves and score transcription follow automatically.',
+        v289Title: 'Version 30.1 — Last updated: December 23, 2026',
+        v289Item1: '<strong>Calm Redesign & Branding:</strong> Fresh light interface, new G-clef with flats icon, "Musical staff maker" title, and "Created by Benzie Media" subtitle.',
+        v289Item2: '<strong>Lazy Producer Pro & Legacy Access:</strong> Added a direct shortcut to Lazy Producer Pro on the start screen and a link to the previous version (indexold.html) in the footer.',
         modalTitle: '📲 NOTE-IFY STUDIO as an App', modalIntro: 'Use the studio full-screen and 100% offline on your phone or tablet:',
         modalIos: '<strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share icon</strong> at the bottom (square with arrow pointing up) and choose <strong>Add to Home Screen</strong>.',
         modalAndroid: '<strong>Android (Chrome):</strong> Tap the <strong>3 dots (⋮)</strong> in the top right and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.',
         downloadHtmlBtn: '💾 Download Offline HTML', closeBtn: 'Close'
       },
       nl: {
-        pageTitle: 'NOTE-IFY STUDIO — Start met Muziek Maken',
-        brandSubtitle: 'Piano (C) • Trompet B♭ • Es-Instrument (E♭) — Offline & Live',
+        pageTitle: 'NOTE-IFY STUDIO — Musical staff maker',
+        brandSubtitle: 'Created by Benzie Media',
         offlineReady: '● Offline Klaar', appMode: '● App-modus', installBtn: '📲 Installeer als App',
-        startTitle: '🎵 Start met Muziek Maken',
+        startTitle: '🎵 Musical staff maker',
         startSubtitle: 'Kies hieronder hoe je wilt beginnen. Je komt direct op de juiste werkplek en de studio zet alles automatisch om naar bladmuziek voor <strong>Piano (C)</strong>, <strong>Trompet (B♭)</strong> en <strong>Es-Instrument (E♭)</strong>.',
         choiceSingTitle: 'Inzingen / Live Inspelen', choiceSingDesc: 'Zing je melodie in of speel live mee op je echte trompet of saxofoon op de maat van de metronoom (YIN-engine, stembereik-filter & Auto-Tune).', choiceSingCta: 'Ga naar Inzingen / Live →',
         choiceUploadTitle: 'Audio Uploaden', choiceUploadDesc: 'Upload een bestaand geluidsbestand (<strong>MP3, WAV, M4A, OGG</strong>) vanaf je telefoon of computer en zet het om naar bladmuziek.', choiceUploadCta: 'Ga naar Audio Uploaden →',
-        choiceKeysTitle: 'Inspelen op de Toetsen', choiceKeysDesc: 'Speel op het interactieve pianoklavier met 10 verschillende instrumentklanken, bekijk trompet-ventielgrepen en neem op in de maat.', choiceKeysCta: 'Ga naar Toetsen →',
+        choiceKeysTitle: 'Inspelen op de Toetsen', choiceKeysDesc: 'Speel op het interactieve pianoklavier met 10 verschillende instrumentklanken, bekijk trompet-ventielgrepen en neem op in de maat.', choiceKeysCta: 'Ga naar Toetsen →', choiceLazyDesc: 'Open Lazy Producer Pro in een nieuw tabblad voor snelle muziekproductie-tools en workflows.', choiceLazyCta: 'Open Lazy Producer Pro ↗',
         backToStart: '← Startmenu', tabSing: '🎤 Inzingen / Live', tabUpload: '📁 Audio Uploaden', tabKeys: '🎹 Op Toetsen Spelen',
         liveToggleShow: '▸ Live Notenbalken tonen', liveToggleHide: '▾ Live Notenbalken verbergen',
         staffPiano: '🎹 Piano (C)', concertPitch: 'Klinkend (C)', staffBb: '🎺 Trompet (B♭)', valvesLabel: 'Ventielen:', valveOpen: 'Open (0)',
@@ -801,9 +826,9 @@
         scoreLabelPiano: 'Piano (C)', scoreLabelBb: 'Trompet (B♭)', scoreLabelEb8va: 'Es (-8va)', scoreLabelEbStd: 'Es Inst.',
         pdfHeaderTitle: 'NOTE-IFY STUDIO - Bladmuziek Partituur', pdfMetaLine: 'Tempo: {bpm} BPM | Maatsoort: {beats}/4',
         contactLabel: 'Contact:', voluntaryNote: 'Vrijwillig gemaakt om het makkelijker te maken', notSatisfied: 'Niet tevreden? Probeer',
-        v289Title: 'Versie 28.9 — Laatst bijgewerkt: 23 december 2026',
-        v289Item1: '<strong>Inklapbare Live Notenbalken:</strong> De live balken voor Piano (C), Trompet (B♭) en E♭ staan nu standaard ingeklapt en zijn met één klik uit te klappen.',
-        v289Item2: '<strong>Klavier octaaf transponeren (−8va / +8va):</strong> Verschuif zowel het pianoklavier als je PC-toetsenbord per octaaf; de live balken en partituur gaan automatisch mee.',
+        v289Title: 'Versie 30.1 — Laatst bijgewerkt: 23 december 2026',
+        v289Item1: '<strong>Rustig Design & Branding:</strong> Frisse, lichte uitstraling, nieuw G-sleutel met mollen icoon, titel "Musical staff maker" en subtitel "Created by Benzie Media".',
+        v289Item2: '<strong>Lazy Producer Pro & Oude Versie:</strong> Directe snelkoppeling naar Lazy Producer Pro op het startscherm en link naar de oude versie (indexold.html) onderaan.',
         modalTitle: '📲 NOTE-IFY STUDIO als App', modalIntro: 'Gebruik de studio schermvullend en 100% offline op je telefoon of tablet:',
         modalIos: '<strong>iPhone / iPad (Safari):</strong> Tik onderaan op het <strong>Deel-icoon</strong> (vierkantje met pijl omhoog) en kies <strong>Zet op beginscherm</strong>.',
         modalAndroid: '<strong>Android (Chrome):</strong> Tik rechtsboven op de <strong>3 puntjes (⋮)</strong> en kies <strong>App installeren</strong> of <strong>Toevoegen aan startscherm</strong>.',
@@ -1755,7 +1780,7 @@
     }
 
     function saveSession() {
-      const payload = { app: 'NOTE-IFY STUDIO', version: '28.9', savedAt: new Date().toISOString(), bpm: state.bpm, beatsPerBar: state.beatsPerBar, scaleLock: state.scaleLock, useFlats: state.useFlats, esOctaveLower: state.esOctaveLower, showCStaff: state.showCStaff, showBbStaff: state.showBbStaff, showEbStaff: state.showEbStaff, showValvesScore: state.showValvesScore, scoreEvents: state.scoreEvents };
+      const payload = { app: 'NOTE-IFY STUDIO', version: '30.1', savedAt: new Date().toISOString(), bpm: state.bpm, beatsPerBar: state.beatsPerBar, scaleLock: state.scaleLock, useFlats: state.useFlats, esOctaveLower: state.esOctaveLower, showCStaff: state.showCStaff, showBbStaff: state.showBbStaff, showEbStaff: state.showEbStaff, showValvesScore: state.showValvesScore, scoreEvents: state.scoreEvents };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'), url = URL.createObjectURL(blob);
       a.href = url; a.download = `noteify-sessie-${state.bpm}bpm.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 3000);
@@ -1841,7 +1866,7 @@
       offsets.push(offset); ps('4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n');
       offsets.push(offset); ps(`5 0 obj\n<< /Type /XObject /Subtype /Image /Width ${off.width} /Height ${off.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`); pb(img); ps('\nendstream\nendobj\n');
       const pt = getActiveStaves().map(s=>s.id).join('-');
-      const c = `BT /F1 16 Tf 36 794 Td (${toPdfAscii(t('pdfHeaderTitle'))}) Tj ET\nBT /F1 9 Tf 36 778 Td (${toPdfAscii(`${t('pdfMetaLine',{bpm:state.bpm,beats:state.beatsPerBar})} | Parts: ${pt}`)}) Tj ET\nq ${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} 36 ${drawY.toFixed(2)} cm /Im1 Do Q\nBT /F1 8 Tf 36 24 Td (NOTE-IFY STUDIO v28.9 | direct2stage@gmail.com) Tj ET\n`;
+      const c = `BT /F1 16 Tf 36 794 Td (${toPdfAscii(t('pdfHeaderTitle'))}) Tj ET\nBT /F1 9 Tf 36 778 Td (${toPdfAscii(`${t('pdfMetaLine',{bpm:state.bpm,beats:state.beatsPerBar})} | Parts: ${pt}`)}) Tj ET\nq ${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} 36 ${drawY.toFixed(2)} cm /Im1 Do Q\nBT /F1 8 Tf 36 24 Td (NOTE-IFY STUDIO v30.1 | Created by Benzie Media | direct2stage@gmail.com) Tj ET\n`;
       offsets.push(offset); ps(`6 0 obj\n<< /Length ${c.length} >>\nstream\n${c}endstream\nendobj\n`);
       const xr = offset; ps(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
       for (let i = 1; i < offsets.length; i++) ps(String(offsets[i]).padStart(10,'0') + ' 00000 n \n');
@@ -1852,7 +1877,7 @@
 
     let deferredInstallPrompt = null;
     function setupPWA() {
-      const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0f172a"/><text x="96" y="122" font-size="96" text-anchor="middle">🎺</text></svg>`)));
+      const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#2563eb"/><text x="78" y="132" font-size="112" fill="#ffffff" text-anchor="middle">𝄞</text><text x="134" y="96" font-size="62" fill="#fef08a" text-anchor="middle">♭</text><text x="152" y="128" font-size="50" fill="#fde047" text-anchor="middle">♭</text></svg>`)));
       const link = document.createElement('link'); link.rel = 'manifest';
       link.href = URL.createObjectURL(new Blob([JSON.stringify({name:'NOTE-IFY STUDIO',short_name:'NOTE-IFY',start_url:'./',display:'standalone',background_color:'#0f172a',theme_color:'#0f172a',icons:[{src:iconUrl,sizes:'192x192',type:'image/svg+xml'}]})], {type:'application/manifest+json'}));
       document.head.appendChild(link);
