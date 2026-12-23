@@ -275,6 +275,9 @@
       .key-hint { display: none; }
     }
   </style>
+  <script 
+    src="https://www.paypal.com/sdk/js?client-id=BAAtk_0TJK_mglBpf7KMiO0Gr7TDoaunaxdjw2f7l2KyTBMbAlyfi8-XVXON2QWI7Wdmj5fTpvMOPtRCB4&components=hosted-buttons&disable-funding=venmo&currency=EUR">
+  </script>
 </head>
 <body>
 
@@ -302,6 +305,12 @@
         <button type="button" class="lang-btn" data-lang="de">DE</button>
       </div>
       <span class="badge" id="pwaStatus" data-i18n="offlineReady">● Offline Ready</span>
+      <button type="button" id="openDonateBtn" style="display:inline-flex;align-items:center;gap:6px;background:#0070ba;color:#ffffff;border:none;border-radius:8px;padding:7px 13px;font-weight:700;font-size:0.85rem;cursor:pointer;box-shadow:0 2px 6px rgba(0,112,186,0.25);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 2.79A.859.859 0 0 1 5.79 2h6.885c2.28 0 3.963.537 5.002 1.595 1.005 1.024 1.378 2.472 1.109 4.303-.013.092-.029.185-.046.28-.565 3.164-2.587 4.77-6.012 4.77H9.955a.86.86 0 0 0-.848.726l-1.39 8.814a.641.641 0 0 1-.641.549zm2.36-10.315h2.72c2.164 0 3.635-1.01 4.027-3.17.163-.914.027-1.635-.404-2.142-.46-.541-1.318-.815-2.55-.815H8.95l-1.263 8.012a.64.64 0 0 1-.015.084l1.132-1.242a.86.86 0 0 1 .632-.727z"/>
+        </svg>
+        Donate
+      </button>
       <button id="installAppBtn" class="btn-primary" data-i18n="installBtn">📲 Install as App</button>
     </div>
   </header>
@@ -2075,6 +2084,45 @@
       document.getElementById('downloadHtmlBtn').addEventListener('click', () => { const a = document.createElement('a'), u = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], {type:'text/html'})); a.href = u; a.download = 'index.html'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 3000); });
       window.addEventListener('resize', () => { if (state.currentMode !== 'start') { updateLiveCards(state.activeMidi); refreshScore(); } });
     });
+  </script>
+  <div id="donateModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:420px;text-align:center;">
+      <h3 style="margin-top:0;">Steun NOTE-IFY STUDIO</h3>
+      <p class="status-text" style="margin-bottom:16px;">Vind je deze app handig? Met een kleine bijdrage via PayPal help je de tool online en gratis te houden.</p>
+      <div id="paypal-container-donate" style="min-height:48px;"></div>
+      <div style="margin-top:16px;text-align:right;">
+        <button type="button" id="closeDonateBtn">Sluiten</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      let paypalButtonRendered = false;
+      const openBtn = document.getElementById('openDonateBtn');
+      const modal = document.getElementById('donateModal');
+      const closeBtn = document.getElementById('closeDonateBtn');
+
+      if (openBtn && modal) {
+        openBtn.addEventListener('click', () => {
+          modal.classList.add('open');
+          if (!paypalButtonRendered && window.paypal && paypal.HostedButtons) {
+            paypal.HostedButtons({
+              hostedButtonId: "JOUW_HOSTED_BUTTON_ID"
+            }).render("#paypal-container-donate");
+            paypalButtonRendered = true;
+          }
+        });
+      }
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+      }
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target.id === 'donateModal') modal.classList.remove('open');
+        });
+      }
+    })();
   </script>
 </body>
 </html>
